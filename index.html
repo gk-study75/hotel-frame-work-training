@@ -1,583 +1,1692 @@
 <!DOCTYPE html>
-<html lang="ja" class="dark">
+<html lang="ja">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>FrontDesk Roleplay Trainer | 英語接客ロールプレイ・トレーナー</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'Noto Sans JP', 'system-ui', 'sans-serif'],
-          },
-          colors: {
-            navy: {
-              950: '#060a13',
-              900: '#0d1424',
-              850: '#131d33',
-              800: '#1b2845',
-            },
-          },
-          keyframes: {
-            wave: {
-              '0%, 100%': { transform: 'scaleY(0.3)' },
-              '50%': { transform: 'scaleY(1)' },
-            },
-            pulseRing: {
-              '0%': { transform: 'scale(0.96)', opacity: '0.85' },
-              '75%': { transform: 'scale(1.12)', opacity: '0' },
-              '100%': { transform: 'scale(1.12)', opacity: '0' },
-            },
-            badgePop: {
-              '0%': { transform: 'scale(0.6) translateY(8px)', opacity: '0' },
-              '65%': { transform: 'scale(1.08) translateY(-2px)', opacity: '1' },
-              '100%': { transform: 'scale(1) translateY(0)', opacity: '1' },
-            },
-            goldGlow: {
-              '0%, 100%': { boxShadow: '0 0 12px rgba(251, 191, 36, 0.35)' },
-              '50%': { boxShadow: '0 0 26px rgba(251, 191, 36, 0.7)' },
-            },
-            emeraldGlow: {
-              '0%, 100%': { boxShadow: '0 0 10px rgba(52, 211, 153, 0.3)' },
-              '50%': { boxShadow: '0 0 22px rgba(52, 211, 153, 0.6)' },
-            },
-          },
-          animation: {
-            wave: 'wave 0.85s ease-in-out infinite',
-            pulseRing: 'pulseRing 1.4s cubic-bezier(0.215, 0.61, 0.355, 1) infinite',
-            badgePop: 'badgePop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards',
-            goldGlow: 'goldGlow 2s ease-in-out infinite',
-            emeraldGlow: 'emeraldGlow 2s ease-in-out infinite',
-          },
-        },
-      },
-    };
-  </script>
   <style>
-    body {
-      background-color: #060a13;
-      color: #f1f5f9;
+    /* =========================================================================
+       DESIGN TOKENS & RESET (Zero External CDN — Pure Self-Contained CSS)
+       ========================================================================= */
+    :root {
+      --bg-base: #060b16;
+      --bg-surface: #0d1526;
+      --bg-elevated: #141f38;
+      --bg-input: #080e1c;
+      --border-subtle: #1e2d4d;
+      --border-strong: #2e426b;
+
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+
+      --gold-300: #fcd34d;
+      --gold-400: #fbbf24;
+      --gold-500: #f59e0b;
+      --gold-600: #d97706;
+
+      --emerald-300: #6ee7b7;
+      --emerald-400: #34d399;
+      --emerald-500: #10b981;
+
+      --sky-300: #7dd3fc;
+      --sky-400: #38bdf8;
+      --sky-500: #0ea5e9;
+
+      --rose-300: #fda4af;
+      --rose-400: #fb7185;
+      --rose-500: #f43f5e;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 20px;
+      --radius-full: 9999px;
+
+      --nav-height: 62px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
       -webkit-tap-highlight-color: transparent;
       overscroll-behavior-y: contain;
     }
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
     }
-    ::-webkit-scrollbar-track {
-      background: #0d1424;
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      touch-action: manipulation;
     }
-    ::-webkit-scrollbar-thumb {
-      background: #334155;
-      border-radius: 9999px;
+
+    button:active {
+      transform: scale(0.97);
     }
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
+
+    .hidden {
+      display: none !important;
     }
-    .no-scrollbar {
-      -ms-overflow-style: none;
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg-surface); }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
+
+    /* =========================================================================
+       ANIMATIONS
+       ========================================================================= */
+    @keyframes waveBar {
+      0%, 100% { transform: scaleY(0.28); }
+      50% { transform: scaleY(1); }
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.96); opacity: 0.9; }
+      75%, 100% { transform: scale(1.08); opacity: 0; }
+    }
+
+    @keyframes badgePop {
+      0% { transform: scale(0.55) translateY(8px); opacity: 0; }
+      65% { transform: scale(1.08) translateY(-2px); opacity: 1; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    @keyframes goldGlow {
+      0%, 100% { box-shadow: 0 0 12px rgba(251, 191, 36, 0.35); }
+      50% { box-shadow: 0 0 28px rgba(251, 191, 36, 0.78); }
+    }
+
+    @keyframes emeraldGlow {
+      0%, 100% { box-shadow: 0 0 10px rgba(52, 211, 153, 0.3); }
+      50% { box-shadow: 0 0 24px rgba(52, 211, 153, 0.65); }
+    }
+
+    @keyframes pingDot {
+      0% { transform: scale(1); opacity: 1; }
+      75%, 100% { transform: scale(2); opacity: 0; }
+    }
+
+    /* =========================================================================
+       APP SHELL & HEADER
+       ========================================================================= */
+    .app-shell {
+      max-width: 640px;
+      min-height: 100vh;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-base);
+      box-shadow: 0 0 50px rgba(0, 0, 0, 0.65);
+    }
+
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      background: rgba(13, 21, 38, 0.94);
+      border-bottom: 1px solid var(--border-subtle);
+      backdrop-filter: blur(12px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold-300), var(--gold-600));
+      color: var(--bg-base);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(245, 158, 11, 0.25);
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--gold-400);
+      line-height: 1.2;
+      margin-top: 2px;
+    }
+
+    .header-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 11px;
+      border-radius: 11px;
+      border: 1px solid var(--border-strong);
+      background: rgba(20, 31, 56, 0.9);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .header-pill:hover {
+      border-color: var(--gold-500);
+      color: var(--gold-300);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald-400);
+    }
+
+    .status-dot.off {
+      background: var(--text-dim);
+    }
+
+    /* Main Scroll Area */
+    .app-main {
+      flex: 1;
+      padding: 16px 14px calc(var(--nav-height) + var(--safe-bottom) + 148px);
+    }
+
+    .section-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* =========================================================================
+       CARDS, INPUTS & SHARED UI COMPONENTS
+       ========================================================================= */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .card-elevated {
+      background: linear-gradient(180deg, var(--bg-elevated) 0%, var(--bg-surface) 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .card-gold {
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+
+    .card-emerald {
+      border-color: rgba(16, 185, 129, 0.4);
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .card-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin-top: 4px;
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 10px 13px;
+      font-size: 14px;
+      color: var(--text-primary);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .input::placeholder, .textarea::placeholder {
+      color: var(--text-dim);
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      outline: none;
+      border-color: var(--gold-500);
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.2);
+    }
+
+    .textarea {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.55;
+      resize: vertical;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      transition: background-color 0.18s, border-color 0.18s, filter 0.18s, transform 0.1s;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-400), var(--gold-500));
+      color: var(--bg-base);
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.25);
+    }
+
+    .btn-gold:hover { filter: brightness(1.06); }
+
+    .btn-emerald {
+      background: linear-gradient(135deg, var(--emerald-400), var(--emerald-500));
+      color: var(--bg-base);
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.25);
+    }
+
+    .btn-emerald:hover { filter: brightness(1.06); }
+
+    .btn-ghost {
+      background: rgba(30, 45, 77, 0.65);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--gold-500);
+      color: #ffffff;
+    }
+
+    .btn-sky-soft {
+      background: rgba(14, 165, 233, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--sky-300);
+    }
+
+    .btn-gold-soft {
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      color: var(--gold-300);
+    }
+
+    .btn-emerald-soft {
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.42);
+      color: var(--emerald-300);
+    }
+
+    .btn-rose-soft {
+      background: rgba(244, 63, 94, 0.12);
+      border: 1px solid rgba(251, 113, 133, 0.35);
+      color: var(--rose-300);
+    }
+
+    .btn-full { width: 100%; }
+
+    /* Chips & Badges */
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .chip-slate { background: var(--bg-elevated); color: var(--text-secondary); border: 1px solid var(--border-subtle); }
+    .chip-sky { background: rgba(14, 165, 233, 0.14); color: var(--sky-300); border: 1px solid rgba(56, 189, 248, 0.25); }
+    .chip-gold { background: rgba(245, 158, 11, 0.14); color: var(--gold-300); border: 1px solid rgba(251, 191, 36, 0.28); }
+    .chip-emerald { background: rgba(16, 185, 129, 0.16); color: var(--emerald-300); border: 1px solid rgba(52, 211, 153, 0.4); }
+    .chip-rose { background: rgba(244, 63, 94, 0.14); color: var(--rose-300); border: 1px solid rgba(251, 113, 133, 0.4); }
+
+    /* =========================================================================
+       TAB 1: SCENARIO LIST
+       ========================================================================= */
+    .summary-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .search-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1;
+    }
+
+    .search-wrap svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-dim);
+      pointer-events: none;
+    }
+
+    .search-wrap .input {
+      padding-left: 36px;
+    }
+
+    .tag-scroll {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 4px;
       scrollbar-width: none;
     }
+
+    .tag-scroll::-webkit-scrollbar { display: none; }
+
+    .tag-pill {
+      flex-shrink: 0;
+      padding: 6px 13px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .tag-pill.active {
+      border-color: var(--gold-400);
+      background: rgba(245, 158, 11, 0.18);
+      color: var(--gold-300);
+    }
+
+    .scenario-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .scenario-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .scenario-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.35;
+    }
+
+    .scenario-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .scenario-actions .btn-play {
+      flex: 1;
+      padding: 11px 12px;
+    }
+
+    /* =========================================================================
+       TAB 2: ROLEPLAY SESSION
+       ========================================================================= */
+    .rp-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .rp-top-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .rp-top-btn:hover {
+      border-color: var(--gold-500);
+      color: var(--gold-300);
+    }
+
+    .rp-title-center {
+      flex: 1;
+      min-width: 0;
+      text-align: center;
+    }
+
+    .rp-title-text {
+      font-size: 13px;
+      font-weight: 800;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .rp-progress-meta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 2px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold-400);
+    }
+
+    .accent-tag {
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--sky-300);
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .progress-track {
+      height: 6px;
+      width: 100%;
+      background: var(--bg-elevated);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold-500), var(--emerald-400));
+      transition: width 0.3s ease;
+    }
+
+    /* 3-Level Mode Switcher */
+    .level-switcher {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      padding: 4px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+    }
+
+    .level-btn {
+      padding: 8px 4px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-muted);
+      transition: background 0.18s, color 0.18s;
+    }
+
+    .level-btn.active {
+      background: var(--gold-500);
+      color: var(--bg-base);
+      box-shadow: 0 3px 10px rgba(245, 158, 11, 0.25);
+    }
+
+    /* Guest & Staff Cards */
+    .speaker-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .speaker-id {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .avatar-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .avatar-guest { background: rgba(14, 165, 233, 0.2); color: var(--sky-300); }
+    .avatar-staff { background: rgba(245, 158, 11, 0.2); color: var(--gold-300); }
+
+    .speaker-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .speaking-wave {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.2);
+      color: var(--gold-300);
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .wave-bar {
+      width: 2.5px;
+      height: 11px;
+      border-radius: 2px;
+      background: var(--gold-400);
+      animation: waveBar 0.8s ease-in-out infinite;
+    }
+
+    .guest-card-speaking {
+      border-color: rgba(251, 191, 36, 0.72) !important;
+      box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.25), 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .mini-toggle {
+      padding: 5px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .mini-toggle.on {
+      border-color: rgba(56, 189, 248, 0.55);
+      background: rgba(14, 165, 233, 0.2);
+      color: var(--sky-300);
+    }
+
+    .dialogue-en {
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.55;
+      color: #ffffff;
+    }
+
+    .dialogue-ja {
+      margin-top: 7px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--text-muted);
+    }
+
+    .staff-script-box {
+      background: rgba(6, 11, 22, 0.72);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px;
+    }
+
+    .idiom-mark {
+      background: rgba(245, 158, 11, 0.24);
+      color: var(--gold-300);
+      border-radius: 5px;
+      padding: 1px 4px;
+      font-weight: 700;
+    }
+
+    .blind-box {
+      border: 1px dashed var(--border-strong);
+      background: rgba(6, 11, 22, 0.5);
+      border-radius: var(--radius-md);
+      padding: 16px 12px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Evaluation / Feedback Card */
+    .live-box {
+      margin-top: 10px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(244, 63, 94, 0.55);
+      background: rgba(244, 63, 94, 0.12);
+      padding: 11px 12px;
+    }
+
+    .live-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--rose-300);
+    }
+
+    .live-dot {
+      position: relative;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--rose-500);
+    }
+
+    .live-dot::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: var(--rose-400);
+      animation: pingDot 1.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+
+    .celebration-box {
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      background: rgba(6, 11, 22, 0.85);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .celebration-box.perfect {
+      border-color: rgba(251, 191, 36, 0.55);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.16), rgba(6, 11, 22, 0.92));
+    }
+
+    .celebration-box.great {
+      border-color: rgba(52, 211, 153, 0.5);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.16), rgba(6, 11, 22, 0.92));
+    }
+
+    .celebration-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 16px;
+      border-radius: var(--radius-full);
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+    }
+
+    .badge-perfect {
+      background: linear-gradient(90deg, var(--gold-400), #fde047);
+      color: var(--bg-base);
+      animation: badgePop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards, goldGlow 2s ease-in-out infinite;
+    }
+
+    .badge-great {
+      background: linear-gradient(90deg, var(--emerald-400), #5eead4);
+      color: var(--bg-base);
+      animation: badgePop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards, emeraldGlow 2s ease-in-out infinite;
+    }
+
+    .badge-good {
+      background: rgba(245, 158, 11, 0.2);
+      border: 1px solid rgba(251, 191, 36, 0.5);
+      color: var(--gold-300);
+      animation: badgePop 0.35s ease forwards;
+    }
+
+    .badge-retry {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      animation: badgePop 0.35s ease forwards;
+    }
+
+    .score-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .score-value {
+      font-size: 32px;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .score-perfect { color: var(--gold-300); }
+    .score-great { color: var(--emerald-400); }
+    .score-good { color: var(--gold-400); }
+    .score-low { color: var(--rose-400); }
+
+    .score-bar-track {
+      height: 11px;
+      width: 100%;
+      background: var(--bg-elevated);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .score-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.45s ease;
+    }
+
+    /* Word Diff Chips */
+    .word-diff-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 11px;
+      border-radius: var(--radius-md);
+      background: rgba(6, 11, 22, 0.78);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .word-chip {
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .word-chip.ok {
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: var(--emerald-300);
+    }
+
+    .word-chip.miss {
+      background: rgba(244, 63, 94, 0.18);
+      border: 1px solid rgba(251, 113, 133, 0.55);
+      color: var(--rose-300);
+      text-decoration: underline dotted rgba(253, 164, 175, 0.8);
+      text-underline-offset: 3px;
+    }
+
+    .word-punct {
+      color: var(--text-dim);
+      padding: 4px 1px;
+      font-size: 14px;
+    }
+
+    .said-box {
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: rgba(6, 11, 22, 0.6);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .manual-details {
+      margin-top: 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: rgba(6, 11, 22, 0.45);
+      padding: 9px 12px;
+    }
+
+    .manual-details summary {
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      user-select: none;
+    }
+
+    /* =========================================================================
+       STICKY ROLEPLAY ACTION DOCK (LEFT 62% MIC + RIGHT 38% RETRY SIDE-BY-SIDE)
+       ========================================================================= */
+    .roleplay-dock {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: calc(var(--nav-height) + var(--safe-bottom));
+      width: 100%;
+      max-width: 640px;
+      z-index: 35;
+      background: rgba(10, 17, 32, 0.96);
+      border-top: 1px solid var(--border-strong);
+      backdrop-filter: blur(14px);
+      padding: 10px 12px 10px;
+      box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Primary Row: Left ~62% Mic Button + Right ~38% Retry Button */
+    .dock-primary-row {
+      display: grid;
+      grid-template-columns: 62fr 38fr;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .mic-main-btn {
+      position: relative;
+      min-height: 54px;
+      padding: 8px 10px;
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-size: 14px;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--gold-400), var(--gold-500));
+      color: var(--bg-base);
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.3);
+      transition: background 0.18s, box-shadow 0.18s, transform 0.1s;
+    }
+
+    .mic-main-btn.barge-ready {
+      background: linear-gradient(135deg, #fde047, var(--gold-500));
+      box-shadow: 0 0 0 2px rgba(254, 240, 138, 0.55), 0 6px 22px rgba(245, 158, 11, 0.42);
+    }
+
+    .mic-main-btn.listening {
+      background: linear-gradient(135deg, var(--rose-400), var(--rose-500));
+      color: #ffffff;
+      box-shadow: 0 6px 22px rgba(244, 63, 94, 0.45);
+    }
+
+    .mic-pulse-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 15px;
+      border: 2px solid var(--rose-300);
+      pointer-events: none;
+      animation: pulseRing 1.35s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    }
+
+    .mic-label-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1.18;
+      text-align: center;
+    }
+
+    .barge-sub-pill {
+      margin-top: 2px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(6, 11, 22, 0.88);
+      color: var(--gold-300);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .retry-side-btn {
+      min-height: 54px;
+      padding: 8px 8px;
+      border-radius: 15px;
+      border: 1.5px solid rgba(56, 189, 248, 0.48);
+      background: rgba(14, 165, 233, 0.15);
+      color: var(--sky-300);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.15;
+      text-align: center;
+      transition: background 0.18s, border-color 0.18s, transform 0.1s;
+    }
+
+    .retry-side-btn:hover {
+      background: rgba(14, 165, 233, 0.24);
+      border-color: var(--sky-400);
+      color: #ffffff;
+    }
+
+    .retry-icon-line {
+      font-size: 15px;
+      line-height: 1;
+    }
+
+    /* Sub Action Row: Model Audio + Complete & Next */
+    .dock-sub-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .dock-sub-btn {
+      min-height: 40px;
+      padding: 8px 10px;
+      border-radius: 11px;
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    /* =========================================================================
+       BOTTOM 4-TAB NAVIGATION
+       ========================================================================= */
+    .bottom-nav {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 0;
+      width: 100%;
+      max-width: 640px;
+      height: calc(var(--nav-height) + var(--safe-bottom));
+      padding-bottom: var(--safe-bottom);
+      z-index: 40;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: rgba(6, 11, 22, 0.97);
+      border-top: 1px solid var(--border-subtle);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--text-dim);
+      transition: color 0.18s;
+    }
+
+    .nav-btn.active {
+      color: var(--gold-400);
+    }
+
+    /* =========================================================================
+       SETTINGS & TOGGLES
+       ========================================================================= */
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 13px;
+      border-radius: var(--radius-md);
+      background: rgba(6, 11, 22, 0.72);
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+    }
+
+    .toggle-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .toggle-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      line-height: 1.4;
+    }
+
+    .switch {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+      border-radius: 999px;
+      background: var(--border-strong);
+      position: relative;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .switch::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ffffff;
+      transition: transform 0.2s;
+    }
+
+    .switch:checked {
+      background: var(--emerald-500);
+    }
+
+    .switch.gold:checked {
+      background: var(--gold-500);
+    }
+
+    .switch:checked::after {
+      transform: translateX(20px);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 400px) {
+      .grid-2-sm-stack {
+        grid-template-columns: 1fr;
+      }
+      .mic-main-btn { font-size: 13px; }
+      .retry-side-btn { font-size: 11px; }
+    }
+
+    .range-input {
+      width: 100%;
+      accent-color: var(--gold-500);
+      margin-top: 8px;
+    }
+
+    /* =========================================================================
+       MODALS & TOASTS (No window.alert / window.confirm)
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    @media (min-width: 560px) {
+      .modal-backdrop { align-items: center; }
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-panel.sm {
+      max-width: 390px;
+      align-self: center;
+    }
+
+    .toast-container {
+      position: fixed;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 92%;
+      max-width: 440px;
+      z-index: 70;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      pointer-events: auto;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 800;
+      text-align: center;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(10px);
+      transition: opacity 0.25s, transform 0.25s;
+    }
+
+    .toast-success { background: rgba(6, 78, 59, 0.95); border: 1px solid rgba(52, 211, 153, 0.55); color: #a7f3d0; }
+    .toast-error { background: rgba(136, 19, 55, 0.95); border: 1px solid rgba(251, 113, 133, 0.55); color: #fecdd3; }
+    .toast-info { background: rgba(13, 21, 38, 0.96); border: 1px solid rgba(251, 191, 36, 0.5); color: var(--gold-300); }
   </style>
 </head>
-<body class="min-h-screen font-sans antialiased selection:bg-amber-500/30 selection:text-amber-200">
+<body>
+  <div class="app-shell">
 
-  <!-- =======================================================================
-       APP SHELL
-       ======================================================================= -->
-  <div id="app" class="mx-auto flex min-h-screen max-w-2xl flex-col bg-navy-950 shadow-2xl">
-
-    <!-- Sticky Header -->
-    <header class="sticky top-0 z-30 flex items-center justify-between border-b border-slate-800/90 bg-navy-900/95 px-4 py-3 backdrop-blur-md">
-      <div class="flex items-center gap-2.5">
-        <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 text-navy-950 shadow-lg shadow-amber-500/20">
-          <!-- Hotel Concierge Bell Icon -->
-          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3">
+    <!-- =======================================================================
+         STICKY TOP HEADER
+         ======================================================================= -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <!-- Concierge Bell SVG -->
+          <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v2m-3 0h6M5 17h14a1 1 0 001-1c0-4.418-3.582-8-8-8s-8 3.582-8 8a1 1 0 001 1zm-2 3h18" />
           </svg>
         </div>
         <div>
-          <h1 class="text-sm font-extrabold tracking-tight text-white sm:text-base">FrontDesk Roleplay</h1>
-          <p class="text-[11px] font-medium text-amber-400/90">英語接客ロールプレイ・トレーナー</p>
+          <div class="brand-title">FrontDesk Roleplay</div>
+          <div class="brand-sub">英語接客ロールプレイ・トレーナー</div>
         </div>
       </div>
 
-      <!-- Quick Audio Status Pill -->
-      <button id="btn-header-settings" type="button" class="flex items-center gap-1.5 rounded-xl border border-slate-700/80 bg-slate-800/80 px-2.5 py-1.5 text-[11px] font-bold text-slate-200 transition hover:border-amber-500/50 hover:text-amber-300 active:scale-95">
-        <span id="header-se-dot" class="h-2 w-2 rounded-full bg-emerald-400"></span>
+      <button id="btn-header-settings" type="button" class="header-pill">
+        <span id="header-se-dot" class="status-dot"></span>
         <span id="header-threshold-pill">80%達成音 ON</span>
       </button>
     </header>
 
-    <!-- Main Content -->
-    <main class="flex-1 px-4 pb-36 pt-4">
+    <!-- =======================================================================
+         MAIN VIEWS
+         ======================================================================= -->
+    <main class="app-main">
 
       <!-- =====================================================================
-           TAB 1: SCENARIO LIST (シナリオ一覧)
+           TAB 1: SCENARIO LIST
            ===================================================================== -->
-      <section id="view-scenarios" class="space-y-4">
-        <!-- Quick Summary Strip -->
-        <div class="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-800 bg-navy-900/90 px-4 py-3">
-          <div class="flex items-center gap-2 text-xs text-slate-300">
-            <span class="inline-block h-2 w-2 rounded-full bg-sky-400"></span>
+      <section id="view-scenarios" class="section-stack">
+        <div class="summary-strip">
+          <div style="display:flex;align-items:center;gap:7px;">
+            <span style="width:8px;height:8px;border-radius:50%;background:var(--sky-400);display:inline-block;"></span>
             <span id="home-voice-summary">音声: 標準英語</span>
           </div>
-          <span id="home-scenario-count" class="rounded-full bg-slate-800 px-2.5 py-0.5 text-xs font-bold text-amber-400">0 シナリオ</span>
+          <span id="home-scenario-count" class="chip chip-gold">0 シナリオ</span>
         </div>
 
-        <!-- Search + Quick Add -->
-        <div class="flex gap-2">
-          <div class="relative flex-1">
-            <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <div class="search-row">
+          <div class="search-wrap">
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
             </svg>
-            <input id="search-input" type="text" placeholder="タイトル・慣用表現・タグで検索..." class="w-full rounded-xl border border-slate-800 bg-navy-900 py-2.5 pl-10 pr-4 text-sm text-slate-100 placeholder-slate-500 focus:border-amber-500/70 focus:outline-none focus:ring-1 focus:ring-amber-500/50" />
+            <input id="search-input" class="input" type="text" placeholder="タイトル・慣用表現・タグで検索..." />
           </div>
-          <button id="btn-quick-import" type="button" class="flex shrink-0 items-center gap-1 rounded-xl bg-amber-500 px-3.5 py-2.5 text-xs font-extrabold text-navy-950 shadow-md shadow-amber-500/20 transition hover:bg-amber-400 active:scale-95">
-            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
-            </svg>
-            <span>追加</span>
+          <button id="btn-quick-import" type="button" class="btn btn-gold" style="flex-shrink:0;padding:10px 14px;">
+            ＋ 追加
           </button>
         </div>
 
-        <!-- Tag Filter Chips -->
-        <div id="tag-filter-bar" class="no-scrollbar flex gap-2 overflow-x-auto pb-1"></div>
-
-        <!-- Scenario Cards -->
-        <div id="scenario-list" class="space-y-3"></div>
+        <div id="tag-filter-bar" class="tag-scroll"></div>
+        <div id="scenario-list" class="section-stack"></div>
       </section>
 
       <!-- =====================================================================
-           TAB 2: ROLEPLAY SESSION (ロールプレイ)
+           TAB 2: ROLEPLAY SESSION
            ===================================================================== -->
-      <section id="view-roleplay" class="hidden space-y-4">
+      <section id="view-roleplay" class="section-stack hidden">
 
-        <!-- Empty Fallback (when no scenario selected yet) -->
-        <div id="rp-empty-state" class="hidden rounded-2xl border border-dashed border-slate-700 bg-navy-900/70 p-8 text-center">
-          <p class="text-sm font-bold text-slate-200">練習するシナリオを選択してください</p>
-          <p class="mt-1 text-xs text-slate-400">シナリオ一覧から選ぶと、すぐにロールプレイを開始できます。</p>
-          <button id="btn-empty-go-list" type="button" class="mt-4 rounded-xl bg-amber-500 px-5 py-2.5 text-xs font-extrabold text-navy-950 shadow-md hover:bg-amber-400 active:scale-95">
+        <!-- Empty State -->
+        <div id="rp-empty-state" class="card hidden" style="text-align:center;padding:32px 20px;border-style:dashed;">
+          <p class="card-title">練習するシナリオを選択してください</p>
+          <p class="card-desc">シナリオ一覧から選ぶと、すぐにロールプレイを開始できます。</p>
+          <button id="btn-empty-go-list" type="button" class="btn btn-gold" style="margin-top:16px;">
             シナリオ一覧へ
           </button>
         </div>
 
-        <!-- Ready / Pre-Start Screen (Tapping "スタート" unlocks Web Audio & auto-plays Turn 1) -->
-        <div id="rp-ready-state" class="hidden space-y-4">
-          <div class="rounded-2xl border border-amber-500/30 bg-gradient-to-b from-navy-850 to-navy-900 p-5 shadow-xl">
-            <div class="flex items-center justify-between gap-2">
-              <span class="rounded-lg bg-amber-500/20 px-2.5 py-1 text-[11px] font-bold text-amber-300">READY TO PRACTICE</span>
-              <span id="rp-ready-turns" class="text-xs font-bold text-sky-300">2 ターン</span>
-            </div>
-            <h2 id="rp-ready-title" class="mt-3 text-lg font-extrabold leading-snug text-white"></h2>
-            <div id="rp-ready-tags" class="mt-2 flex flex-wrap gap-1.5"></div>
-
-            <div class="mt-4 rounded-xl border border-slate-800 bg-navy-950/70 p-3.5">
-              <p class="text-[11px] font-bold text-amber-400">このシーンで狙う慣用表現</p>
-              <div id="rp-ready-idioms" class="mt-2 flex flex-wrap gap-1.5"></div>
-            </div>
-
-            <!-- Pre-start Practice Mode Selector -->
-            <div class="mt-4">
-              <p class="mb-1.5 text-[11px] font-bold text-slate-400">スタッフ返答ヒントの難易度</p>
-              <div class="grid grid-cols-3 gap-1.5 rounded-xl border border-slate-800 bg-navy-950 p-1">
-                <button type="button" data-level="1" class="rp-level-btn rounded-lg py-2 text-xs font-bold transition">Lv.1 スクリプト</button>
-                <button type="button" data-level="2" class="rp-level-btn rounded-lg py-2 text-xs font-bold transition">Lv.2 ヒント</button>
-                <button type="button" data-level="3" class="rp-level-btn rounded-lg py-2 text-xs font-bold transition">Lv.3 ブラインド</button>
-              </div>
-            </div>
-
-            <button id="btn-start-session" type="button" class="mt-5 flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-amber-500 to-amber-400 py-4 text-base font-extrabold text-navy-950 shadow-lg shadow-amber-500/25 transition hover:brightness-105 active:scale-[0.98]">
-              <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-              <span>スタート（ゲスト音声を再生）</span>
-            </button>
-
-            <button id="btn-ready-back" type="button" class="mt-2.5 w-full rounded-xl border border-slate-700/80 bg-slate-800/70 py-2.5 text-xs font-bold text-slate-300 transition hover:text-white active:scale-95">
-              別のシナリオを選ぶ
-            </button>
+        <!-- Ready / Pre-Start Screen -->
+        <div id="rp-ready-state" class="card-elevated card-gold hidden">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <span class="chip chip-gold">READY TO PRACTICE</span>
+            <span id="rp-ready-turns" class="chip chip-sky">2 ターン</span>
           </div>
+
+          <h2 id="rp-ready-title" style="margin-top:12px;font-size:18px;font-weight:900;color:#fff;line-height:1.35;"></h2>
+          <div id="rp-ready-tags" class="chip-row" style="margin-top:8px;"></div>
+
+          <div style="margin-top:14px;padding:12px;border-radius:12px;background:rgba(6,11,22,0.72);border:1px solid var(--border-subtle);">
+            <p style="font-size:11px;font-weight:800;color:var(--gold-400);margin-bottom:7px;">このシーンで狙う慣用表現</p>
+            <div id="rp-ready-idioms" class="chip-row"></div>
+          </div>
+
+          <div style="margin-top:14px;">
+            <p class="field-label" style="font-size:11px;color:var(--text-muted);">返答ガイドの難易度</p>
+            <div class="level-switcher">
+              <button type="button" data-level="1" class="level-btn rp-level-btn">Lv.1 全文</button>
+              <button type="button" data-level="2" class="level-btn rp-level-btn">Lv.2 ヒント</button>
+              <button type="button" data-level="3" class="level-btn rp-level-btn">Lv.3 ブラインド</button>
+            </div>
+          </div>
+
+          <button id="btn-start-session" type="button" class="btn btn-gold btn-full" style="margin-top:18px;padding:15px;font-size:15px;border-radius:15px;">
+            ▶ スタート（1ターン目のゲスト音声を再生）
+          </button>
+
+          <button id="btn-ready-back" type="button" class="btn btn-ghost btn-full" style="margin-top:9px;">
+            別のシナリオを選ぶ
+          </button>
         </div>
 
         <!-- Active Practice Screen -->
-        <div id="rp-active-state" class="hidden space-y-4">
-          <!-- Session Top Row -->
-          <div class="flex items-center justify-between gap-2">
-            <button id="btn-exit-roleplay" type="button" class="flex items-center gap-1 rounded-xl border border-slate-700/80 bg-navy-900 px-3 py-2 text-xs font-bold text-slate-300 transition hover:text-white active:scale-95">
-              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-              </svg>
-              <span>一覧へ</span>
+        <div id="rp-active-state" class="section-stack hidden">
+
+          <!-- Roleplay Header: Back + Title/Progress + Restart from Turn 1 -->
+          <div class="rp-top-bar">
+            <button id="btn-exit-roleplay" type="button" class="rp-top-btn">
+              ← 一覧へ
             </button>
-            <div class="min-w-0 flex-1 text-center">
-              <p id="rp-title" class="truncate text-xs font-extrabold text-white sm:text-sm"></p>
-              <p id="rp-progress-text" class="text-[11px] font-bold text-amber-400"></p>
+            <div class="rp-title-center">
+              <div id="rp-title" class="rp-title-text"></div>
+              <div class="rp-progress-meta">
+                <span id="rp-progress-text">Turn 1 / 2</span>
+                <span id="rp-accent-badge" class="accent-tag">en-US</span>
+              </div>
             </div>
-            <span id="rp-accent-badge" class="shrink-0 rounded-lg border border-slate-700 bg-slate-800/90 px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-sky-300">en-US</span>
+            <button id="btn-restart-scenario" type="button" class="rp-top-btn" title="1ターン目からやり直す">
+              ↺ 最初から
+            </button>
           </div>
 
           <!-- Progress Bar -->
-          <div class="h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
-            <div id="rp-progress-bar" class="h-full rounded-full bg-gradient-to-r from-amber-500 to-emerald-400 transition-all duration-300" style="width: 0%"></div>
+          <div class="progress-track">
+            <div id="rp-progress-bar" class="progress-fill" style="width:50%;"></div>
           </div>
 
-          <!-- Practice Mode Switcher (Lv1 / Lv2 / Lv3) -->
-          <div class="grid grid-cols-3 gap-1.5 rounded-xl border border-slate-800 bg-navy-900 p-1">
-            <button type="button" data-level="1" class="rp-level-btn rounded-lg py-2 text-xs font-bold transition">Lv.1 スクリプト</button>
-            <button type="button" data-level="2" class="rp-level-btn rounded-lg py-2 text-xs font-bold transition">Lv.2 ヒント</button>
-            <button type="button" data-level="3" class="rp-level-btn rounded-lg py-2 text-xs font-bold transition">Lv.3 ブラインド</button>
+          <!-- 3-Level Guide Switcher -->
+          <div class="level-switcher">
+            <button type="button" data-level="1" class="level-btn rp-level-btn">Lv.1 全文</button>
+            <button type="button" data-level="2" class="level-btn rp-level-btn">Lv.2 ヒント</button>
+            <button type="button" data-level="3" class="level-btn rp-level-btn">Lv.3 ブラインド</button>
           </div>
 
           <!-- GUEST CARD -->
-          <div id="guest-card" class="rounded-2xl border border-slate-700/80 bg-gradient-to-b from-navy-850 to-navy-900 p-4 shadow-lg transition-colors duration-200">
-            <div class="mb-2.5 flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-sky-500/20 text-xs font-extrabold text-sky-300">G</span>
-                <span class="text-xs font-bold uppercase tracking-wider text-sky-300">Guest</span>
-                <!-- Speaking Wave Indicator -->
-                <div id="guest-speaking-indicator" class="hidden items-center gap-0.5 rounded-full bg-amber-500/20 px-2 py-0.5">
-                  <span class="h-3 w-0.5 animate-wave rounded-full bg-amber-400" style="animation-delay: 0ms"></span>
-                  <span class="h-3 w-0.5 animate-wave rounded-full bg-amber-400" style="animation-delay: 140ms"></span>
-                  <span class="h-3 w-0.5 animate-wave rounded-full bg-amber-400" style="animation-delay: 280ms"></span>
-                  <span class="ml-1 text-[10px] font-extrabold text-amber-300">発話中</span>
-                </div>
+          <div id="guest-card" class="card-elevated">
+            <div class="speaker-head">
+              <div class="speaker-id">
+                <span class="avatar-badge avatar-guest">G</span>
+                <span class="speaker-label" style="color:var(--sky-300);">Guest</span>
+                <span id="guest-speaking-indicator" class="speaking-wave hidden">
+                  <span class="wave-bar" style="animation-delay:0ms"></span>
+                  <span class="wave-bar" style="animation-delay:140ms"></span>
+                  <span class="wave-bar" style="animation-delay:280ms"></span>
+                  <span style="margin-left:3px;">発話中</span>
+                </span>
               </div>
-
-              <div class="flex items-center gap-1.5">
-                <button id="btn-toggle-guest-en" type="button" class="rounded-lg border px-2 py-1 text-[11px] font-bold transition">英語</button>
-                <button id="btn-toggle-guest-ja" type="button" class="rounded-lg border px-2 py-1 text-[11px] font-bold transition">和訳</button>
-                <button id="btn-replay-guest" type="button" class="flex items-center gap-1 rounded-lg bg-sky-500/20 px-2.5 py-1 text-[11px] font-bold text-sky-300 transition hover:bg-sky-500/30 active:scale-95">
-                  <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
-                  </svg>
-                  <span>もう一度</span>
+              <div style="display:flex;align-items:center;gap:5px;">
+                <button id="btn-toggle-guest-en" type="button" class="mini-toggle on">英語</button>
+                <button id="btn-toggle-guest-ja" type="button" class="mini-toggle on">和訳</button>
+                <button id="btn-replay-guest" type="button" class="btn btn-sky-soft" style="padding:5px 9px;font-size:11px;border-radius:8px;">
+                  🔊 もう一度
                 </button>
               </div>
             </div>
 
-            <p id="rp-guest-en" class="text-base font-semibold leading-relaxed text-white"></p>
-            <p id="rp-guest-en-hidden-msg" class="hidden text-xs italic text-slate-400">（英語字幕 OFF — リスニングモード）</p>
-            <p id="rp-guest-ja" class="mt-1.5 text-xs leading-relaxed text-slate-400"></p>
+            <p id="rp-guest-en" class="dialogue-en"></p>
+            <p id="rp-guest-en-hidden-msg" class="hidden" style="font-size:12px;color:var(--text-muted);font-style:italic;">
+              （英語字幕 OFF — リスニングモード）
+            </p>
+            <p id="rp-guest-ja" class="dialogue-ja"></p>
           </div>
 
           <!-- STAFF PROMPT CARD -->
-          <div class="rounded-2xl border border-amber-500/25 bg-navy-900 p-4 shadow-lg">
-            <div class="mb-2.5 flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-500/20 text-xs font-extrabold text-amber-300">S</span>
-                <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Your Turn (Front Desk)</span>
+          <div class="card card-gold">
+            <div class="speaker-head">
+              <div class="speaker-id">
+                <span class="avatar-badge avatar-staff">S</span>
+                <span class="speaker-label" style="color:var(--gold-300);">Your Turn (Front Desk)</span>
               </div>
-              <div class="flex items-center gap-1.5">
-                <button id="btn-peek-staff" type="button" class="hidden rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1 text-[11px] font-bold text-slate-300 transition hover:text-amber-300 active:scale-95">チラ見</button>
-                <button id="btn-play-model" type="button" class="flex items-center gap-1 rounded-lg bg-amber-500/15 px-2.5 py-1 text-[11px] font-bold text-amber-300 transition hover:bg-amber-500/25 active:scale-95">
-                  <span>?? お手本を聞く</span>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <button id="btn-peek-staff" type="button" class="mini-toggle hidden">チラ見</button>
+                <button id="btn-play-model" type="button" class="btn btn-gold-soft" style="padding:5px 9px;font-size:11px;border-radius:8px;">
+                  🔊 お手本
                 </button>
               </div>
             </div>
 
-            <div id="rp-staff-en-box" class="rounded-xl bg-navy-950/75 p-3">
-              <p id="rp-staff-en" class="text-sm font-medium leading-relaxed text-slate-100 sm:text-base"></p>
+            <div id="rp-staff-en-box" class="staff-script-box">
+              <p id="rp-staff-en" class="dialogue-en" style="font-size:15px;"></p>
             </div>
 
-            <div id="rp-turn-idioms-wrap" class="mt-2.5 flex flex-wrap items-center gap-1.5"></div>
-            <p id="rp-staff-ja" class="mt-2.5 text-xs leading-relaxed text-slate-400"></p>
+            <div id="rp-turn-idioms-wrap" class="chip-row" style="margin-top:10px;"></div>
+            <p id="rp-staff-ja" class="dialogue-ja"></p>
 
-            <p id="rp-blind-placeholder" class="hidden rounded-xl border border-dashed border-slate-700 bg-navy-950/40 px-3 py-4 text-center text-xs text-slate-400">
-              ブラインドモード：自力で英語で返答してみましょう（右上の「チラ見」で確認できます）
-            </p>
+            <div id="rp-blind-placeholder" class="blind-box hidden">
+              ブラインドモード：ヒントを見ずに英語で返答してみましょう（右上の「チラ見」で確認可能）
+            </div>
           </div>
 
           <!-- SPEECH RECOGNITION & PRONUNCIATION FEEDBACK CARD -->
-          <div id="rp-eval-card" class="rounded-2xl border border-slate-800 bg-navy-900 p-4 shadow-lg">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold uppercase tracking-wider text-slate-400">発音・返答フィードバック</span>
-              <span id="rp-mic-status" class="text-xs font-bold text-slate-400">待機中</span>
+          <div id="rp-eval-card" class="card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <span style="font-size:11px;font-weight:800;letter-spacing:0.05em;text-transform:uppercase;color:var(--text-muted);">
+                発音・返答フィードバック
+              </span>
+              <span id="rp-mic-status" style="font-size:12px;font-weight:800;color:var(--text-muted);">待機中</span>
             </div>
 
             <!-- Live Interim Transcript -->
-            <div id="rp-live-box" class="mt-2.5 hidden rounded-xl border border-rose-500/50 bg-rose-500/10 p-3">
-              <div class="flex items-center gap-2">
-                <span class="h-2.5 w-2.5 animate-ping rounded-full bg-rose-400"></span>
-                <p class="text-[11px] font-extrabold text-rose-300">聞き取り中...</p>
+            <div id="rp-live-box" class="live-box hidden">
+              <div class="live-head">
+                <span class="live-dot"></span>
+                <span>聞き取り中...（話し終えるか「録音停止」で判定）</span>
               </div>
-              <p id="rp-live-transcript" class="mt-1 text-sm font-semibold text-white"></p>
+              <p id="rp-live-transcript" style="margin-top:6px;font-size:14px;font-weight:700;color:#fff;"></p>
             </div>
 
-            <!-- Scored Evaluation Result -->
-            <div id="rp-result-box" class="mt-3 hidden space-y-3.5">
+            <!-- Evaluation Result -->
+            <div id="rp-result-box" class="section-stack hidden" style="margin-top:12px;gap:12px;">
+              <!-- Celebration Badge & Score -->
+              <div id="rp-celebration-wrap" class="celebration-box">
+                <div id="rp-celebration-badge" class="celebration-badge"></div>
 
-              <!-- CELEBRATION VISUAL BADGE -->
-              <div id="rp-celebration-wrap" class="flex flex-col items-center justify-center rounded-2xl border border-slate-800 bg-navy-950/90 px-4 py-3.5 text-center">
-                <div id="rp-celebration-badge" class="inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-black tracking-wide"></div>
-
-                <div class="mt-2.5 flex w-full items-center justify-between gap-4">
-                  <div class="text-left">
-                    <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">一致率スコア</p>
-                    <div class="flex items-baseline gap-2">
-                      <span id="rp-score-num" class="text-3xl font-black text-emerald-400">0%</span>
-                      <span id="rp-best-turn-score" class="text-[11px] font-bold text-amber-400"></span>
+                <div class="score-row">
+                  <div>
+                    <div style="font-size:10px;font-weight:800;color:var(--text-muted);letter-spacing:0.04em;">一致率スコア</div>
+                    <div style="display:flex;align-items:baseline;gap:6px;margin-top:2px;">
+                      <span id="rp-score-num" class="score-value score-great">0%</span>
+                      <span id="rp-best-turn-score" style="font-size:11px;font-weight:800;color:var(--gold-400);"></span>
                     </div>
                   </div>
-                  <div class="flex-1">
-                    <div class="h-3 w-full overflow-hidden rounded-full bg-slate-800">
-                      <div id="rp-score-bar" class="h-full rounded-full bg-emerald-400 transition-all duration-500" style="width: 0%"></div>
+                  <div style="flex:1;">
+                    <div class="score-bar-track">
+                      <div id="rp-score-bar" class="score-bar-fill" style="width:0%;background:var(--emerald-400);"></div>
                     </div>
-                    <p id="rp-score-comment" class="mt-1.5 text-right text-[11px] font-bold text-slate-300"></p>
+                    <p id="rp-score-comment" style="margin-top:6px;text-align:right;font-size:11px;font-weight:700;color:var(--text-secondary);"></p>
                   </div>
                 </div>
               </div>
 
               <!-- Word-by-Word Tappable Pronunciation Chips -->
               <div>
-                <div class="mb-1.5 flex items-center justify-between gap-2">
-                  <span class="text-[11px] font-bold text-slate-400">単語別チェック（どの単語もタップで発音確認）</span>
-                  <div class="flex shrink-0 items-center gap-2 text-[10px] font-bold">
-                    <span class="text-emerald-400">● 一致</span>
-                    <span class="text-rose-400">● 要練習</span>
-                  </div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
+                  <span style="font-size:11px;font-weight:700;color:var(--text-muted);">単語別チェック（赤い単語タップで1語発音ドリル）</span>
+                  <span style="font-size:10px;font-weight:800;">
+                    <span style="color:var(--emerald-400);margin-right:8px;">● 一致</span>
+                    <span style="color:var(--rose-400);">● 要練習</span>
+                  </span>
                 </div>
-                <div id="rp-word-diff" class="flex flex-wrap gap-1.5 rounded-xl bg-navy-950/75 p-3 text-sm leading-relaxed"></div>
+                <div id="rp-word-diff" class="word-diff-wrap"></div>
               </div>
 
-              <!-- Target Idioms Clear Check -->
+              <!-- Target Idioms Check -->
               <div id="rp-idiom-eval-section" class="hidden">
-                <p class="mb-1.5 text-[11px] font-bold text-slate-400">ターゲット慣用表現クリア判定</p>
-                <div id="rp-idiom-eval-list" class="flex flex-wrap gap-1.5"></div>
+                <p style="font-size:11px;font-weight:700;color:var(--text-muted);margin-bottom:6px;">ターゲット慣用表現クリア判定</p>
+                <div id="rp-idiom-eval-list" class="chip-row"></div>
               </div>
 
               <!-- Recognized Transcript -->
-              <div class="rounded-xl border border-slate-800 bg-navy-950/50 px-3 py-2.5">
-                <p class="text-[10px] font-bold uppercase tracking-wider text-slate-500">You said（認識された英語）</p>
-                <p id="rp-you-said" class="mt-0.5 text-xs font-medium text-slate-200"></p>
-              </div>
-
-              <!-- Quick Action Row inside Feedback Card -->
-              <div class="grid grid-cols-3 gap-2 pt-1">
-                <button id="btn-eval-model" type="button" class="rounded-xl border border-amber-500/30 bg-amber-500/10 py-2.5 text-[11px] font-bold text-amber-300 transition hover:bg-amber-500/20 active:scale-95">
-                  🔊 お手本
-                </button>
-                <button id="btn-eval-retry" type="button" class="rounded-xl border border-sky-500/30 bg-sky-500/10 py-2.5 text-[11px] font-bold text-sky-300 transition hover:bg-sky-500/20 active:scale-95">
-                  🎤 もう一度話す
-                </button>
-                <button id="btn-eval-next" type="button" class="rounded-xl bg-emerald-500 py-2.5 text-[11px] font-extrabold text-navy-950 shadow-md shadow-emerald-500/20 transition hover:bg-emerald-400 active:scale-95">
-                  完了して次へ →
-                </button>
+              <div class="said-box">
+                <p style="font-size:10px;font-weight:800;text-transform:uppercase;color:var(--text-dim);">You said（認識された英語）</p>
+                <p id="rp-you-said" style="margin-top:3px;font-size:13px;color:var(--text-secondary);"></p>
               </div>
             </div>
 
-            <!-- Collapsible Manual Text Input (Useful for testing without mic) -->
-            <details class="mt-3 rounded-xl border border-slate-800/80 bg-navy-950/40 px-3 py-2">
-              <summary class="cursor-pointer select-none text-xs font-semibold text-slate-400 hover:text-slate-200">
-                テキスト入力で判定テスト（マイク不使用・動作確認用）
-              </summary>
-              <div class="mt-2 flex gap-2">
-                <input id="rp-manual-input" type="text" placeholder="英語の返答を入力して判定..." class="flex-1 rounded-lg border border-slate-700 bg-navy-900 px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-amber-500 focus:outline-none" />
-                <button id="btn-manual-eval" type="button" class="rounded-lg bg-amber-500 px-3.5 py-2 text-xs font-bold text-navy-950 hover:bg-amber-400 active:scale-95">判定</button>
+            <!-- Collapsible Manual Text Input Fallback -->
+            <details class="manual-details">
+              <summary>テキスト入力で判定テスト（マイク不使用時）</summary>
+              <div style="display:flex;gap:8px;margin-top:9px;">
+                <input id="rp-manual-input" class="input" type="text" placeholder="英語の返答を入力して判定..." style="font-size:13px;padding:8px 11px;" />
+                <button id="btn-manual-eval" type="button" class="btn btn-gold" style="flex-shrink:0;padding:8px 14px;">判定</button>
               </div>
             </details>
           </div>
         </div>
 
         <!-- Scenario End Summary Screen -->
-        <div id="rp-summary-state" class="hidden space-y-4">
-          <div class="rounded-2xl border border-amber-500/30 bg-gradient-to-b from-navy-850 to-navy-900 p-5 text-center shadow-xl">
-            <p class="text-xs font-extrabold uppercase tracking-widest text-amber-400">Scenario Complete</p>
-            <h2 id="summary-title" class="mt-1 text-lg font-extrabold text-white"></h2>
+        <div id="rp-summary-state" class="card-elevated card-gold hidden" style="text-align:center;">
+          <p style="font-size:11px;font-weight:900;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold-400);">
+            Scenario Complete
+          </p>
+          <h2 id="summary-title" style="margin-top:5px;font-size:18px;font-weight:900;color:#fff;"></h2>
 
-            <div class="mt-4 flex flex-col items-center">
-              <div id="summary-celebration-badge" class="mb-3 inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-black"></div>
-              <div class="inline-flex flex-col items-center justify-center rounded-2xl border border-slate-700/80 bg-navy-950/85 px-8 py-4">
-                <span class="text-xs font-semibold text-slate-400">平均一致率スコア</span>
-                <span id="summary-avg-score" class="mt-1 text-4xl font-black text-emerald-400">0%</span>
-                <span id="summary-record-badge" class="mt-1.5 hidden rounded-full bg-amber-500/20 px-2.5 py-0.5 text-[11px] font-extrabold text-amber-300">🏆 NEW BEST!</span>
-              </div>
+          <div style="margin-top:16px;display:flex;flex-direction:column;align-items:center;gap:10px;">
+            <div id="summary-celebration-badge" class="celebration-badge"></div>
+            <div style="padding:16px 34px;border-radius:16px;background:rgba(6,11,22,0.85);border:1px solid var(--border-strong);display:inline-flex;flex-direction:column;align-items:center;">
+              <span style="font-size:11px;font-weight:700;color:var(--text-muted);">平均一致率スコア</span>
+              <span id="summary-avg-score" style="margin-top:4px;font-size:40px;font-weight:900;line-height:1;">0%</span>
+              <span id="summary-record-badge" class="chip chip-gold hidden" style="margin-top:8px;">🏆 NEW BEST!</span>
             </div>
+          </div>
 
-            <!-- Cleared Idioms -->
-            <div class="mt-5 text-left">
-              <p class="mb-2 text-xs font-bold text-slate-300">ターゲット慣用表現の達成状況</p>
-              <div id="summary-idioms" class="flex flex-wrap gap-1.5"></div>
-            </div>
+          <div style="margin-top:20px;text-align:left;">
+            <p style="font-size:12px;font-weight:800;color:var(--text-secondary);margin-bottom:8px;">ターゲット慣用表現の達成状況</p>
+            <div id="summary-idioms" class="chip-row"></div>
+          </div>
 
-            <!-- Missed Words Drill -->
-            <div class="mt-4 text-left">
-              <p class="mb-2 text-xs font-bold text-slate-300">引っかかった単語（タップで発音ドリル）</p>
-              <div id="summary-missed-words" class="flex flex-wrap gap-1.5"></div>
-            </div>
+          <div style="margin-top:16px;text-align:left;">
+            <p style="font-size:12px;font-weight:800;color:var(--text-secondary);margin-bottom:8px;">引っかかった単語（タップで発音復習）</p>
+            <div id="summary-missed-words" class="chip-row"></div>
+          </div>
 
-            <div class="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-              <button id="btn-summary-repeat" type="button" class="rounded-xl bg-amber-500 py-3.5 text-sm font-extrabold text-navy-950 shadow-lg shadow-amber-500/20 transition hover:bg-amber-400 active:scale-95">
-                もう一度このシーンを練習
-              </button>
-              <button id="btn-summary-home" type="button" class="rounded-xl border border-slate-700 bg-slate-800 py-3.5 text-sm font-bold text-slate-100 transition hover:bg-slate-700 active:scale-95">
-                シナリオ一覧へ戻る
-              </button>
-            </div>
+          <div class="grid-2 grid-2-sm-stack" style="margin-top:22px;">
+            <button id="btn-summary-repeat" type="button" class="btn btn-gold" style="padding:14px;">
+              ↺ もう一度このシーンを練習
+            </button>
+            <button id="btn-summary-home" type="button" class="btn btn-ghost" style="padding:14px;">
+              シナリオ一覧へ戻る
+            </button>
           </div>
         </div>
       </section>
 
       <!-- =====================================================================
-           TAB 3: IMPORT / EXPORT / AI PROMPT (テキスト取込・AI作成)
+           TAB 3: IMPORT / EXPORT / AI PROMPT
            ===================================================================== -->
-      <section id="view-import" class="hidden space-y-5">
-        <!-- AI Generation Prompt Card -->
-        <div class="rounded-2xl border border-amber-500/30 bg-navy-900 p-4 shadow-lg">
-          <div class="flex items-center gap-2">
-            <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-500/20 text-amber-400">
-              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-              </svg>
-            </span>
-            <h2 class="text-sm font-extrabold text-white">AI生成用プロンプトをコピー</h2>
-          </div>
-          <p class="mt-1.5 text-xs leading-relaxed text-slate-400">
-            想定テーマを入れてコピーし、チャットに貼り付けるだけで <code class="rounded bg-slate-800 px-1 text-amber-300">===</code> 形式の新規シナリオを作成できます。
+      <section id="view-import" class="section-stack hidden">
+        <!-- AI Prompt Card -->
+        <div class="card card-gold">
+          <h2 class="card-title">⚡ AI教材生成用プロンプトをコピー</h2>
+          <p class="card-desc">
+            テーマを入力してコピーし、チャットに貼り付けるだけで <code>===</code> 形式の新規ロールプレイ教材を作成できます。
           </p>
-          <div class="mt-3 space-y-2.5">
-            <input id="ai-theme-input" type="text" placeholder="例：チェックアウト時の会計トラブル、深夜のタクシー手配" class="w-full rounded-xl border border-slate-700 bg-navy-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-amber-500 focus:outline-none" />
-            <button id="btn-copy-ai-prompt" type="button" class="flex w-full items-center justify-center gap-2 rounded-xl bg-amber-500 py-3 text-sm font-extrabold text-navy-950 shadow-md shadow-amber-500/20 transition hover:bg-amber-400 active:scale-95">
-              <span>AI生成用プロンプトをコピー</span>
+          <div style="margin-top:12px;display:flex;flex-direction:column;gap:9px;">
+            <input id="ai-theme-input" class="input" type="text" placeholder="例：チェックアウト時の精算トラブル、深夜のタクシー手配" />
+            <button id="btn-copy-ai-prompt" type="button" class="btn btn-gold btn-full" style="padding:13px;">
+              📋 AI教材生成用プロンプトをコピー
             </button>
           </div>
         </div>
 
         <!-- Bulk Import Card -->
-        <div class="rounded-2xl border border-slate-800 bg-navy-900 p-4 shadow-lg">
-          <div class="flex items-center justify-between">
-            <h2 class="text-sm font-extrabold text-white">テキスト一括取込（追記）</h2>
-            <button id="btn-insert-sample-format" type="button" class="text-xs font-bold text-amber-400 hover:underline">書式サンプルを挿入</button>
+        <div class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <h2 class="card-title">📥 テキスト一括取込（追記）</h2>
+            <button id="btn-insert-sample-format" type="button" style="font-size:12px;font-weight:800;color:var(--gold-400);">
+              書式サンプルを挿入
+            </button>
           </div>
-          <p class="mt-1 text-xs leading-relaxed text-slate-400">
-            <code class="rounded bg-slate-800 px-1 text-slate-200">===</code> 区切りで複数シナリオを追加できます。カスタム訛り音源用の <code class="rounded bg-slate-800 px-1 text-amber-300">G_AUDIO:</code> も利用可能です。
+          <p class="card-desc">
+            <code>===</code> 区切りで複数シナリオを追加可能。カスタム訛り音源用の <code>G_AUDIO:</code> にも対応しています。
           </p>
-          <textarea id="import-textarea" rows="9" placeholder="===&#10;TITLE: シナリオタイトル&#10;TAG: 夜勤, チェックイン&#10;ACCENT: en-US&#10;IDIOMS: pull up | all set&#10;G: Hello, I'd like to check in.&#10;G_JA: こんにちは、チェックインをお願いします。&#10;S: Welcome! Let me pull up your reservation.&#10;S_JA: ようこそ！ただいまご予約を呼び出します。&#10;===" class="mt-3 w-full rounded-xl border border-slate-700 bg-navy-950 p-3 font-mono text-xs leading-relaxed text-slate-100 placeholder-slate-600 focus:border-amber-500 focus:outline-none"></textarea>
-          <div class="mt-3 flex gap-2">
-            <button id="btn-run-import" type="button" class="flex-1 rounded-xl bg-emerald-500 py-3 text-sm font-extrabold text-navy-950 shadow-md shadow-emerald-500/20 transition hover:bg-emerald-400 active:scale-95">
+          <textarea id="import-textarea" class="textarea" rows="10" style="margin-top:10px;" placeholder="===&#10;TITLE: シナリオタイトル&#10;TAG: 夜勤, チェックイン&#10;ACCENT: en-US&#10;IDIOMS: pull up | all set&#10;G: Hello, I'd like to check in.&#10;G_JA: こんにちは、チェックインをお願いします。&#10;G_AUDIO: ./audio/custom_guest.mp3&#10;S: Welcome! Let me pull up your reservation.&#10;S_JA: ようこそ！ただいまご予約を呼び出します。&#10;==="></textarea>
+          <div style="display:flex;gap:8px;margin-top:10px;">
+            <button id="btn-run-import" type="button" class="btn btn-emerald" style="flex:1;padding:13px;">
               シナリオを追加取込
             </button>
-            <button id="btn-clear-import" type="button" class="rounded-xl border border-slate-700 bg-slate-800 px-4 py-3 text-xs font-bold text-slate-300 hover:bg-slate-700 active:scale-95">
+            <button id="btn-clear-import" type="button" class="btn btn-ghost" style="padding:13px 16px;">
               クリア
             </button>
           </div>
         </div>
 
-        <!-- Backup & Reset Card -->
-        <div class="rounded-2xl border border-slate-800 bg-navy-900 p-4 shadow-lg">
-          <h2 class="text-sm font-extrabold text-white">バックアップ・プリセット復元</h2>
-          <div class="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-            <button id="btn-export-all" type="button" class="flex items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-800 py-3 text-xs font-bold text-slate-100 transition hover:border-amber-500/50 hover:text-amber-300 active:scale-95">
-              <span>全シナリオをテキストコピー</span>
+        <!-- Export & Restore Card -->
+        <div class="card">
+          <h2 class="card-title">💾 バックアップ・プリセット復元</h2>
+          <div class="grid-2 grid-2-sm-stack" style="margin-top:12px;">
+            <button id="btn-export-all" type="button" class="btn btn-ghost" style="padding:12px;">
+              📋 全シナリオをテキスト書き出し
             </button>
-            <button id="btn-reset-presets" type="button" class="flex items-center justify-center gap-2 rounded-xl border border-rose-500/30 bg-rose-500/10 py-3 text-xs font-bold text-rose-300 transition hover:bg-rose-500/20 active:scale-95">
-              <span>初期5シナリオに戻す</span>
+            <button id="btn-reset-presets" type="button" class="btn btn-rose-soft" style="padding:12px;">
+              ↺ 初期5シナリオを復元
             </button>
           </div>
         </div>
       </section>
 
       <!-- =====================================================================
-           TAB 4: SETTINGS (設定 — 達成フィードバック音 & 音声エンジン)
+           TAB 4: SETTINGS
            ===================================================================== -->
-      <section id="view-settings" class="hidden space-y-5">
+      <section id="view-settings" class="section-stack hidden">
 
-        <!-- CARD 1: FEEDBACK AUDIO & CELEBRATION SETTINGS (HIGHLIGHTED) -->
-        <div class="rounded-2xl border border-emerald-500/35 bg-gradient-to-b from-navy-850 to-navy-900 p-4 shadow-xl">
-          <div class="flex items-center gap-2">
-            <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-400">
-              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
-              </svg>
-            </span>
-            <div>
-              <h2 class="text-sm font-extrabold text-white">達成フィードバック音・音声設定</h2>
-              <p class="text-[11px] text-emerald-300/90">80%以上でチャイム＋「Great! / Perfect!」を再生</p>
-            </div>
+        <!-- CARD 1: OPERATION SETTINGS (Retry Auto-Play) -->
+        <div class="card card-gold">
+          <h2 class="card-title">🎛 ロールプレイ操作設定</h2>
+          <div style="margin-top:12px;display:flex;flex-direction:column;gap:10px;">
+            <label class="toggle-row">
+              <div>
+                <div class="toggle-title">「もう一度やり直す」時にゲスト音声も自動再生する</div>
+                <div class="toggle-sub">ON：やり直し押下後すぐゲスト発話を最初から再再生（再生中もマイクで即割り込み可能）／OFF：待機状態に戻すのみ</div>
+              </div>
+              <input id="setting-retry-autoplay" type="checkbox" class="switch gold" />
+            </label>
           </div>
+        </div>
 
-          <div class="mt-4 space-y-3">
-            <!-- Toggle SE -->
-            <label class="flex cursor-pointer items-center justify-between rounded-xl border border-slate-800 bg-navy-950/75 px-3.5 py-3">
+        <!-- CARD 2: FEEDBACK SOUND & VOICE SETTINGS -->
+        <div class="card-elevated card-emerald">
+          <h2 class="card-title">🎉 達成フィードバック音・褒め音声設定</h2>
+          <p class="card-desc">80%以上で上昇チャイム＋「Great!」、95%以上でファンファーレ＋「Perfect!」を鳴らします。</p>
+
+          <div style="margin-top:12px;display:flex;flex-direction:column;gap:10px;">
+            <label class="toggle-row">
               <div>
-                <p class="text-xs font-bold text-slate-100">フィードバック効果音 (SE)</p>
-                <p class="text-[11px] text-slate-400">達成時にWeb Audioチャイムを鳴らす（オフライン対応）</p>
+                <div class="toggle-title">効果音 (SE) を鳴らす</div>
+                <div class="toggle-sub">Web Audio APIで生成するオフライン対応のチャイム</div>
               </div>
-              <input id="setting-fb-se" type="checkbox" class="h-5 w-5 rounded accent-emerald-500" />
+              <input id="setting-fb-se" type="checkbox" class="switch" />
             </label>
 
-            <!-- Toggle Voice -->
-            <label class="flex cursor-pointer items-center justify-between rounded-xl border border-slate-800 bg-navy-950/75 px-3.5 py-3">
+            <label class="toggle-row">
               <div>
-                <p class="text-xs font-bold text-slate-100">フィードバック音声（「Great!」「Perfect!」等）</p>
-                <p class="text-[11px] text-slate-400">チャイム直後にクリアな英語ボイスで褒める</p>
+                <div class="toggle-title">褒め音声（「Great!」「Perfect!」等）を再生</div>
+                <div class="toggle-sub">チャイムから約0.22秒後にクリアな英語ボイスで祝福</div>
               </div>
-              <input id="setting-fb-voice" type="checkbox" class="h-5 w-5 rounded accent-emerald-500" />
+              <input id="setting-fb-voice" type="checkbox" class="switch" />
             </label>
 
-            <!-- Threshold Selector -->
-            <div class="rounded-xl border border-slate-800 bg-navy-950/75 px-3.5 py-3">
-              <div class="flex items-center justify-between gap-2">
-                <label for="setting-fb-threshold" class="text-xs font-bold text-slate-100">達成ライン（Great! 発動スコア）</label>
-                <select id="setting-fb-threshold" class="rounded-lg border border-slate-700 bg-navy-900 px-3 py-1.5 text-xs font-extrabold text-emerald-400 focus:border-emerald-500 focus:outline-none">
-                  <option value="70">70% 以上</option>
-                  <option value="80">80% 以上（標準）</option>
-                  <option value="85">85% 以上</option>
-                  <option value="90">90% 以上</option>
-                </select>
-              </div>
+            <div class="toggle-row" style="cursor:default;">
+              <label for="setting-fb-threshold" class="toggle-title">達成ライン（Great! 発動スコア）</label>
+              <select id="setting-fb-threshold" class="select" style="width:auto;min-width:128px;padding:7px 10px;font-size:12px;font-weight:800;color:var(--emerald-300);">
+                <option value="70">70% 以上</option>
+                <option value="75">75% 以上</option>
+                <option value="80">80% 以上（標準）</option>
+                <option value="85">85% 以上</option>
+                <option value="90">90% 以上</option>
+              </select>
             </div>
 
             <!-- Instant Test Buttons -->
-            <div class="grid grid-cols-1 gap-2 pt-1 sm:grid-cols-2">
-              <button id="btn-test-great" type="button" class="flex items-center justify-center gap-1.5 rounded-xl border border-emerald-500/40 bg-emerald-500/15 py-3 text-xs font-extrabold text-emerald-300 transition hover:bg-emerald-500/25 active:scale-95">
+            <div class="grid-2 grid-2-sm-stack">
+              <button id="btn-test-great" type="button" class="btn btn-emerald-soft" style="padding:12px;">
                 <span id="label-test-great">🔊 80% (Great!) をテスト</span>
               </button>
-              <button id="btn-test-perfect" type="button" class="flex items-center justify-center gap-1.5 rounded-xl border border-amber-400/50 bg-amber-500/15 py-3 text-xs font-extrabold text-amber-300 transition hover:bg-amber-500/25 active:scale-95">
-                <span>🔊 95% (Perfect!) をテスト</span>
+              <button id="btn-test-perfect" type="button" class="btn btn-gold-soft" style="padding:12px;">
+                🔊 95% (Perfect!) をテスト
               </button>
             </div>
 
-            <!-- Editable Phrase Lists -->
-            <div class="space-y-2.5 pt-1">
-              <div>
-                <label for="setting-phrases-great" class="mb-1 block text-[11px] font-bold text-slate-300">達成時（80%〜94%）の音声フレーズ（カンマ区切り）</label>
-                <input id="setting-phrases-great" type="text" class="w-full rounded-xl border border-slate-700 bg-navy-950 px-3 py-2 text-xs text-white focus:border-emerald-500 focus:outline-none" />
-              </div>
-              <div>
-                <label for="setting-phrases-perfect" class="mb-1 block text-[11px] font-bold text-slate-300">完璧時（95%〜100%）の音声フレーズ（カンマ区切り）</label>
-                <input id="setting-phrases-perfect" type="text" class="w-full rounded-xl border border-slate-700 bg-navy-950 px-3 py-2 text-xs text-white focus:border-amber-500 focus:outline-none" />
-              </div>
-              <div>
-                <label for="setting-fb-custom-audio" class="mb-1 block text-[11px] font-bold text-slate-400">カスタム達成音声URL（任意・ElevenLabs等のMP3差し替え用）</label>
-                <input id="setting-fb-custom-audio" type="text" placeholder="例: ./audio/great.mp3（空欄なら標準英語ボイスを使用）" class="w-full rounded-xl border border-slate-700 bg-navy-950 px-3 py-2 text-xs text-white placeholder-slate-600 focus:border-emerald-500 focus:outline-none" />
-              </div>
+            <div>
+              <label for="setting-phrases-great" class="field-label">Great! 褒めフレーズ（カンマ区切り・ランダム再生）</label>
+              <input id="setting-phrases-great" class="input" type="text" />
+            </div>
+
+            <div>
+              <label for="setting-phrases-perfect" class="field-label">Perfect! (95%以上) 褒めフレーズ（カンマ区切り）</label>
+              <input id="setting-phrases-perfect" class="input" type="text" />
+            </div>
+
+            <div>
+              <label for="setting-fb-custom-audio" class="field-label">カスタム褒め音声URL（任意・空欄なら標準英語音声）</label>
+              <input id="setting-fb-custom-audio" class="input" type="text" placeholder="例: ./audio/great.mp3" />
             </div>
           </div>
         </div>
 
-        <!-- CARD 2: GUEST VOICE & ACCENT SETTINGS -->
-        <div class="rounded-2xl border border-slate-800 bg-navy-900 p-4 shadow-lg">
-          <h2 class="text-sm font-extrabold text-white">ゲスト音声・アクセント設定</h2>
-
-          <div class="mt-3.5 space-y-3.5">
-            <!-- Random Accent Mode -->
-            <label class="flex cursor-pointer items-center justify-between rounded-xl border border-slate-800 bg-navy-950/75 px-3.5 py-3">
+        <!-- CARD 3: VOICE ENGINE & ACCENT -->
+        <div class="card">
+          <h2 class="card-title">🗣 音声エンジン・アクセント設定</h2>
+          <div style="margin-top:12px;display:flex;flex-direction:column;gap:12px;">
+            <label class="toggle-row">
               <div>
-                <p class="text-xs font-bold text-slate-100">ランダム訛りモード</p>
-                <p class="text-[11px] text-slate-400">シナリオ開始ごとに米/英/豪/印などの英語音声を自動切替</p>
+                <div class="toggle-title">ランダム訛りモード</div>
+                <div class="toggle-sub">シナリオ開始ごとに米・英・豪・印などの英語音声を自動切替</div>
               </div>
-              <input id="setting-random-accent" type="checkbox" class="h-5 w-5 rounded accent-amber-500" />
+              <input id="setting-random-accent" type="checkbox" class="switch gold" />
             </label>
 
-            <!-- Accent Filter -->
             <div>
-              <label for="setting-accent-filter" class="mb-1.5 block text-xs font-bold text-slate-300">アクセント選択（ロケール）</label>
-              <select id="setting-accent-filter" class="w-full rounded-xl border border-slate-700 bg-navy-950 px-3 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none">
+              <label for="setting-accent-filter" class="field-label">アクセント絞り込み（ロケール）</label>
+              <select id="setting-accent-filter" class="select">
                 <option value="all">すべての英語音声 (en-*)</option>
                 <option value="en-US">アメリカ英語 (en-US)</option>
                 <option value="en-GB">イギリス英語 (en-GB)</option>
@@ -587,64 +1696,75 @@
               </select>
             </div>
 
-            <!-- Voice Dropdown -->
             <div>
-              <label for="setting-voice-select" class="mb-1.5 block text-xs font-bold text-slate-300">ブラウザ標準音声（Web Speech API）</label>
-              <select id="setting-voice-select" class="w-full rounded-xl border border-slate-700 bg-navy-950 px-3 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none"></select>
+              <label for="setting-voice-select" class="field-label">ブラウザ標準英語音声（Web Speech API）</label>
+              <select id="setting-voice-select" class="select"></select>
             </div>
 
-            <!-- Speech Rate & Pitch -->
-            <div class="grid grid-cols-2 gap-3">
-              <div class="rounded-xl border border-slate-800 bg-navy-950/60 p-3">
-                <div class="flex justify-between text-xs font-bold">
-                  <span class="text-slate-300">再生速度</span>
-                  <span id="setting-rate-val" class="text-amber-400">1.00x</span>
+            <div class="grid-2">
+              <div style="padding:10px 12px;border-radius:12px;background:rgba(6,11,22,0.65);border:1px solid var(--border-subtle);">
+                <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;">
+                  <span>読み上げ速度</span>
+                  <span id="setting-rate-val" style="color:var(--gold-400);">1.00x</span>
                 </div>
-                <input id="setting-rate" type="range" min="0.7" max="1.3" step="0.05" value="1.0" class="mt-2 w-full accent-amber-500" />
+                <input id="setting-rate" class="range-input" type="range" min="0.7" max="1.3" step="0.05" value="1.0" />
               </div>
-              <div class="rounded-xl border border-slate-800 bg-navy-950/60 p-3">
-                <div class="flex justify-between text-xs font-bold">
-                  <span class="text-slate-300">声の高さ</span>
-                  <span id="setting-pitch-val" class="text-amber-400">1.00</span>
+
+              <div style="padding:10px 12px;border-radius:12px;background:rgba(6,11,22,0.65);border:1px solid var(--border-subtle);">
+                <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;">
+                  <span>声の高さ</span>
+                  <span id="setting-pitch-val" style="color:var(--gold-400);">1.00</span>
                 </div>
-                <input id="setting-pitch" type="range" min="0.7" max="1.3" step="0.05" value="1.0" class="mt-2 w-full accent-amber-500" />
+                <input id="setting-pitch" class="range-input" type="range" min="0.7" max="1.3" step="0.05" value="1.0" />
               </div>
             </div>
 
-            <!-- Guest Voice Test -->
-            <button id="btn-test-guest-voice" type="button" class="w-full rounded-xl border border-sky-500/40 bg-sky-500/15 py-2.5 text-xs font-extrabold text-sky-300 transition hover:bg-sky-500/25 active:scale-95">
+            <button id="btn-test-guest-voice" type="button" class="btn btn-sky-soft btn-full" style="padding:11px;">
               🔊 ゲスト音声をテスト再生
             </button>
           </div>
         </div>
 
-        <!-- CARD 3: EXTENSIBLE ELEVENLABS / CUSTOM ACCENT AUDIO -->
-        <div class="rounded-2xl border border-slate-800 bg-navy-900 p-4 shadow-lg">
+        <!-- CARD 4: ELEVENLABS & CUSTOM AUDIO EXTENSION -->
+        <div class="card">
           <details>
-            <summary class="cursor-pointer select-none text-xs font-extrabold text-amber-400">
-              拡張設定：ElevenLabs API / カスタム訛り音源（AAVE等）
+            <summary style="cursor:pointer;font-size:13px;font-weight:800;color:var(--gold-400);user-select:none;">
+              🔌 拡張設定：ElevenLabs API / カスタム訛り音源 (G_AUDIO)
             </summary>
-            <div class="mt-3 space-y-3 text-xs text-slate-300">
-              <p class="leading-relaxed text-slate-400">
-                シナリオ内に <code class="rounded bg-slate-800 px-1 text-amber-300">G_AUDIO: ./audio/line1.mp3</code> を記述すると、最優先でその音声ファイルが再生されます。また、ElevenLabs APIを有効化すると任意のカスタムボイスでゲスト発話を生成できます（失敗時は自動で標準音声へフォールバック）。
+            <div style="margin-top:12px;display:flex;flex-direction:column;gap:11px;">
+              <p class="card-desc">
+                シナリオ内に <code>G_AUDIO: ./audio/sample.mp3</code> を書くと最優先で再生されます。ElevenLabs APIを有効化すると、任意の訛り・声質のカスタムボイスでゲスト音声を生成できます（通信失敗時は自動で標準音声にフォールバック）。
               </p>
-              <label class="flex cursor-pointer items-center gap-2.5 font-bold text-slate-200">
-                <input id="setting-el-enabled" type="checkbox" class="h-4 w-4 rounded accent-amber-500" />
-                <span>ElevenLabs TTSを有効にする</span>
+
+              <label class="toggle-row">
+                <div class="toggle-title">ElevenLabs TTSを有効にする</div>
+                <input id="setting-el-enabled" type="checkbox" class="switch gold" />
               </label>
+
               <div>
-                <label class="mb-1 block text-[11px] font-semibold text-slate-400">ElevenLabs API Key（端末内のみ保存）</label>
-                <input id="setting-el-key" type="password" placeholder="sk_..." class="w-full rounded-lg border border-slate-700 bg-navy-950 px-3 py-2 text-xs text-white placeholder-slate-600 focus:border-amber-500 focus:outline-none" />
+                <label for="setting-el-key" class="field-label">ElevenLabs API Key（この端末内にのみ保存）</label>
+                <input id="setting-el-key" class="input" type="password" placeholder="sk_..." />
               </div>
+
               <div>
-                <label class="mb-1 block text-[11px] font-semibold text-slate-400">Voice ID</label>
-                <input id="setting-el-voice" type="text" placeholder="例: 21m00Tcm4TlvDq8ikWAM" class="w-full rounded-lg border border-slate-700 bg-navy-950 px-3 py-2 text-xs text-white placeholder-slate-600 focus:border-amber-500 focus:outline-none" />
+                <label for="setting-el-voice" class="field-label">Voice ID</label>
+                <input id="setting-el-voice" class="input" type="text" placeholder="例: 21m00Tcm4TlvDq8ikWAM" />
+              </div>
+
+              <div>
+                <label for="setting-el-model" class="field-label">モデル選択</label>
+                <select id="setting-el-model" class="select">
+                  <option value="eleven_multilingual_v2">eleven_multilingual_v2（高品質・多言語）</option>
+                  <option value="eleven_turbo_v2_5">eleven_turbo_v2_5（低遅延・バランス）</option>
+                  <option value="eleven_flash_v2_5">eleven_flash_v2_5（超低遅延）</option>
+                  <option value="eleven_monolingual_v1">eleven_monolingual_v1（英語特化）</option>
+                </select>
               </div>
             </div>
           </details>
         </div>
 
-        <button id="btn-save-settings" type="button" class="w-full rounded-2xl bg-amber-500 py-3.5 text-sm font-extrabold text-navy-950 shadow-lg shadow-amber-500/20 transition hover:bg-amber-400 active:scale-[0.98]">
+        <button id="btn-save-settings" type="button" class="btn btn-gold btn-full" style="padding:15px;font-size:15px;border-radius:15px;">
           設定を保存する
         </button>
       </section>
@@ -652,52 +1772,66 @@
     </main>
 
     <!-- =======================================================================
-         STICKY ROLEPLAY ACTION BAR (Thumb-Friendly Manual Mic + Barge-In)
+         STICKY ROLEPLAY ACTION DOCK
+         Primary Row: [Left 62%: 🎤 マイクで返答] + [Right 38%: ↺ もう一度やり直す]
+         Sub Row:     [🔊 お手本音声を聞く]       + [✅ 完了して次へ]
          ======================================================================= -->
-    <div id="roleplay-action-bar" class="fixed bottom-[64px] left-1/2 z-30 hidden w-full max-w-2xl -translate-x-1/2 border-t border-slate-800/90 bg-navy-900/95 px-4 py-2.5 backdrop-blur-md">
-      <div class="flex items-center gap-2.5">
-        <!-- Manual Mic Button (Always Active for Forced Intervention / Barge-In) -->
-        <button id="btn-mic-action" type="button" class="relative flex flex-1 items-center justify-center gap-2 rounded-2xl bg-amber-500 px-4 py-3.5 text-sm font-extrabold text-navy-950 shadow-lg shadow-amber-500/25 transition active:scale-[0.98]">
-          <span id="mic-pulse-ring" class="pointer-events-none absolute inset-0 hidden animate-pulseRing rounded-2xl border-2 border-rose-400"></span>
-          <svg class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
-          </svg>
-          <span id="mic-btn-label">マイクで返答</span>
-          <span id="barge-in-badge" class="hidden rounded-full bg-navy-950/90 px-2 py-0.5 text-[10px] font-extrabold text-amber-300">割り込みOK</span>
+    <div id="roleplay-dock" class="roleplay-dock hidden">
+      <div class="dock-primary-row">
+        <!-- LEFT (62%): Manual Mic + Forced Barge-In / Stop Recording -->
+        <button id="btn-mic-action" type="button" class="mic-main-btn">
+          <span id="mic-pulse-ring" class="mic-pulse-ring hidden"></span>
+          <span id="mic-icon-emoji" style="font-size:18px;line-height:1;">🎤</span>
+          <span class="mic-label-stack">
+            <span id="mic-btn-label">マイクで返答</span>
+            <span id="barge-in-badge" class="barge-sub-pill hidden">割り込みOK</span>
+          </span>
         </button>
 
-        <!-- Complete & Next Turn -->
-        <button id="btn-next-turn" type="button" class="flex shrink-0 items-center justify-center gap-1 rounded-2xl border border-emerald-500/40 bg-emerald-500/15 px-4 py-3.5 text-xs font-extrabold text-emerald-300 transition hover:bg-emerald-500/25 active:scale-[0.98] sm:text-sm">
-          <span id="next-btn-label">完了して次へ</span>
-          <span>→</span>
+        <!-- RIGHT (38%): Instant Turn Retry Right Next to Mic -->
+        <button id="btn-retry-turn" type="button" class="retry-side-btn">
+          <span class="retry-icon-line">↺</span>
+          <span>もう一度<br />やり直す</span>
+        </button>
+      </div>
+
+      <div class="dock-sub-row">
+        <button id="btn-dock-model" type="button" class="dock-sub-btn btn-gold-soft">
+          🔊 お手本音声を聞く
+        </button>
+        <button id="btn-next-turn" type="button" class="dock-sub-btn btn-emerald-soft">
+          <span id="next-btn-label">✅ 完了して次へ</span>
         </button>
       </div>
     </div>
 
     <!-- =======================================================================
-         4-TAB MOBILE BOTTOM NAVIGATION BAR
+         BOTTOM 4-TAB NAVIGATION BAR
          ======================================================================= -->
-    <nav id="bottom-nav" class="fixed bottom-0 left-1/2 z-40 grid h-[64px] w-full max-w-2xl -translate-x-1/2 grid-cols-4 border-t border-slate-800 bg-navy-950/95 px-2 backdrop-blur-md">
-      <button id="nav-scenarios" type="button" class="flex flex-col items-center justify-center gap-1 text-[10px] font-bold transition">
-        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+    <nav class="bottom-nav" aria-label="メインメニュー">
+      <button id="nav-scenarios" type="button" class="nav-btn active">
+        <svg width="21" height="21" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
         </svg>
         <span>シナリオ一覧</span>
       </button>
-      <button id="nav-roleplay" type="button" class="flex flex-col items-center justify-center gap-1 text-[10px] font-bold transition">
-        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+
+      <button id="nav-roleplay" type="button" class="nav-btn">
+        <svg width="21" height="21" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
         </svg>
         <span>ロールプレイ</span>
       </button>
-      <button id="nav-import" type="button" class="flex flex-col items-center justify-center gap-1 text-[10px] font-bold transition">
-        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+
+      <button id="nav-import" type="button" class="nav-btn">
+        <svg width="21" height="21" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M9 13h6m-3-3v6m5 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
         </svg>
         <span>取込・AI作成</span>
       </button>
-      <button id="nav-settings" type="button" class="flex flex-col items-center justify-center gap-1 text-[10px] font-bold transition">
-        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+
+      <button id="nav-settings" type="button" class="nav-btn">
+        <svg width="21" height="21" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
           <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
         </svg>
@@ -707,55 +1841,51 @@
 
   </div>
 
-  <!-- =======================================================================
-       MODAL: SCENARIO TEXT EDITOR
-       ======================================================================= -->
-  <div id="modal-edit" class="fixed inset-0 z-50 hidden items-end justify-center bg-black/75 backdrop-blur-sm sm:items-center">
-    <div class="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-t-3xl border border-slate-700/80 bg-navy-900 p-5 shadow-2xl sm:rounded-3xl">
-      <div class="mb-3 flex items-center justify-between">
-        <h3 class="text-base font-extrabold text-white">シナリオ編集（テキスト形式）</h3>
-        <button id="btn-close-edit" type="button" class="rounded-xl bg-slate-800 p-2 text-slate-400 hover:text-white">
-          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
+  <!-- =========================================================================
+       MODAL: SCENARIO DIRECT TEXT EDITOR
+       ========================================================================= -->
+  <div id="modal-edit" class="modal-backdrop hidden">
+    <div class="modal-panel">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+        <h3 class="card-title">シナリオ編集（テキスト形式）</h3>
+        <button id="btn-close-edit" type="button" class="btn btn-ghost" style="padding:6px 10px;">✕</button>
       </div>
-      <textarea id="edit-textarea" rows="13" class="w-full rounded-xl border border-slate-700 bg-navy-950 p-3 font-mono text-xs leading-relaxed text-slate-100 focus:border-amber-500 focus:outline-none"></textarea>
-      <div class="mt-3 flex gap-2.5">
-        <button id="btn-save-edit" type="button" class="flex-1 rounded-xl bg-emerald-500 py-3 text-sm font-extrabold text-navy-950 hover:bg-emerald-400 active:scale-95">変更を保存</button>
-        <button id="btn-cancel-edit" type="button" class="rounded-xl border border-slate-700 bg-slate-800 px-5 py-3 text-sm font-bold text-slate-300 hover:bg-slate-700 active:scale-95">キャンセル</button>
+      <textarea id="edit-textarea" class="textarea" rows="14"></textarea>
+      <div style="display:flex;gap:10px;margin-top:12px;">
+        <button id="btn-save-edit" type="button" class="btn btn-emerald" style="flex:1;padding:12px;">変更を保存</button>
+        <button id="btn-cancel-edit" type="button" class="btn btn-ghost" style="padding:12px 18px;">キャンセル</button>
       </div>
     </div>
   </div>
 
-  <!-- =======================================================================
-       MODAL: CUSTOM CONFIRMATION DIALOG (Never uses window.confirm)
-       ======================================================================= -->
-  <div id="modal-confirm" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 px-4 backdrop-blur-sm">
-    <div class="w-full max-w-sm rounded-2xl border border-slate-700 bg-navy-900 p-5 shadow-2xl">
-      <h3 id="confirm-title" class="text-base font-extrabold text-white">確認</h3>
-      <p id="confirm-message" class="mt-2 text-xs leading-relaxed text-slate-300"></p>
-      <div class="mt-5 flex justify-end gap-2.5">
-        <button id="btn-confirm-cancel" type="button" class="rounded-xl border border-slate-700 bg-slate-800 px-4 py-2.5 text-xs font-bold text-slate-300 hover:bg-slate-700">キャンセル</button>
-        <button id="btn-confirm-ok" type="button" class="rounded-xl bg-rose-500 px-4 py-2.5 text-xs font-extrabold text-white hover:bg-rose-400">実行する</button>
+  <!-- =========================================================================
+       MODAL: CUSTOM CONFIRM DIALOG (No window.confirm)
+       ========================================================================= -->
+  <div id="modal-confirm" class="modal-backdrop hidden">
+    <div class="modal-panel sm">
+      <h3 id="confirm-title" class="card-title">確認</h3>
+      <p id="confirm-message" class="card-desc" style="margin-top:8px;color:var(--text-secondary);"></p>
+      <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:18px;">
+        <button id="btn-confirm-cancel" type="button" class="btn btn-ghost" style="padding:9px 14px;">キャンセル</button>
+        <button id="btn-confirm-ok" type="button" class="btn btn-rose-soft" style="padding:9px 16px;background:var(--rose-500);color:#fff;border-color:var(--rose-500);">実行する</button>
       </div>
     </div>
   </div>
 
-  <!-- =======================================================================
-       TOAST NOTIFICATION CONTAINER (Never uses window.alert)
-       ======================================================================= -->
-  <div id="toast-container" class="pointer-events-none fixed left-1/2 top-16 z-50 flex w-[92%] max-w-md -translate-x-1/2 flex-col gap-2"></div>
+  <!-- =========================================================================
+       TOAST NOTIFICATIONS (No window.alert)
+       ========================================================================= -->
+  <div id="toast-container" class="toast-container"></div>
 
-  <!-- =======================================================================
-       APPLICATION LOGIC
-       ======================================================================= -->
+  <!-- =========================================================================
+       APPLICATION SCRIPT
+       ========================================================================= -->
   <script>
     'use strict';
 
-    /* =====================================================================
+    /* =========================================================================
        1. PRESET NIGHT-SHIFT HOTEL SCENARIOS (5 Default Scenarios)
-       ===================================================================== */
+       ========================================================================= */
     const PRESET_SCENARIOS_TEXT = `===
 TITLE: レイトチェックイン（フライト遅延・深夜到着）
 TAG: 夜勤, チェックイン
@@ -784,7 +1914,7 @@ S: I completely understand. I'll get this sorted out immediately—please call m
 S_JA: おっしゃる通りです。すぐに対処いたしますので、もし続くようでしたらまたすぐにお電話ください。
 ===
 TITLE: 深夜の設備トラブル（空調・備品不具合）
-TAG: 夜勤, トラブル
+TAG: 夜勤, 設備トラブル
 ACCENT: en-US
 IDIOMS: out of our control | work around | pass this along | make it up to you
 G: My room is freezing, and the thermostat won't turn up!
@@ -797,7 +1927,7 @@ S: Not at all. Let's work around this tonight—I'll bring up a space heater and
 S_JA: とんでもございません。今夜の代替策として、すぐに小型ヒーターと追加の毛布をお持ちします。また、明日のお部屋移動と埋め合わせの件も朝のシフトへ確実に引き継いでおきます。
 ===
 TITLE: 酔客対応・深夜のルール違反（ロビーでの騒ぎ・未登録者の入室）
-TAG: 夜勤, 酔客対応
+TAG: 夜勤, ルール説明
 ACCENT: en-US
 IDIOMS: keep our voices down | goes against our policy | hands are tied | call it a night
 G: Come on, man, my buddy's just coming up for one drink!
@@ -810,7 +1940,7 @@ S: I'm afraid my hands are tied for security reasons. You're welcome to chat qui
 S_JA: セキュリティ上、私どもではどうにも判断できかねるのです。ロビーでお静かにお話しいただくか、今夜はこのあたりでお開きにしていただけますと幸いです。
 ===
 TITLE: 深夜のロックアウト（鍵の締め出し）
-TAG: 夜勤, トラブル
+TAG: 夜勤, トラブル対応
 ACCENT: en-US
 IDIOMS: locked out | pull up | bear with me | take care of
 G: Oh no, I stepped out to the vending machine and got locked out of room 504!
@@ -823,7 +1953,7 @@ S: Got it, Mr. Smith. I'll issue a spare key and take care of this right away so
 S_JA: 確認いたしました、スミス様。すぐにお休みいただけるよう、スペアキーを発行して対応いたしますね。
 ===`;
 
-    // Preserving storage keys so existing user data on GitHub Pages migrates smoothly
+    // Maintain storage key compatibility with previous versions
     const STORAGE_KEYS = {
       SCENARIOS: 'fd_rp_scenarios_v1',
       SETTINGS: 'fd_rp_settings_v1',
@@ -831,14 +1961,16 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
     };
 
     const DEFAULT_SETTINGS = {
-      // Feedback Celebration Settings
+      // Operation setting: Auto-replay guest voice when tapping "もう一度やり直す"
+      retryAutoPlayGuest: true,
+      // Celebration feedback settings
       feedbackSeEnabled: true,
       feedbackVoiceEnabled: true,
       feedbackThreshold: 80,
       greatPhrases: 'Great!, Awesome!, Nice job!, Well done!',
       perfectPhrases: 'Perfect!, Excellent!, Spot on!, Outstanding!',
       feedbackCustomAudioUrl: '',
-      // Guest Audio & Practice Settings
+      // Voice engine settings
       randomAccent: false,
       accentFilter: 'all',
       voiceURI: '',
@@ -847,14 +1979,16 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
       elEnabled: false,
       elApiKey: '',
       elVoiceId: '',
+      elModelId: 'eleven_multilingual_v2',
+      // Practice display toggles
       showGuestEn: true,
       showGuestJa: true,
       staffLevel: 1,
     };
 
-    /* =====================================================================
-       2. SAFE STORAGE, TOAST & CLIPBOARD HELPERS
-       ===================================================================== */
+    /* =========================================================================
+       2. SAFE STORAGE, TOAST, CLIPBOARD & CONFIRM MODAL HELPERS
+       ========================================================================= */
     const SafeStorage = {
       get(key, fallback) {
         try {
@@ -893,24 +2027,19 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
     function showToast(message, type = 'info') {
       const container = document.getElementById('toast-container');
       const el = document.createElement('div');
-      const colorClass =
-        type === 'success'
-          ? 'border-emerald-500/50 bg-emerald-950/95 text-emerald-200'
-          : type === 'error'
-          ? 'border-rose-500/50 bg-rose-950/95 text-rose-200'
-          : 'border-amber-500/50 bg-navy-900/95 text-amber-200';
-      el.className = `pointer-events-auto rounded-xl border px-4 py-2.5 text-center text-xs font-bold shadow-xl backdrop-blur-md transition-all duration-300 ${colorClass}`;
+      const cls = type === 'success' ? 'toast-success' : type === 'error' ? 'toast-error' : 'toast-info';
+      el.className = `toast ${cls}`;
       el.textContent = message;
       container.appendChild(el);
       setTimeout(() => {
         el.style.opacity = '0';
         el.style.transform = 'translateY(-6px)';
-        setTimeout(() => el.remove(), 300);
-      }, 2600);
+        setTimeout(() => el.remove(), 260);
+      }, 2400);
     }
 
     function copyTextToClipboard(text) {
-      // Prioritize execCommand for mobile & iFrame compatibility
+      // Prioritize document.execCommand('copy') for reliable Android Chrome & iframe support
       try {
         const ta = document.createElement('textarea');
         ta.value = text;
@@ -932,28 +2061,23 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
       return Promise.resolve(false);
     }
 
-    // Custom Confirmation Dialog
     let confirmCallback = null;
     function showConfirmModal(title, message, onConfirm, okLabel = '実行する') {
       document.getElementById('confirm-title').textContent = title;
       document.getElementById('confirm-message').textContent = message;
       document.getElementById('btn-confirm-ok').textContent = okLabel;
       confirmCallback = onConfirm;
-      const modal = document.getElementById('modal-confirm');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+      document.getElementById('modal-confirm').classList.remove('hidden');
     }
 
     function closeConfirmModal() {
-      const modal = document.getElementById('modal-confirm');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+      document.getElementById('modal-confirm').classList.add('hidden');
       confirmCallback = null;
     }
 
-    /* =====================================================================
+    /* =========================================================================
        3. TEXT PARSER & SERIALIZER (=== Format)
-       ===================================================================== */
+       ========================================================================= */
     function parseScenariosText(rawText) {
       const blocks = String(rawText || '')
         .split(/^===\s*$/m)
@@ -970,6 +2094,15 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
         const turns = [];
         let currentTurn = null;
 
+        const createBlankTurn = () => ({
+          guest: '',
+          guestJa: '',
+          guestAudio: '',
+          staff: '',
+          staffJa: '',
+          staffAudio: '',
+        });
+
         const pushTurnIfReady = () => {
           if (currentTurn && (currentTurn.guest || currentTurn.staff)) {
             turns.push(currentTurn);
@@ -980,7 +2113,6 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
         for (const rawLine of lines) {
           const line = rawLine.trim();
           if (!line || line.startsWith('#')) continue;
-
           const match = line.match(/^([A-Z_]+)\s*:\s*(.*)$/);
           if (!match) continue;
           const key = match[1];
@@ -989,39 +2121,31 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
           if (key === 'TITLE') {
             title = val;
           } else if (key === 'TAG' || key === 'TAGS') {
-            tags = val
-              .split(/[,、]/)
-              .map((t) => t.trim())
-              .filter(Boolean);
+            tags = val.split(/[,、]/).map((t) => t.trim()).filter(Boolean);
           } else if (key === 'ACCENT') {
             accent = val || 'en-US';
           } else if (key === 'IDIOMS') {
-            idioms = val
-              .split('|')
-              .map((i) => i.trim())
-              .filter(Boolean);
+            idioms = val.split('|').map((i) => i.trim()).filter(Boolean);
           } else if (key === 'G') {
             if (currentTurn && (currentTurn.guest || currentTurn.staff)) {
               pushTurnIfReady();
             }
-            if (!currentTurn) {
-              currentTurn = { guest: '', guestJa: '', guestAudio: '', staff: '', staffJa: '', staffAudio: '' };
-            }
+            if (!currentTurn) currentTurn = createBlankTurn();
             currentTurn.guest = val;
           } else if (key === 'G_JA') {
-            if (!currentTurn) currentTurn = { guest: '', guestJa: '', guestAudio: '', staff: '', staffJa: '', staffAudio: '' };
+            if (!currentTurn) currentTurn = createBlankTurn();
             currentTurn.guestJa = val;
           } else if (key === 'G_AUDIO') {
-            if (!currentTurn) currentTurn = { guest: '', guestJa: '', guestAudio: '', staff: '', staffJa: '', staffAudio: '' };
+            if (!currentTurn) currentTurn = createBlankTurn();
             currentTurn.guestAudio = val;
           } else if (key === 'S') {
-            if (!currentTurn) currentTurn = { guest: '', guestJa: '', guestAudio: '', staff: '', staffJa: '', staffAudio: '' };
+            if (!currentTurn) currentTurn = createBlankTurn();
             currentTurn.staff = val;
           } else if (key === 'S_JA') {
-            if (!currentTurn) currentTurn = { guest: '', guestJa: '', guestAudio: '', staff: '', staffJa: '', staffAudio: '' };
+            if (!currentTurn) currentTurn = createBlankTurn();
             currentTurn.staffJa = val;
           } else if (key === 'S_AUDIO') {
-            if (!currentTurn) currentTurn = { guest: '', guestJa: '', guestAudio: '', staff: '', staffJa: '', staffAudio: '' };
+            if (!currentTurn) currentTurn = createBlankTurn();
             currentTurn.staffAudio = val;
           }
         }
@@ -1063,9 +2187,9 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
       return list.map(serializeScenario).join('\n\n');
     }
 
-    /* =====================================================================
-       4. WEB AUDIO API CELEBRATION SE ENGINE (Offline & Mobile Chrome Safe)
-       ===================================================================== */
+    /* =========================================================================
+       4. WEB AUDIO API CELEBRATION SE ENGINE (100% Offline, Mobile-Safe)
+       ========================================================================= */
     class ChimeSynth {
       constructor() {
         this.ctx = null;
@@ -1073,8 +2197,7 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
       }
 
       /**
-       * Initialize and resume the shared AudioContext on user gesture
-       * so Android Chrome never blocks celebratory chimes.
+       * Unlock/resume AudioContext on direct user interaction (Android Chrome requirement)
        */
       unlock() {
         try {
@@ -1095,108 +2218,93 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
 
       stopAll() {
         for (const node of this.activeNodes) {
-          try {
-            node.stop();
-          } catch (e) {}
-          try {
-            node.disconnect();
-          } catch (e) {}
+          try { node.stop(); } catch (e) {}
+          try { node.disconnect(); } catch (e) {}
         }
         this.activeNodes = [];
       }
 
       _playBellNote(ctx, freq, startTime, duration, volume = 0.22, shimmer = true) {
-        const masterGain = ctx.createGain();
-        masterGain.connect(ctx.destination);
-        masterGain.gain.setValueAtTime(0.0001, startTime);
-        masterGain.gain.linearRampToValueAtTime(volume, startTime + 0.015);
-        masterGain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+        const gain = ctx.createGain();
+        gain.connect(ctx.destination);
+        gain.gain.setValueAtTime(0.0001, startTime);
+        gain.gain.linearRampToValueAtTime(volume, startTime + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
 
-        // Warm fundamental tone (triangle)
         const osc1 = ctx.createOscillator();
         osc1.type = 'triangle';
         osc1.frequency.setValueAtTime(freq, startTime);
-        osc1.connect(masterGain);
+        osc1.connect(gain);
         osc1.start(startTime);
         osc1.stop(startTime + duration + 0.02);
         this.activeNodes.push(osc1);
 
-        // Bright harmonic shimmer (sine an octave higher)
         if (shimmer) {
-          const harmonicGain = ctx.createGain();
-          harmonicGain.gain.setValueAtTime(0.0001, startTime);
-          harmonicGain.gain.linearRampToValueAtTime(volume * 0.35, startTime + 0.012);
-          harmonicGain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration * 0.75);
-          harmonicGain.connect(ctx.destination);
+          const hGain = ctx.createGain();
+          hGain.connect(ctx.destination);
+          hGain.gain.setValueAtTime(0.0001, startTime);
+          hGain.gain.linearRampToValueAtTime(volume * 0.34, startTime + 0.012);
+          hGain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration * 0.72);
 
           const osc2 = ctx.createOscillator();
           osc2.type = 'sine';
           osc2.frequency.setValueAtTime(freq * 2, startTime);
-          osc2.connect(harmonicGain);
+          osc2.connect(hGain);
           osc2.start(startTime);
           osc2.stop(startTime + duration + 0.02);
           this.activeNodes.push(osc2);
         }
       }
 
-      /**
-       * 95%-100%: Bright 4-note rising fanfare (C5 -> E5 -> G5 -> C6)
-       */
+      // 95%–100%: 4-note rising fanfare (C5 -> E5 -> G5 -> C6)
       playPerfectFanfare() {
         const ctx = this.unlock();
         if (!ctx) return;
         this.stopAll();
         const now = ctx.currentTime + 0.015;
         const notes = [
-          { freq: 523.25, offset: 0.0, dur: 0.24, vol: 0.2 },   // C5
-          { freq: 659.25, offset: 0.075, dur: 0.24, vol: 0.22 }, // E5
-          { freq: 783.99, offset: 0.15, dur: 0.26, vol: 0.23 },  // G5
-          { freq: 1046.5, offset: 0.225, dur: 0.55, vol: 0.26 }, // C6
+          { freq: 523.25, off: 0.0, dur: 0.24, vol: 0.2 },
+          { freq: 659.25, off: 0.075, dur: 0.24, vol: 0.22 },
+          { freq: 783.99, off: 0.15, dur: 0.26, vol: 0.23 },
+          { freq: 1046.5, off: 0.225, dur: 0.56, vol: 0.26 },
         ];
-        notes.forEach((n) => this._playBellNote(ctx, n.freq, now + n.offset, n.dur, n.vol, true));
-        // Subtle warm chord pad under final C6
+        notes.forEach((n) => this._playBellNote(ctx, n.freq, now + n.off, n.dur, n.vol, true));
         this._playBellNote(ctx, 783.99, now + 0.225, 0.48, 0.1, false);
       }
 
-      /**
-       * 80%-94% (or >= threshold): Crisp 3-note uplifting chime (C5 -> E5 -> G5)
-       */
+      // Threshold–94%: 3-note uplifting chime (C5 -> E5 -> G5)
       playGreatChime() {
         const ctx = this.unlock();
         if (!ctx) return;
         this.stopAll();
         const now = ctx.currentTime + 0.015;
         const notes = [
-          { freq: 523.25, offset: 0.0, dur: 0.22, vol: 0.2 },    // C5
-          { freq: 659.25, offset: 0.085, dur: 0.24, vol: 0.22 }, // E5
-          { freq: 783.99, offset: 0.17, dur: 0.42, vol: 0.24 },  // G5
+          { freq: 523.25, off: 0.0, dur: 0.22, vol: 0.2 },
+          { freq: 659.25, off: 0.085, dur: 0.24, vol: 0.22 },
+          { freq: 783.99, off: 0.17, dur: 0.44, vol: 0.24 },
         ];
-        notes.forEach((n) => this._playBellNote(ctx, n.freq, now + n.offset, n.dur, n.vol, true));
+        notes.forEach((n) => this._playBellNote(ctx, n.freq, now + n.off, n.dur, n.vol, true));
       }
 
-      /**
-       * < threshold: Subtle, soft non-intrusive neutral tone (never harsh)
-       */
+      // Below threshold: Soft neutral tone
       playNeutralTone() {
         const ctx = this.unlock();
         if (!ctx) return;
         this.stopAll();
         const now = ctx.currentTime + 0.015;
-        this._playBellNote(ctx, 392.0, now, 0.14, 0.07, false);       // G4 soft
-        this._playBellNote(ctx, 349.23, now + 0.09, 0.18, 0.06, false); // F4 soft
+        this._playBellNote(ctx, 392.0, now, 0.14, 0.065, false);
+        this._playBellNote(ctx, 349.23, now + 0.09, 0.18, 0.055, false);
       }
 
-      /**
-       * Scenario End Victory Chime
-       */
+      // Summary victory fanfare
       playSummaryVictory(isPerfect) {
         const ctx = this.unlock();
         if (!ctx) return;
         this.stopAll();
         const now = ctx.currentTime + 0.015;
         const seq = isPerfect
-          ? [523.25, 659.25, 783.99, 987.77, 1046.5] // C5 E5 G5 B5 C6
-          : [523.25, 659.25, 783.99, 1046.5];        // C5 E5 G5 C6
+          ? [523.25, 659.25, 783.99, 987.77, 1046.5]
+          : [523.25, 659.25, 783.99, 1046.5];
         seq.forEach((freq, idx) => {
           const isLast = idx === seq.length - 1;
           this._playBellNote(ctx, freq, now + idx * 0.08, isLast ? 0.65 : 0.24, isLast ? 0.26 : 0.2, true);
@@ -1204,9 +2312,9 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
       }
     }
 
-    /* =====================================================================
-       5. MODULAR AUDIO ENGINE (Custom MP3 -> ElevenLabs -> Web Speech API)
-       ===================================================================== */
+    /* =========================================================================
+       5. MODULAR AUDIO ENGINE (Custom G_AUDIO -> ElevenLabs -> Web Speech API)
+       ========================================================================= */
     class AudioEngine {
       constructor() {
         this.voices = [];
@@ -1275,7 +2383,6 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
 
       pickClearPraiseVoice() {
         if (this.voices.length === 0) return null;
-        // Prefer crisp Google US English or native en-US voice for upbeat praise
         return (
           this.voices.find((v) => /en[-_]US/i.test(v.lang) && /google/i.test(v.name)) ||
           this.voices.find((v) => /en[-_]US/i.test(v.lang)) ||
@@ -1298,15 +2405,16 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
         }
       }
 
+      /**
+       * Immediately stops all active playback, timers, fetch requests, and SE chimes
+       */
       stop() {
         this.playToken++;
         this.clearFeedbackTimer();
         chimeSynth.stopAll();
 
         if (this.currentAbort) {
-          try {
-            this.currentAbort.abort();
-          } catch (e) {}
+          try { this.currentAbort.abort(); } catch (e) {}
           this.currentAbort = null;
         }
         if (this.currentAudio) {
@@ -1317,9 +2425,7 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
           this.currentAudio = null;
         }
         if ('speechSynthesis' in window) {
-          try {
-            window.speechSynthesis.cancel();
-          } catch (e) {}
+          try { window.speechSynthesis.cancel(); } catch (e) {}
         }
         this._setPlaying(false, null);
       }
@@ -1335,16 +2441,15 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
           elEnabled = false,
           elApiKey = '',
           elVoiceId = '',
+          elModelId = 'eleven_multilingual_v2',
           useElevenLabs = false,
           keepChime = false,
         } = options;
 
-        // Cancel any previous speech, optionally keeping an already-ringing chime decaying
         this.playToken++;
         this.clearFeedbackTimer();
-        if (!keepChime) {
-          chimeSynth.stopAll();
-        }
+        if (!keepChime) chimeSynth.stopAll();
+
         if (this.currentAbort) {
           try { this.currentAbort.abort(); } catch (e) {}
           this.currentAbort = null;
@@ -1359,13 +2464,13 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
 
         const token = this.playToken;
 
-        // Priority 1: Custom MP3/WAV URL
+        // Priority 1: Custom MP3/WAV URL (e.g., G_AUDIO)
         if (audioUrl) {
           try {
             await this._playHtmlAudio(audioUrl, role, token);
             return;
           } catch (err) {
-            console.warn('Custom audio failed, falling back to TTS:', err);
+            console.warn('Custom audio failed, falling back:', err);
             if (token !== this.playToken) return;
           }
         }
@@ -1373,10 +2478,10 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
         // Priority 2: Optional ElevenLabs API
         if (useElevenLabs && elEnabled && elApiKey && elVoiceId) {
           try {
-            await this._playElevenLabs(text, elApiKey, elVoiceId, role, token);
+            await this._playElevenLabs(text, elApiKey, elVoiceId, elModelId, role, token);
             return;
           } catch (err) {
-            console.warn('ElevenLabs failed, falling back to standard TTS:', err);
+            console.warn('ElevenLabs failed, falling back to browser TTS:', err);
             if (token !== this.playToken) return;
             showToast('ElevenLabs再生失敗のため標準音声に切り替えました', 'info');
           }
@@ -1420,7 +2525,7 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
         });
       }
 
-      async _playElevenLabs(text, apiKey, voiceId, role, token) {
+      async _playElevenLabs(text, apiKey, voiceId, modelId, role, token) {
         const controller = new AbortController();
         this.currentAbort = controller;
         this._setPlaying(true, role);
@@ -1434,7 +2539,7 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
           },
           body: JSON.stringify({
             text,
-            model_id: 'eleven_multilingual_v2',
+            model_id: modelId || 'eleven_multilingual_v2',
           }),
           signal: controller.signal,
         });
@@ -1484,9 +2589,9 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
     const chimeSynth = new ChimeSynth();
     const audioEngine = new AudioEngine();
 
-    /* =====================================================================
-       6. FEEDBACK CELEBRATION CONTROLLER (SE + Voice + Custom Audio URL)
-       ===================================================================== */
+    /* =========================================================================
+       6. FEEDBACK CELEBRATION CONTROLLER (SE + Voice)
+       ========================================================================= */
     function parsePhraseList(str, fallbackList) {
       const list = String(str || '')
         .split(/[,、\n]/)
@@ -1499,10 +2604,6 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
       return arr[Math.floor(Math.random() * arr.length)];
     }
 
-    /**
-     * Trigger celebratory audio feedback for a turn score.
-     * Supports overriding settings (for live testing inside Settings tab).
-     */
     function triggerTurnFeedbackAudio(score, overrideSettings = null) {
       const cfg = overrideSettings || state.settings;
       const threshold = Number(cfg.feedbackThreshold) || 80;
@@ -1520,10 +2621,10 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
         if (seOn) chimeSynth.playPerfectFanfare();
         if (voiceOn) {
           const phrases = parsePhraseList(cfg.perfectPhrases, ['Perfect!', 'Excellent!', 'Spot on!']);
-          const chosenPhrase = pickRandomItem(phrases);
+          const chosen = pickRandomItem(phrases);
           audioEngine.feedbackTimer = setTimeout(() => {
             if (myToken !== audioEngine.playToken) return;
-            audioEngine.play(chosenPhrase, {
+            audioEngine.play(chosen, {
               audioUrl: customUrl,
               role: 'feedback',
               voice: audioEngine.pickClearPraiseVoice(),
@@ -1538,10 +2639,10 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
         if (seOn) chimeSynth.playGreatChime();
         if (voiceOn) {
           const phrases = parsePhraseList(cfg.greatPhrases, ['Great!', 'Awesome!', 'Nice job!']);
-          const chosenPhrase = pickRandomItem(phrases);
+          const chosen = pickRandomItem(phrases);
           audioEngine.feedbackTimer = setTimeout(() => {
             if (myToken !== audioEngine.playToken) return;
-            audioEngine.play(chosenPhrase, {
+            audioEngine.play(chosen, {
               audioUrl: customUrl,
               role: 'feedback',
               voice: audioEngine.pickClearPraiseVoice(),
@@ -1552,15 +2653,11 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
             });
           }, seOn ? 220 : 20);
         }
-      } else {
-        // Subtle non-intrusive neutral tone for < threshold
-        if (seOn) chimeSynth.playNeutralTone();
+      } else if (seOn) {
+        chimeSynth.playNeutralTone();
       }
     }
 
-    /**
-     * Trigger victory chime & voice at Scenario Summary screen if avgScore >= threshold
-     */
     function triggerSummaryCelebrationAudio(avgScore) {
       const cfg = state.settings;
       const threshold = Number(cfg.feedbackThreshold) || 80;
@@ -1586,13 +2683,13 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
             pitch: 1.08,
             keepChime: true,
           });
-        }, seOn ? 260 : 40);
+        }, seOn ? 240 : 30);
       }
     }
 
-    /* =====================================================================
+    /* =========================================================================
        7. SPEECH EVALUATION & PRONUNCIATION DIFF ENGINE
-       ===================================================================== */
+       ========================================================================= */
     const CONTRACTIONS = {
       "i'm": 'i am',
       "i'll": 'i will',
@@ -1609,6 +2706,7 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
       "they're": 'they are',
       "they'll": 'they will',
       "they've": 'they have',
+      "they'd": 'they would',
       "he's": 'he is',
       "she's": 'she is',
       "it's": 'it is',
@@ -1621,8 +2719,8 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
       "doesn't": 'does not',
       "didn't": 'did not',
       "won't": 'will not',
-      "can't": 'cannot',
-      "cannot": 'cannot',
+      "can't": 'can not',
+      "cannot": 'can not',
       "couldn't": 'could not',
       "wouldn't": 'would not',
       "shouldn't": 'should not',
@@ -1641,7 +2739,7 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
     };
 
     function expandWordToTokens(rawWord) {
-      let cleaned = rawWord
+      const cleaned = rawWord
         .toLowerCase()
         .replace(/[’‘`]/g, "'")
         .replace(/^[^a-z0-9']+|[^a-z0-9']+$/g, '');
@@ -1649,16 +2747,12 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
       if (CONTRACTIONS[cleaned]) {
         return CONTRACTIONS[cleaned].split(' ');
       }
-      // Handle "can not" -> "cannot" alignment if needed by normalizing cannot -> can not
-      if (cleaned === 'cannot') return ['can', 'not'];
       const noApos = cleaned.replace(/'/g, '');
-      if (CONTRACTIONS[noApos]) return CONTRACTIONS[noApos].split(' ');
+      if (CONTRACTIONS[noApos]) {
+        return CONTRACTIONS[noApos].split(' ');
+      }
       return noApos.split(/[^a-z0-9]+/).filter(Boolean);
     }
-
-    // Align "can't" -> ['can', 'not'] as well so both "can't" and "can not" and "cannot" match cleanly
-    CONTRACTIONS["can't"] = 'can not';
-    CONTRACTIONS['cannot'] = 'can not';
 
     function normalizePhrase(text) {
       const rawWords = String(text || '')
@@ -1673,7 +2767,7 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
     }
 
     /**
-     * Longest Common Subsequence (LCS) to find matched token indices in modelTokens
+     * Longest Common Subsequence (LCS) alignment for fair word-by-word pronunciation check
      */
     function computeLcsMatchedIndices(modelTokens, spokenTokens) {
       const m = modelTokens.length;
@@ -1729,17 +2823,17 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
       }
 
       const spokenTokens = normalizePhrase(spokenText);
-      const matchedTokenIndices = computeLcsMatchedIndices(modelTokens, spokenTokens);
+      const matchedIndices = computeLcsMatchedIndices(modelTokens, spokenTokens);
 
       const wordResults = wordMappings.map((wm) => {
         if (wm.tokens.length === 0) {
           return { display: wm.display, matched: null, speakText: '' };
         }
-        let hitCount = 0;
+        let hit = 0;
         for (let k = wm.startIdx; k < wm.endIdx; k++) {
-          if (matchedTokenIndices.has(k)) hitCount++;
+          if (matchedIndices.has(k)) hit++;
         }
-        const isMatched = hitCount === wm.tokens.length;
+        const isMatched = hit === wm.tokens.length;
         const cleanSpeak = wm.display.replace(/[^a-zA-Z0-9'-]/g, '');
         return {
           display: wm.display,
@@ -1748,15 +2842,16 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
         };
       });
 
-      const score = modelTokens.length > 0 ? Math.round((matchedTokenIndices.size / modelTokens.length) * 100) : 0;
+      const score = modelTokens.length > 0 ? Math.round((matchedIndices.size / modelTokens.length) * 100) : 0;
 
-      // Idiom matching against normalized spoken string
-      const spokenNormJoined = ` ${spokenTokens.join(' ')} `;
+      const spokenJoined = ` ${spokenTokens.join(' ')} `;
       const idiomResults = (turnIdioms || []).map((idiom) => {
-        const idiomTokens = normalizePhrase(idiom);
-        const needle = ` ${idiomTokens.join(' ')} `;
-        const cleared = idiomTokens.length > 0 && spokenNormJoined.includes(needle);
-        return { idiom, cleared };
+        const toks = normalizePhrase(idiom);
+        const needle = ` ${toks.join(' ')} `;
+        return {
+          idiom,
+          cleared: toks.length > 0 && spokenJoined.includes(needle),
+        };
       });
 
       const missedWords = wordResults
@@ -1789,31 +2884,28 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
         const esc = escapeHtml(idiom).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
         if (!esc) continue;
         const regex = new RegExp(`(${esc})`, 'gi');
-        safe = safe.replace(
-          regex,
-          '<mark class="rounded bg-amber-500/25 px-1 py-0.5 font-semibold text-amber-200">$1</mark>'
-        );
+        safe = safe.replace(regex, '<mark class="idiom-mark">$1</mark>');
       }
       return safe;
     }
 
-    /* =====================================================================
-       8. APP STATE & SPEECH RECOGNITION
-       ===================================================================== */
-    let state = {
-      tab: 'scenarios', // 'scenarios' | 'roleplay' | 'import' | 'settings'
+    /* =========================================================================
+       8. APP STATE & RECOGNITION VARIABLES
+       ========================================================================= */
+    const state = {
+      tab: 'scenarios',
       scenarios: [],
       settings: { ...DEFAULT_SETTINGS },
       bestScores: {},
       selectedTag: 'すべて',
       searchQuery: '',
       editingScenarioId: null,
-      // Active roleplay session
-      session: null, // { scenario, phase: 'ready'|'active'|'summary', turnIndex, sessionVoice, peekRevealed, turnRecords }
+      session: null,
     };
 
     let recognition = null;
     let isListening = false;
+    let ignoreNextRecognitionEnd = false;
     let finalTranscriptBuffer = '';
     let latestInterimBuffer = '';
     let bargeInTimer = null;
@@ -1821,9 +2913,9 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
     function loadInitialData() {
       state.settings = { ...DEFAULT_SETTINGS, ...SafeStorage.get(STORAGE_KEYS.SETTINGS, {}) };
       state.bestScores = SafeStorage.get(STORAGE_KEYS.SCORES, {});
-      const savedScenarios = SafeStorage.get(STORAGE_KEYS.SCENARIOS, null);
-      if (Array.isArray(savedScenarios) && savedScenarios.length > 0) {
-        state.scenarios = savedScenarios;
+      const saved = SafeStorage.get(STORAGE_KEYS.SCENARIOS, null);
+      if (Array.isArray(saved) && saved.length > 0) {
+        state.scenarios = saved;
       } else {
         state.scenarios = parseScenariosText(PRESET_SCENARIOS_TEXT);
         SafeStorage.set(STORAGE_KEYS.SCENARIOS, state.scenarios);
@@ -1849,15 +2941,15 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
       return isNewBest;
     }
 
-    /* =====================================================================
-       9. TAB NAVIGATION & HEADER STATUS
-       ===================================================================== */
+    /* =========================================================================
+       9. NAVIGATION & HEADER
+       ========================================================================= */
     function updateHeaderStatusPill() {
       const dot = document.getElementById('header-se-dot');
       const pill = document.getElementById('header-threshold-pill');
       const th = Number(state.settings.feedbackThreshold) || 80;
       const anyOn = state.settings.feedbackSeEnabled || state.settings.feedbackVoiceEnabled;
-      dot.className = anyOn ? 'h-2 w-2 rounded-full bg-emerald-400' : 'h-2 w-2 rounded-full bg-slate-500';
+      dot.classList.toggle('off', !anyOn);
       pill.textContent = anyOn ? `${th}%達成音 ON` : '達成音 OFF';
     }
 
@@ -1871,41 +2963,27 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
       document.getElementById('view-import').classList.toggle('hidden', tabName !== 'import');
       document.getElementById('view-settings').classList.toggle('hidden', tabName !== 'settings');
 
-      const navMap = {
-        scenarios: document.getElementById('nav-scenarios'),
-        roleplay: document.getElementById('nav-roleplay'),
-        import: document.getElementById('nav-import'),
-        settings: document.getElementById('nav-settings'),
-      };
-
-      Object.entries(navMap).forEach(([key, el]) => {
-        el.className = `flex flex-col items-center justify-center gap-1 text-[10px] font-bold transition ${
-          key === tabName ? 'text-amber-400' : 'text-slate-400 hover:text-slate-200'
-        }`;
+      ['scenarios', 'roleplay', 'import', 'settings'].forEach((key) => {
+        document.getElementById(`nav-${key}`).classList.toggle('active', key === tabName);
       });
 
-      // Only show sticky mic/next action bar during active roleplay phase
-      const showActionBar = tabName === 'roleplay' && state.session && state.session.phase === 'active';
-      document.getElementById('roleplay-action-bar').classList.toggle('hidden', !showActionBar);
+      const showDock = tabName === 'roleplay' && state.session && state.session.phase === 'active';
+      document.getElementById('roleplay-dock').classList.toggle('hidden', !showDock);
 
-      if (tabName === 'scenarios') {
-        renderScenariosList();
-      } else if (tabName === 'roleplay') {
-        renderRoleplayContainer();
-      } else if (tabName === 'settings') {
-        syncSettingsForm();
-      }
+      if (tabName === 'scenarios') renderScenariosList();
+      if (tabName === 'roleplay') renderRoleplayContainer();
+      if (tabName === 'settings') syncSettingsForm();
 
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
-    /* =====================================================================
-       10. SCENARIOS LIST RENDERING
-       ===================================================================== */
+    /* =========================================================================
+       10. SCENARIO LIST RENDERING
+       ========================================================================= */
     function updateVoiceSummaryText() {
       const el = document.getElementById('home-voice-summary');
       if (state.settings.elEnabled && state.settings.elApiKey && state.settings.elVoiceId) {
-        el.textContent = '音声: ElevenLabs API モード';
+        el.textContent = `音声: ElevenLabs (${state.settings.elModelId || 'v2'})`;
         return;
       }
       if (state.settings.randomAccent) {
@@ -1939,14 +3017,9 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
       tagBar.innerHTML = '';
       tagSet.forEach((tag) => {
         const btn = document.createElement('button');
-        const active = tag === state.selectedTag;
         btn.type = 'button';
         btn.textContent = tag;
-        btn.className = `shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-bold transition active:scale-95 ${
-          active
-            ? 'border-amber-400 bg-amber-500/20 text-amber-300'
-            : 'border-slate-800 bg-navy-900 text-slate-400 hover:border-slate-700 hover:text-slate-200'
-        }`;
+        btn.className = `tag-pill ${tag === state.selectedTag ? 'active' : ''}`;
         btn.addEventListener('click', () => {
           state.selectedTag = tag;
           renderScenariosList();
@@ -1963,7 +3036,7 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
           sc.title,
           ...(sc.tags || []),
           ...(sc.idioms || []),
-          ...sc.turns.map((t) => t.guest + ' ' + t.staff),
+          ...sc.turns.map((t) => `${t.guest} ${t.staff}`),
         ]
           .join(' ')
           .toLowerCase();
@@ -1975,9 +3048,9 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
 
       if (filtered.length === 0) {
         listEl.innerHTML = `
-          <div class="rounded-2xl border border-dashed border-slate-800 bg-navy-900/50 p-8 text-center">
-            <p class="text-sm font-bold text-slate-300">該当するシナリオがありません</p>
-            <p class="mt-1 text-xs text-slate-500">検索条件を変えるか、「取込・AI作成」タブから追加してください。</p>
+          <div class="card" style="text-align:center;border-style:dashed;padding:28px 16px;">
+            <p class="card-title">該当するシナリオがありません</p>
+            <p class="card-desc">検索キーワードを変えるか、「取込・AI作成」タブから追加してください。</p>
           </div>
         `;
         return;
@@ -1987,70 +3060,67 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
       for (const sc of filtered) {
         const best = state.bestScores[sc.id];
         const card = document.createElement('article');
-        card.className = 'rounded-2xl border border-slate-800 bg-navy-900 p-4 shadow-md transition hover:border-slate-700';
+        card.className = 'scenario-card';
 
-        const tagsHtml = (sc.tags || [])
-          .map((t) => `<span class="rounded-md bg-slate-800 px-2 py-0.5 text-[10px] font-semibold text-slate-300">${escapeHtml(t)}</span>`)
-          .join('');
-
-        let bestHtml = `<span class="rounded-full border border-slate-700 bg-slate-800/80 px-2.5 py-0.5 text-[10px] font-semibold text-slate-400">未挑戦</span>`;
+        let bestBadge = '<span class="chip chip-slate">未挑戦</span>';
         if (best !== undefined) {
-          if (best >= 95) {
-            bestHtml = `<span class="rounded-full border border-amber-400/50 bg-amber-500/20 px-2.5 py-0.5 text-[11px] font-extrabold text-amber-300">🏆 Best ${best}%</span>`;
-          } else if (best >= th) {
-            bestHtml = `<span class="rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-extrabold text-emerald-300">✨ Best ${best}%</span>`;
-          } else {
-            bestHtml = `<span class="rounded-full border border-slate-600 bg-slate-800 px-2.5 py-0.5 text-[11px] font-bold text-slate-300">Best ${best}%</span>`;
-          }
+          if (best >= 95) bestBadge = `<span class="chip chip-gold">🏆 Best ${best}%</span>`;
+          else if (best >= th) bestBadge = `<span class="chip chip-emerald">✨ Best ${best}%</span>`;
+          else bestBadge = `<span class="chip chip-slate">Best ${best}%</span>`;
         }
 
-        const idiomsPreview = (sc.idioms || [])
+        const tagsHtml = (sc.tags || [])
+          .map((t) => `<span class="chip chip-slate">${escapeHtml(t)}</span>`)
+          .join('');
+
+        const idiomsHtml = (sc.idioms || [])
           .slice(0, 4)
-          .map((id) => `<span class="rounded-md border border-amber-500/20 bg-amber-500/10 px-1.5 py-0.5 text-[10px] font-medium text-amber-200/90">${escapeHtml(id)}</span>`)
+          .map((id) => `<span class="chip chip-gold" style="font-weight:600;">${escapeHtml(id)}</span>`)
           .join('');
 
         card.innerHTML = `
-          <div class="flex items-start justify-between gap-2">
-            <h3 class="text-sm font-extrabold leading-snug text-white sm:text-base">${escapeHtml(sc.title)}</h3>
-            <div class="shrink-0">${bestHtml}</div>
+          <div class="scenario-card-top">
+            <h3 class="scenario-title">${escapeHtml(sc.title)}</h3>
+            <div style="flex-shrink:0;">${bestBadge}</div>
           </div>
 
-          <div class="mt-2 flex flex-wrap items-center gap-1.5">
+          <div class="chip-row">
             ${tagsHtml}
-            <span class="rounded-md bg-navy-950 px-2 py-0.5 text-[10px] font-semibold text-sky-300">${sc.turns.length} ターン</span>
-            <span class="rounded-md bg-navy-950 px-2 py-0.5 text-[10px] font-semibold text-amber-300">${(sc.idioms || []).length} 表現</span>
+            <span class="chip chip-sky">${sc.turns.length} ターン</span>
+            <span class="chip chip-gold">${(sc.idioms || []).length} 表現</span>
           </div>
 
-          ${idiomsPreview ? `<div class="mt-2.5 flex flex-wrap gap-1">${idiomsPreview}</div>` : ''}
+          ${idiomsHtml ? `<div class="chip-row">${idiomsHtml}</div>` : ''}
 
-          <div class="mt-3.5 flex items-center gap-2">
-            <button type="button" data-action="open" class="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-amber-500 py-2.5 text-xs font-extrabold text-navy-950 shadow-md shadow-amber-500/20 transition hover:bg-amber-400 active:scale-95">
-              <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-              <span>練習する</span>
-            </button>
-            <button type="button" data-action="edit" class="rounded-xl border border-slate-700 bg-slate-800 px-3 py-2.5 text-xs font-bold text-slate-200 transition hover:border-amber-500/50 hover:text-amber-300 active:scale-95">
-              編集
-            </button>
-            <button type="button" data-action="delete" class="rounded-xl border border-slate-800 bg-navy-950 px-3 py-2.5 text-xs font-bold text-rose-400 transition hover:border-rose-500/40 hover:bg-rose-500/10 active:scale-95">
-              削除
-            </button>
+          <div class="scenario-actions">
+            <button type="button" data-action="open" class="btn btn-gold btn-play">▶ 練習する</button>
+            <button type="button" data-action="edit" class="btn btn-ghost" style="padding:10px 13px;">編集</button>
+            <button type="button" data-action="delete" class="btn btn-rose-soft" style="padding:10px 13px;">削除</button>
           </div>
         `;
 
         card.querySelector('[data-action="open"]').addEventListener('click', () => {
           chimeSynth.unlock();
-          openScenarioSession(sc.id);
+          openScenarioSession(sc.id, false);
         });
         card.querySelector('[data-action="edit"]').addEventListener('click', () => openEditModal(sc.id));
         card.querySelector('[data-action="delete"]').addEventListener('click', () => confirmDeleteScenario(sc.id));
-
         listEl.appendChild(card);
       }
     }
 
-    /* =====================================================================
+    /* =========================================================================
        11. ROLEPLAY SESSION ENGINE
-       ===================================================================== */
+       ========================================================================= */
+    function createEmptyTurnRecords(turnsCount) {
+      return Array.from({ length: turnsCount }, () => ({
+        bestScore: null,
+        lastEval: null,
+        clearedIdioms: new Set(),
+        missedWords: new Set(),
+      }));
+    }
+
     function openScenarioSession(scenarioId, autoStart = false) {
       const sc = state.scenarios.find((s) => s.id === scenarioId);
       if (!sc || sc.turns.length === 0) {
@@ -2071,12 +3141,7 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
         turnIndex: 0,
         sessionVoice,
         peekRevealed: false,
-        turnRecords: sc.turns.map(() => ({
-          bestScore: null,
-          lastEval: null,
-          clearedIdioms: new Set(),
-          missedWords: new Set(),
-        })),
+        turnRecords: createEmptyTurnRecords(sc.turns.length),
       };
 
       switchTab('roleplay');
@@ -2088,13 +3153,74 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
 
     function beginActiveSessionFromReady() {
       if (!state.session) return;
-      // Unlock Web Audio API cleanly on user tap
       chimeSynth.unlock();
       state.session.phase = 'active';
       state.session.turnIndex = 0;
       state.session.peekRevealed = false;
+      state.session.turnRecords = createEmptyTurnRecords(state.session.scenario.turns.length);
       renderRoleplayContainer();
-      renderRoleplayTurn(true); // Auto-plays Guest Turn 1
+      renderRoleplayTurn(true);
+    }
+
+    /**
+     * Restart entire scenario from Turn 1
+     */
+    function restartScenarioFromBeginning() {
+      if (!state.session) return;
+      chimeSynth.unlock();
+      audioEngine.stop();
+      stopRecognition(false);
+      state.session.phase = 'active';
+      state.session.turnIndex = 0;
+      state.session.peekRevealed = false;
+      state.session.turnRecords = createEmptyTurnRecords(state.session.scenario.turns.length);
+      renderRoleplayContainer();
+      renderRoleplayTurn(true);
+      showToast('1ターン目からやり直します', 'info');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /**
+     * CORE FEATURE: "↺ もう一度やり直す" button right beside Mic button
+     * Completely resets the current turn (cancels mic/guest/feedback audio, clears score/diff/idioms/badge)
+     * and optionally auto-replays the guest line depending on setting.
+     */
+    function retryCurrentTurn() {
+      const sess = state.session;
+      if (!sess || sess.phase !== 'active') return;
+
+      // Unlock AudioContext immediately on user tap
+      chimeSynth.unlock();
+
+      // 1. Cancel any active mic recognition (without scoring), barge-in timer, guest audio, or feedback voice/SE
+      stopRecognition(false);
+      audioEngine.stop();
+
+      // 2. Completely reset current turn record & UI
+      sess.turnRecords[sess.turnIndex] = {
+        bestScore: null,
+        lastEval: null,
+        clearedIdioms: new Set(),
+        missedWords: new Set(),
+      };
+
+      document.getElementById('rp-manual-input').value = '';
+      document.getElementById('rp-live-transcript').textContent = '';
+      document.getElementById('rp-live-box').classList.add('hidden');
+      document.getElementById('rp-result-box').classList.add('hidden');
+
+      const statusEl = document.getElementById('rp-mic-status');
+      statusEl.textContent = state.settings.retryAutoPlayGuest ? 'やり直し中（ゲスト再生）' : 'リセット済み・待機中';
+      statusEl.style.color = 'var(--sky-300)';
+
+      updateMicButtonUI();
+
+      // 3. Replay guest audio if enabled in settings (default ON)
+      if (state.settings.retryAutoPlayGuest) {
+        playCurrentGuestLine();
+      } else {
+        showToast('このターンをリセットしました', 'info');
+      }
     }
 
     function renderRoleplayContainer() {
@@ -2102,14 +3228,14 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
       const readyEl = document.getElementById('rp-ready-state');
       const activeEl = document.getElementById('rp-active-state');
       const summaryEl = document.getElementById('rp-summary-state');
-      const actionBar = document.getElementById('roleplay-action-bar');
+      const dockEl = document.getElementById('roleplay-dock');
 
       if (!state.session) {
         emptyEl.classList.remove('hidden');
         readyEl.classList.add('hidden');
         activeEl.classList.add('hidden');
         summaryEl.classList.add('hidden');
-        actionBar.classList.add('hidden');
+        dockEl.classList.add('hidden');
         return;
       }
 
@@ -2118,7 +3244,7 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
       readyEl.classList.toggle('hidden', phase !== 'ready');
       activeEl.classList.toggle('hidden', phase !== 'active');
       summaryEl.classList.toggle('hidden', phase !== 'summary');
-      actionBar.classList.toggle('hidden', state.tab !== 'roleplay' || phase !== 'active');
+      dockEl.classList.toggle('hidden', state.tab !== 'roleplay' || phase !== 'active');
 
       syncLevelButtonsUI();
 
@@ -2126,13 +3252,11 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
         document.getElementById('rp-ready-title').textContent = scenario.title;
         document.getElementById('rp-ready-turns').textContent = `${scenario.turns.length} ターン`;
         document.getElementById('rp-ready-tags').innerHTML = (scenario.tags || [])
-          .map((t) => `<span class="rounded-md bg-slate-800 px-2 py-0.5 text-[11px] font-semibold text-slate-300">${escapeHtml(t)}</span>`)
+          .map((t) => `<span class="chip chip-slate">${escapeHtml(t)}</span>`)
           .join('');
         document.getElementById('rp-ready-idioms').innerHTML = (scenario.idioms || []).length
-          ? scenario.idioms
-              .map((id) => `<span class="rounded-lg border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-xs font-bold text-amber-200">${escapeHtml(id)}</span>`)
-              .join('')
-          : '<span class="text-xs text-slate-500">特になし</span>';
+          ? scenario.idioms.map((id) => `<span class="chip chip-gold">${escapeHtml(id)}</span>`).join('')
+          : '<span style="font-size:12px;color:var(--text-dim);">登録された慣用表現はありません</span>';
       } else if (phase === 'active') {
         renderRoleplayTurn(false);
       }
@@ -2140,11 +3264,7 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
 
     function syncLevelButtonsUI() {
       document.querySelectorAll('.rp-level-btn').forEach((btn) => {
-        const lvl = Number(btn.dataset.level);
-        const active = lvl === state.settings.staffLevel;
-        btn.className = `rp-level-btn rounded-lg py-2 text-xs font-bold transition ${
-          active ? 'bg-amber-500 text-navy-950 shadow' : 'text-slate-400 hover:bg-slate-800 hover:text-slate-200'
-        }`;
+        btn.classList.toggle('active', Number(btn.dataset.level) === state.settings.staffLevel);
       });
     }
 
@@ -2163,15 +3283,11 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
       document.getElementById('rp-accent-badge').textContent = accentLabel;
       syncLevelButtonsUI();
 
-      // Guest subtitles toggles
+      // Guest subtitles
       const showEn = state.settings.showGuestEn;
       const showJa = state.settings.showGuestJa;
-      document.getElementById('btn-toggle-guest-en').className = `rounded-lg border px-2 py-1 text-[11px] font-bold transition ${
-        showEn ? 'border-sky-500/50 bg-sky-500/20 text-sky-200' : 'border-slate-700 bg-slate-800 text-slate-400'
-      }`;
-      document.getElementById('btn-toggle-guest-ja').className = `rounded-lg border px-2 py-1 text-[11px] font-bold transition ${
-        showJa ? 'border-sky-500/50 bg-sky-500/20 text-sky-200' : 'border-slate-700 bg-slate-800 text-slate-400'
-      }`;
+      document.getElementById('btn-toggle-guest-en').classList.toggle('on', showEn);
+      document.getElementById('btn-toggle-guest-ja').classList.toggle('on', showJa);
 
       const guestEnEl = document.getElementById('rp-guest-en');
       guestEnEl.textContent = turn.guest || '';
@@ -2199,15 +3315,15 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
 
       idiomsWrap.innerHTML = '';
       if (turnIdioms.length > 0) {
-        const label = document.createElement('span');
-        label.className = 'mr-1 text-[10px] font-bold uppercase text-amber-400/90';
-        label.textContent = '狙いの表現:';
-        idiomsWrap.appendChild(label);
+        const lbl = document.createElement('span');
+        lbl.style.cssText = 'font-size:10px;font-weight:800;color:var(--gold-400);margin-right:2px;';
+        lbl.textContent = '狙いの表現:';
+        idiomsWrap.appendChild(lbl);
         turnIdioms.forEach((id) => {
-          const chip = document.createElement('span');
-          chip.className = 'rounded-lg border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[11px] font-bold text-amber-200';
-          chip.textContent = id;
-          idiomsWrap.appendChild(chip);
+          const sp = document.createElement('span');
+          sp.className = 'chip chip-gold';
+          sp.textContent = id;
+          idiomsWrap.appendChild(sp);
         });
       }
 
@@ -2234,11 +3350,11 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
       }
 
       const isLast = sess.turnIndex === sc.turns.length - 1;
-      document.getElementById('next-btn-label').textContent = isLast ? '結果を見る' : '完了して次へ';
-      document.getElementById('btn-eval-next').textContent = isLast ? '結果を見る →' : '完了して次へ →';
+      document.getElementById('next-btn-label').textContent = isLast ? '✅ 結果を見る' : '✅ 完了して次へ';
 
       document.getElementById('rp-manual-input').value = '';
       renderEvaluationResult(rec.lastEval, rec.bestScore, false);
+      updateMicButtonUI();
 
       if (autoPlayGuest && turn.guest) {
         playCurrentGuestLine();
@@ -2263,6 +3379,7 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
         elEnabled: state.settings.elEnabled,
         elApiKey: state.settings.elApiKey,
         elVoiceId: state.settings.elVoiceId,
+        elModelId: state.settings.elModelId,
         useElevenLabs: true,
       });
     }
@@ -2313,58 +3430,71 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
       });
     }
 
-    // Visual Guest Speaking & Barge-In Indicator
+    // Audio playing state updates visual indicators + Barge-In button state
     audioEngine.onStateChange = (playing, role) => {
       const wave = document.getElementById('guest-speaking-indicator');
-      const bargeBadge = document.getElementById('barge-in-badge');
       const guestCard = document.getElementById('guest-card');
-
       const guestSpeaking = playing && role === 'guest';
-      wave.classList.toggle('hidden', !guestSpeaking);
-      wave.classList.toggle('flex', guestSpeaking);
 
-      if (guestSpeaking && !isListening) {
-        bargeBadge.classList.remove('hidden');
-        guestCard.classList.add('border-amber-400/70');
-      } else {
-        bargeBadge.classList.add('hidden');
-        guestCard.classList.remove('border-amber-400/70');
+      wave.classList.toggle('hidden', !guestSpeaking);
+      guestCard.classList.toggle('guest-card-speaking', guestSpeaking);
+
+      if (!isListening) {
+        const statusEl = document.getElementById('rp-mic-status');
+        if (guestSpeaking) {
+          statusEl.textContent = 'ゲスト発話中（割り込み可）';
+          statusEl.style.color = 'var(--gold-400)';
+        } else {
+          statusEl.textContent = '待機中';
+          statusEl.style.color = 'var(--text-muted)';
+        }
       }
+      updateMicButtonUI();
     };
 
-    /* =====================================================================
-       12. MANUAL MICROPHONE RECOGNITION + FORCED INTERVENTION (BARGE-IN)
-       ===================================================================== */
+    /* =========================================================================
+       12. MANUAL MIC RECOGNITION + FORCED BARGE-IN (120ms Android Focus Release)
+       ========================================================================= */
     function updateMicButtonUI() {
       const btn = document.getElementById('btn-mic-action');
+      const icon = document.getElementById('mic-icon-emoji');
       const label = document.getElementById('mic-btn-label');
       const pulse = document.getElementById('mic-pulse-ring');
-      const status = document.getElementById('rp-mic-status');
-      const liveBox = document.getElementById('rp-live-box');
       const bargeBadge = document.getElementById('barge-in-badge');
+      const liveBox = document.getElementById('rp-live-box');
+      const statusEl = document.getElementById('rp-mic-status');
+
+      const guestSpeaking = audioEngine.isPlaying && audioEngine.currentRole === 'guest';
+
+      btn.classList.remove('listening', 'barge-ready');
 
       if (isListening) {
-        btn.className =
-          'relative flex flex-1 items-center justify-center gap-2 rounded-2xl bg-rose-500 px-4 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-rose-500/30 transition active:scale-[0.98]';
-        label.textContent = '録音中...（タップで確定）';
+        btn.classList.add('listening');
+        icon.textContent = '⏹';
+        label.textContent = '録音停止';
         pulse.classList.remove('hidden');
         bargeBadge.classList.add('hidden');
-        status.textContent = 'マイク録音中';
-        status.className = 'text-xs font-extrabold text-rose-400';
         liveBox.classList.remove('hidden');
+        statusEl.textContent = 'マイク録音中...';
+        statusEl.style.color = 'var(--rose-400)';
+      } else if (guestSpeaking) {
+        btn.classList.add('barge-ready');
+        icon.textContent = '🎤';
+        label.textContent = '割り込んで返答';
+        pulse.classList.add('hidden');
+        bargeBadge.classList.remove('hidden');
+        liveBox.classList.add('hidden');
       } else {
-        btn.className =
-          'relative flex flex-1 items-center justify-center gap-2 rounded-2xl bg-amber-500 px-4 py-3.5 text-sm font-extrabold text-navy-950 shadow-lg shadow-amber-500/25 transition hover:bg-amber-400 active:scale-[0.98]';
+        icon.textContent = '🎤';
         label.textContent = 'マイクで返答';
         pulse.classList.add('hidden');
-        status.textContent = '待機中';
-        status.className = 'text-xs font-bold text-slate-400';
+        bargeBadge.classList.add('hidden');
         liveBox.classList.add('hidden');
       }
     }
 
     function handleMicButtonTap() {
-      // CRITICAL: Unlock Web Audio API on mic tap so celebration chime works after speech ends!
+      // Unlock/resume Web Audio API on user gesture
       chimeSynth.unlock();
 
       if (isListening) {
@@ -2378,14 +3508,13 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
         return;
       }
 
-      // Barge-In / Clean Cancellation:
-      // Stop guest audio, model audio, or feedback voice immediately.
-      // Wait 120ms so Android Chrome releases audio focus cleanly before activating mic.
-      const wasAudioActive = audioEngine.isPlaying || audioEngine.feedbackTimer !== null;
+      // Immediately stop guest playback, model audio, or feedback audio/SE
+      const needsAudioReleaseWait = audioEngine.isPlaying || audioEngine.feedbackTimer !== null;
       audioEngine.stop();
 
-      if (wasAudioActive) {
+      if (needsAudioReleaseWait) {
         if (bargeInTimer) clearTimeout(bargeInTimer);
+        // 120ms wait so Android Chrome cleanly releases audio focus before activating mic
         bargeInTimer = setTimeout(() => {
           bargeInTimer = null;
           startRecognitionInstance(SpeechRecognitionClass);
@@ -2403,6 +3532,7 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
         recognition.continuous = false;
         recognition.maxAlternatives = 1;
 
+        ignoreNextRecognitionEnd = false;
         finalTranscriptBuffer = '';
         latestInterimBuffer = '';
         document.getElementById('rp-live-transcript').textContent = 'お話しください...';
@@ -2425,27 +3555,39 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
           }
           finalTranscriptBuffer = finalStr.trim();
           latestInterimBuffer = interim.trim();
-          const display = (finalTranscriptBuffer + ' ' + latestInterimBuffer).trim();
-          document.getElementById('rp-live-transcript').textContent = display || '聞き取り中...';
+          const combined = (finalTranscriptBuffer + ' ' + latestInterimBuffer).trim();
+          document.getElementById('rp-live-transcript').textContent = combined || '聞き取り中...';
         };
 
         recognition.onerror = (event) => {
           console.warn('SpeechRecognition error:', event.error);
-          if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
-            showToast('マイク権限を許可してください（HTTPS環境・Chrome設定を確認）', 'error');
-          } else if (event.error === 'no-speech') {
-            showToast('音声が検出されませんでした。もう一度お試しください', 'info');
-          } else if (event.error !== 'aborted') {
-            showToast(`認識エラー: ${event.error}`, 'error');
+          if (!ignoreNextRecognitionEnd) {
+            if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+              showToast('マイク権限を許可してください（HTTPS・Chrome設定を確認）', 'error');
+            } else if (event.error === 'no-speech') {
+              showToast('音声が検出されませんでした。もう一度お試しください', 'info');
+            } else if (event.error !== 'aborted') {
+              showToast(`認識エラー: ${event.error}`, 'error');
+            }
           }
           isListening = false;
           updateMicButtonUI();
         };
 
         recognition.onend = () => {
+          const shouldIgnore = ignoreNextRecognitionEnd;
+          ignoreNextRecognitionEnd = false;
           const wasActive = isListening;
           isListening = false;
           updateMicButtonUI();
+
+          const statusEl = document.getElementById('rp-mic-status');
+          if (!audioEngine.isPlaying) {
+            statusEl.textContent = '待機中';
+            statusEl.style.color = 'var(--text-muted)';
+          }
+
+          if (shouldIgnore) return;
 
           const combined = (finalTranscriptBuffer + ' ' + latestInterimBuffer).trim();
           if (wasActive && combined) {
@@ -2455,7 +3597,7 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
 
         recognition.start();
       } catch (err) {
-        console.error('Failed to start recognition:', err);
+        console.error('Failed to start SpeechRecognition:', err);
         isListening = false;
         updateMicButtonUI();
         showToast('マイクの起動に失敗しました', 'error');
@@ -2467,16 +3609,22 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
         clearTimeout(bargeInTimer);
         bargeInTimer = null;
       }
+
       if (!recognition) {
         isListening = false;
         updateMicButtonUI();
         return;
       }
+
       try {
         if (triggerScoring) {
+          ignoreNextRecognitionEnd = false;
           recognition.stop();
         } else {
+          ignoreNextRecognitionEnd = true;
           isListening = false;
+          finalTranscriptBuffer = '';
+          latestInterimBuffer = '';
           recognition.abort();
           updateMicButtonUI();
         }
@@ -2507,8 +3655,6 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
       result.missedWords.forEach((mw) => rec.missedWords.add(mw));
 
       renderEvaluationResult(result, rec.bestScore, true);
-
-      // Immediately play Web Audio SE + Voice feedback!
       triggerTurnFeedbackAudio(result.score);
     }
 
@@ -2517,42 +3663,40 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
       if (score >= 95) {
         return {
           text: '🏆 PERFECT!',
-          badgeClass:
-            'border border-amber-300/80 bg-gradient-to-r from-amber-400 to-yellow-300 text-navy-950 animate-badgePop animate-goldGlow',
-          wrapClass: 'border-amber-400/50 bg-gradient-to-b from-amber-500/15 to-navy-950/90',
-          scoreClass: 'text-3xl font-black text-amber-300',
-          barClass: 'h-full rounded-full bg-gradient-to-r from-amber-400 to-yellow-300 transition-all duration-500',
+          badgeCls: 'celebration-badge badge-perfect',
+          wrapCls: 'celebration-box perfect',
+          scoreCls: 'score-value score-perfect',
+          barColor: 'linear-gradient(90deg, #fbbf24, #fde047)',
           comment: '完璧な発音と表現力です！',
         };
       }
       if (score >= th) {
         return {
           text: '✨ GREAT!',
-          badgeClass:
-            'border border-emerald-300/70 bg-gradient-to-r from-emerald-400 to-teal-300 text-navy-950 animate-badgePop animate-emeraldGlow',
-          wrapClass: 'border-emerald-500/45 bg-gradient-to-b from-emerald-500/15 to-navy-950/90',
-          scoreClass: 'text-3xl font-black text-emerald-400',
-          barClass: 'h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-300 transition-all duration-500',
+          badgeCls: 'celebration-badge badge-great',
+          wrapCls: 'celebration-box great',
+          scoreCls: 'score-value score-great',
+          barColor: 'linear-gradient(90deg, #10b981, #5eead4)',
           comment: '素晴らしい！ネイティブにしっかり通じます',
         };
       }
       if (score >= 60) {
         return {
           text: '👍 GOOD - Almost!',
-          badgeClass: 'border border-amber-500/50 bg-amber-500/20 text-amber-300 animate-badgePop',
-          wrapClass: 'border-slate-800 bg-navy-950/90',
-          scoreClass: 'text-3xl font-black text-amber-400',
-          barClass: 'h-full rounded-full bg-amber-400 transition-all duration-500',
-          comment: `あと少しで達成（${th}%）！赤い単語をタップ確認`,
+          badgeCls: 'celebration-badge badge-good',
+          wrapCls: 'celebration-box',
+          scoreCls: 'score-value score-good',
+          barColor: '#fbbf24',
+          comment: `あと少しで達成（${th}%）！赤い単語をタップして発音確認`,
         };
       }
       return {
         text: '💪 TRY AGAIN',
-        badgeClass: 'border border-slate-600 bg-slate-800 text-slate-200 animate-badgePop',
-        wrapClass: 'border-slate-800 bg-navy-950/90',
-        scoreClass: 'text-3xl font-black text-rose-400',
-        barClass: 'h-full rounded-full bg-rose-400 transition-all duration-500',
-        comment: 'お手本を聞いてもう一度トライしましょう！',
+        badgeCls: 'celebration-badge badge-retry',
+        wrapCls: 'celebration-box',
+        scoreCls: 'score-value score-low',
+        barColor: '#fb7185',
+        comment: '右の「もう一度やり直す」や「お手本」でリトライしましょう！',
       };
     }
 
@@ -2569,66 +3713,55 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
       const wrapEl = document.getElementById('rp-celebration-wrap');
       const scoreNum = document.getElementById('rp-score-num');
       const scoreBar = document.getElementById('rp-score-bar');
-      const scoreComment = document.getElementById('rp-score-comment');
+      const commentEl = document.getElementById('rp-score-comment');
       const bestEl = document.getElementById('rp-best-turn-score');
 
-      // Re-trigger pop animation cleanly on fresh evaluation
       if (animate) {
-        badgeEl.className = 'inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-black tracking-wide';
+        badgeEl.className = 'celebration-badge';
         void badgeEl.offsetWidth;
       }
 
       badgeEl.textContent = spec.text;
-      badgeEl.className = `inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-black tracking-wide ${spec.badgeClass}`;
-      wrapEl.className = `flex flex-col items-center justify-center rounded-2xl border px-4 py-3.5 text-center transition-colors ${spec.wrapClass}`;
+      badgeEl.className = spec.badgeCls;
+      wrapEl.className = spec.wrapCls;
       scoreNum.textContent = `${result.score}%`;
-      scoreNum.className = spec.scoreClass;
+      scoreNum.className = spec.scoreCls;
       scoreBar.style.width = `${result.score}%`;
-      scoreBar.className = spec.barClass;
-      scoreComment.textContent = spec.comment;
+      scoreBar.style.background = spec.barColor;
+      commentEl.textContent = spec.comment;
       bestEl.textContent = bestScore !== null ? `(Best: ${bestScore}%)` : '';
 
-      // Word-by-word chips (EVERY word chip is tappable to hear pronunciation!)
+      // Word-by-word tappable chips (red words -> tap for single-word pronunciation drill)
       const diffEl = document.getElementById('rp-word-diff');
       diffEl.innerHTML = '';
       result.wordResults.forEach((wr) => {
         if (wr.matched === null) {
           const sp = document.createElement('span');
-          sp.className = 'px-0.5 text-slate-500';
+          sp.className = 'word-punct';
           sp.textContent = wr.display;
           diffEl.appendChild(sp);
           return;
         }
         const btn = document.createElement('button');
         btn.type = 'button';
+        btn.className = `word-chip ${wr.matched ? 'ok' : 'miss'}`;
         btn.title = 'タップしてこの単語の発音を聞く';
         btn.textContent = wr.display;
-        if (wr.matched) {
-          btn.className =
-            'rounded-lg border border-emerald-500/30 bg-emerald-500/15 px-2 py-0.5 font-semibold text-emerald-300 transition hover:bg-emerald-500/25 active:scale-95';
-        } else {
-          btn.className =
-            'rounded-lg border border-rose-500/50 bg-rose-500/15 px-2 py-0.5 font-bold text-rose-300 underline decoration-rose-400/70 decoration-dotted underline-offset-2 transition hover:bg-rose-500/30 active:scale-95';
-        }
         btn.addEventListener('click', () => speakSingleWord(wr.speakText));
         diffEl.appendChild(btn);
       });
 
-      // Idiom clear badges
+      // Idiom clear check
       const idiomSec = document.getElementById('rp-idiom-eval-section');
       const idiomList = document.getElementById('rp-idiom-eval-list');
       idiomList.innerHTML = '';
       if (result.idiomResults && result.idiomResults.length > 0) {
         idiomSec.classList.remove('hidden');
         result.idiomResults.forEach((ir) => {
-          const chip = document.createElement('span');
-          chip.className = ir.cleared
-            ? 'inline-flex items-center gap-1 rounded-lg border border-emerald-500/45 bg-emerald-500/15 px-2.5 py-1 text-xs font-bold text-emerald-300'
-            : 'inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800/80 px-2.5 py-1 text-xs font-semibold text-slate-400';
-          chip.innerHTML = ir.cleared
-            ? `<span>✓</span><span>${escapeHtml(ir.idiom)}</span>`
-            : `<span>○</span><span>${escapeHtml(ir.idiom)}</span>`;
-          idiomList.appendChild(chip);
+          const sp = document.createElement('span');
+          sp.className = ir.cleared ? 'chip chip-emerald' : 'chip chip-slate';
+          sp.textContent = `${ir.cleared ? '✓ ' : '○ '}${ir.idiom}`;
+          idiomList.appendChild(sp);
         });
       } else {
         idiomSec.classList.add('hidden');
@@ -2647,7 +3780,7 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
       if (sess.turnIndex < sess.scenario.turns.length - 1) {
         sess.turnIndex++;
         sess.peekRevealed = false;
-        renderRoleplayTurn(true); // User tap triggers next guest line auto-play
+        renderRoleplayTurn(true);
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } else {
         showSessionSummary();
@@ -2669,19 +3802,13 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
       const spec = getBadgeSpec(avg);
       const sumBadge = document.getElementById('summary-celebration-badge');
       sumBadge.textContent = spec.text;
-      sumBadge.className = `mb-3 inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-black ${spec.badgeClass}`;
+      sumBadge.className = spec.badgeCls;
 
       document.getElementById('summary-title').textContent = sc.title;
       const avgEl = document.getElementById('summary-avg-score');
       avgEl.textContent = `${avg}%`;
-      avgEl.className =
-        avg >= 95
-          ? 'mt-1 text-4xl font-black text-amber-300'
-          : avg >= (Number(state.settings.feedbackThreshold) || 80)
-          ? 'mt-1 text-4xl font-black text-emerald-400'
-          : avg >= 60
-          ? 'mt-1 text-4xl font-black text-amber-400'
-          : 'mt-1 text-4xl font-black text-rose-400';
+      avgEl.className = spec.scoreCls;
+      avgEl.style.fontSize = '40px';
 
       document.getElementById('summary-record-badge').classList.toggle('hidden', !isNewBest);
 
@@ -2695,15 +3822,13 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
       const sumIdioms = document.getElementById('summary-idioms');
       sumIdioms.innerHTML = '';
       if ((sc.idioms || []).length === 0) {
-        sumIdioms.innerHTML = '<span class="text-xs text-slate-500">登録された慣用表現はありません</span>';
+        sumIdioms.innerHTML = '<span style="font-size:12px;color:var(--text-dim);">登録された慣用表現はありません</span>';
       } else {
         sc.idioms.forEach((id) => {
           const ok = clearedAll.has(id);
           const chip = document.createElement('span');
-          chip.className = ok
-            ? 'rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-1 text-xs font-bold text-emerald-300'
-            : 'rounded-lg border border-rose-500/30 bg-rose-500/10 px-2.5 py-1 text-xs font-semibold text-rose-300';
-          chip.textContent = (ok ? '✓ ' : '✗ ') + id;
+          chip.className = ok ? 'chip chip-emerald' : 'chip chip-rose';
+          chip.textContent = `${ok ? '✓ ' : '✗ '}${id}`;
           sumIdioms.appendChild(chip);
         });
       }
@@ -2711,42 +3836,36 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
       const sumMissed = document.getElementById('summary-missed-words');
       sumMissed.innerHTML = '';
       if (missedAll.size === 0) {
-        sumMissed.innerHTML =
-          '<span class="text-xs font-bold text-emerald-400">引っかかった単語はありません。素晴らしい発音です！</span>';
+        sumMissed.innerHTML = '<span style="font-size:12px;font-weight:700;color:var(--emerald-400);">引っかかった単語はありません。素晴らしい発音です！</span>';
       } else {
         missedAll.forEach((w) => {
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className =
-            'rounded-lg border border-rose-500/40 bg-rose-500/15 px-2.5 py-1 text-xs font-bold text-rose-200 transition hover:bg-rose-500/30 active:scale-95';
+          btn.className = 'btn btn-rose-soft';
+          btn.style.cssText = 'padding:6px 10px;font-size:12px;border-radius:9px;';
           btn.textContent = `🔊 ${w}`;
           btn.addEventListener('click', () => speakSingleWord(w));
           sumMissed.appendChild(btn);
         });
       }
 
-      // Play Victory Chime + Voice if avg >= threshold!
       triggerSummaryCelebrationAudio(avg);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    /* =====================================================================
+    /* =========================================================================
        13. EDIT, DELETE, IMPORT, EXPORT & AI PROMPT
-       ===================================================================== */
+       ========================================================================= */
     function openEditModal(scenarioId) {
       const sc = state.scenarios.find((s) => s.id === scenarioId);
       if (!sc) return;
       state.editingScenarioId = scenarioId;
       document.getElementById('edit-textarea').value = serializeScenario(sc);
-      const modal = document.getElementById('modal-edit');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+      document.getElementById('modal-edit').classList.remove('hidden');
     }
 
     function closeEditModal() {
-      const modal = document.getElementById('modal-edit');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+      document.getElementById('modal-edit').classList.add('hidden');
       state.editingScenarioId = null;
     }
 
@@ -2791,7 +3910,7 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
     }
 
     function buildAiPrompt(themeText) {
-      const theme = themeText.trim() || '（ここに想定テーマを入力：例 チェックアウト時の会計トラブル、深夜のタクシー手配など）';
+      const theme = themeText.trim() || '（ここに想定テーマを入力：例 チェックアウト時の精算トラブル、深夜のタクシー手配など）';
       return `ホテルのフロント接客英語のロールプレイ教材を作成してください。
 
 【想定テーマ】
@@ -2818,9 +3937,9 @@ S_JA: スタッフの日本語訳2
 ===`;
     }
 
-    /* =====================================================================
-       14. SETTINGS TAB MANAGEMENT
-       ===================================================================== */
+    /* =========================================================================
+       14. SETTINGS FORM SYNC
+       ========================================================================= */
     function populateVoiceDropdown() {
       const select = document.getElementById('setting-voice-select');
       const filter = document.getElementById('setting-accent-filter').value;
@@ -2849,17 +3968,18 @@ S_JA: スタッフの日本語訳2
       });
     }
 
-    function updateGreatTestButtonLabel() {
+    function updateGreatTestLabel() {
       const th = document.getElementById('setting-fb-threshold').value || '80';
       document.getElementById('label-test-great').textContent = `🔊 ${th}% (Great!) をテスト`;
     }
 
     function syncSettingsForm() {
       const s = state.settings;
+      document.getElementById('setting-retry-autoplay').checked = s.retryAutoPlayGuest !== false;
       document.getElementById('setting-fb-se').checked = !!s.feedbackSeEnabled;
       document.getElementById('setting-fb-voice').checked = !!s.feedbackVoiceEnabled;
       document.getElementById('setting-fb-threshold').value = String(s.feedbackThreshold || 80);
-      updateGreatTestButtonLabel();
+      updateGreatTestLabel();
       document.getElementById('setting-phrases-great').value = s.greatPhrases || DEFAULT_SETTINGS.greatPhrases;
       document.getElementById('setting-phrases-perfect').value = s.perfectPhrases || DEFAULT_SETTINGS.perfectPhrases;
       document.getElementById('setting-fb-custom-audio').value = s.feedbackCustomAudioUrl || '';
@@ -2876,11 +3996,13 @@ S_JA: スタッフの日本語訳2
       document.getElementById('setting-el-enabled').checked = !!s.elEnabled;
       document.getElementById('setting-el-key').value = s.elApiKey || '';
       document.getElementById('setting-el-voice').value = s.elVoiceId || '';
+      document.getElementById('setting-el-model').value = s.elModelId || 'eleven_multilingual_v2';
     }
 
     function readSettingsFromForm() {
       return {
         ...state.settings,
+        retryAutoPlayGuest: document.getElementById('setting-retry-autoplay').checked,
         feedbackSeEnabled: document.getElementById('setting-fb-se').checked,
         feedbackVoiceEnabled: document.getElementById('setting-fb-voice').checked,
         feedbackThreshold: Number(document.getElementById('setting-fb-threshold').value) || 80,
@@ -2895,12 +4017,13 @@ S_JA: スタッフの日本語訳2
         elEnabled: document.getElementById('setting-el-enabled').checked,
         elApiKey: document.getElementById('setting-el-key').value.trim(),
         elVoiceId: document.getElementById('setting-el-voice').value.trim(),
+        elModelId: document.getElementById('setting-el-model').value || 'eleven_multilingual_v2',
       };
     }
 
-    /* =====================================================================
-       15. EVENT BINDING & INITIALIZATION
-       ===================================================================== */
+    /* =========================================================================
+       15. EVENT BINDING & BOOTSTRAP
+       ========================================================================= */
     function bindEvents() {
       // Bottom 4-Tab Navigation
       document.getElementById('nav-scenarios').addEventListener('click', () => switchTab('scenarios'));
@@ -2910,19 +4033,20 @@ S_JA: スタッフの日本語訳2
       document.getElementById('btn-header-settings').addEventListener('click', () => switchTab('settings'));
       document.getElementById('btn-quick-import').addEventListener('click', () => switchTab('import'));
 
-      // Scenario Search
+      // Search
       document.getElementById('search-input').addEventListener('input', (e) => {
         state.searchQuery = e.target.value;
         renderScenariosList();
       });
 
-      // Roleplay Ready / Empty / Exit Controls
+      // Roleplay Header & Ready Controls
       document.getElementById('btn-empty-go-list').addEventListener('click', () => switchTab('scenarios'));
       document.getElementById('btn-ready-back').addEventListener('click', () => switchTab('scenarios'));
       document.getElementById('btn-start-session').addEventListener('click', beginActiveSessionFromReady);
       document.getElementById('btn-exit-roleplay').addEventListener('click', () => switchTab('scenarios'));
+      document.getElementById('btn-restart-scenario').addEventListener('click', restartScenarioFromBeginning);
 
-      // Practice Mode Switchers (both in Ready and Active view)
+      // Level Switchers (Ready & Active views)
       document.querySelectorAll('.rp-level-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           state.settings.staffLevel = Number(btn.dataset.level);
@@ -2935,7 +4059,7 @@ S_JA: スタッフの日本語訳2
         });
       });
 
-      // Guest Subtitle Toggles & Audio Controls
+      // Guest & Staff Card Controls
       document.getElementById('btn-toggle-guest-en').addEventListener('click', () => {
         state.settings.showGuestEn = !state.settings.showGuestEn;
         saveSettings();
@@ -2960,19 +4084,19 @@ S_JA: スタッフの日本語訳2
         renderRoleplayTurn(false);
       });
 
-      // Sticky Bottom Bar: Manual Mic (with Barge-In) & Next Turn
+      // STICKY ROLEPLAY DOCK CONTROLS
+      // Left 62%: Manual Mic (with 120ms Barge-In)
       document.getElementById('btn-mic-action').addEventListener('click', handleMicButtonTap);
-      document.getElementById('btn-next-turn').addEventListener('click', advanceTurnOrFinish);
-
-      // Evaluation Card Quick Buttons
-      document.getElementById('btn-eval-model').addEventListener('click', () => {
+      // Right 38%: Instant Turn Retry
+      document.getElementById('btn-retry-turn').addEventListener('click', retryCurrentTurn);
+      // Sub Row: Model Audio & Complete/Next
+      document.getElementById('btn-dock-model').addEventListener('click', () => {
         chimeSynth.unlock();
         playCurrentModelLine();
       });
-      document.getElementById('btn-eval-retry').addEventListener('click', handleMicButtonTap);
-      document.getElementById('btn-eval-next').addEventListener('click', advanceTurnOrFinish);
+      document.getElementById('btn-next-turn').addEventListener('click', advanceTurnOrFinish);
 
-      // Manual Text Evaluation (Fallback / Instant Test)
+      // Manual Text Evaluation
       document.getElementById('btn-manual-eval').addEventListener('click', () => {
         chimeSynth.unlock();
         const val = document.getElementById('rp-manual-input').value.trim();
@@ -2989,7 +4113,7 @@ S_JA: スタッフの日本語訳2
         }
       });
 
-      // Summary Buttons
+      // Summary Controls
       document.getElementById('btn-summary-repeat').addEventListener('click', () => {
         chimeSynth.unlock();
         if (state.session) openScenarioSession(state.session.scenario.id, true);
@@ -3000,7 +4124,7 @@ S_JA: スタッフの日本語訳2
       document.getElementById('btn-copy-ai-prompt').addEventListener('click', async () => {
         const theme = document.getElementById('ai-theme-input').value;
         const ok = await copyTextToClipboard(buildAiPrompt(theme));
-        showToast(ok ? 'AI生成用プロンプトをコピーしました！' : 'コピーに失敗しました', ok ? 'success' : 'error');
+        showToast(ok ? 'AI教材生成用プロンプトをコピーしました！' : 'コピーに失敗しました', ok ? 'success' : 'error');
       });
 
       document.getElementById('btn-insert-sample-format').addEventListener('click', () => {
@@ -3045,12 +4169,12 @@ S_JA: かしこまりました、すぐに手配いたします。少々お待�
 
       document.getElementById('btn-reset-presets').addEventListener('click', () => {
         showConfirmModal(
-          '初期5シナリオに戻しますか？',
-          '現在のシナリオ一覧を夜勤・深夜帯の初期5シナリオにリセットします（必要であれば先にバックアップしてください）。',
+          '初期5シナリオを復元しますか？',
+          '現在のシナリオ一覧を夜勤・深夜帯の初期5シナリオに戻します（必要であれば先にバックアップしてください）。',
           () => {
             state.scenarios = parseScenariosText(PRESET_SCENARIOS_TEXT);
             saveScenarios();
-            showToast('初期5シナリオに復元しました', 'success');
+            showToast('初期5シナリオを復元しました', 'success');
             switchTab('scenarios');
           },
           '初期データに戻す'
@@ -3058,7 +4182,7 @@ S_JA: かしこまりました、すぐに手配いたします。少々お待�
       });
 
       // Settings Tab Controls
-      document.getElementById('setting-fb-threshold').addEventListener('change', updateGreatTestButtonLabel);
+      document.getElementById('setting-fb-threshold').addEventListener('change', updateGreatTestLabel);
       document.getElementById('setting-accent-filter').addEventListener('change', populateVoiceDropdown);
       document.getElementById('setting-rate').addEventListener('input', (e) => {
         document.getElementById('setting-rate-val').textContent = `${Number(e.target.value).toFixed(2)}x`;
@@ -3067,20 +4191,19 @@ S_JA: かしこまりました、すぐに手配いたします。少々お待�
         document.getElementById('setting-pitch-val').textContent = Number(e.target.value).toFixed(2);
       });
 
-      // Instant Feedback Audio Test Buttons in Settings
       document.getElementById('btn-test-great').addEventListener('click', () => {
         chimeSynth.unlock();
         const draft = readSettingsFromForm();
         const testScore = Math.min(94, Math.max(Number(draft.feedbackThreshold) || 80, 80));
         triggerTurnFeedbackAudio(testScore, draft);
-        showToast(`✨ GREAT! (${testScore}%) のサウンドをテスト中`, 'success');
+        showToast(`✨ GREAT! (${testScore}%) のサウンドをテスト再生中`, 'success');
       });
 
       document.getElementById('btn-test-perfect').addEventListener('click', () => {
         chimeSynth.unlock();
         const draft = readSettingsFromForm();
         triggerTurnFeedbackAudio(98, draft);
-        showToast('🏆 PERFECT! (98%) のファンファーレをテスト中', 'success');
+        showToast('🏆 PERFECT! (98%) のファンファーレをテスト再生中', 'success');
       });
 
       document.getElementById('btn-test-guest-voice').addEventListener('click', () => {
@@ -3101,6 +4224,7 @@ S_JA: かしこまりました、すぐに手配いたします。少々お待�
           elEnabled: draft.elEnabled,
           elApiKey: draft.elApiKey,
           elVoiceId: draft.elVoiceId,
+          elModelId: draft.elModelId,
           useElevenLabs: true,
         });
       });
@@ -3123,14 +4247,13 @@ S_JA: かしこまりました、すぐに手配いたします。少々お待�
         closeConfirmModal();
       });
 
-      // Refresh voice list once browser loads voices asynchronously
+      // Refresh voices asynchronously when browser finishes loading them
       audioEngine.onVoicesLoaded = () => {
         updateVoiceSummaryText();
         if (state.tab === 'settings') populateVoiceDropdown();
       };
     }
 
-    // Boot Application
     document.addEventListener('DOMContentLoaded', () => {
       loadInitialData();
       bindEvents();
