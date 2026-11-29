@@ -6,15 +6,15 @@
   <title>FrontDesk Roleplay Trainer | 英語接客ロールプレイ・トレーナー</title>
   <style>
     /* =========================================================================
-       DESIGN TOKENS & RESET (Zero External CDN — Pure Self-Contained CSS)
+       1. DESIGN TOKENS & RESET (Zero External CDN — Pure Self-Contained CSS)
        ========================================================================= */
     :root {
       --bg-base: #060b16;
-      --bg-surface: #0d1526;
-      --bg-elevated: #141f38;
-      --bg-input: #080e1c;
-      --border-subtle: #1e2d4d;
-      --border-strong: #2e426b;
+      --bg-surface: #0f172a;
+      --bg-elevated: #16213a;
+      --bg-input: #080f1e;
+      --border-subtle: #1e293b;
+      --border-strong: #334155;
 
       --text-primary: #f8fafc;
       --text-secondary: #cbd5e1;
@@ -46,7 +46,7 @@
 
       --nav-height: 62px;
       --safe-bottom: env(safe-area-inset-bottom, 0px);
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', Meiryo, system-ui, sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
@@ -58,6 +58,8 @@
 
     html, body {
       min-height: 100%;
+      width: 100%;
+      overflow-x: hidden;
       background-color: var(--bg-base);
       color: var(--text-primary);
       font-family: var(--font-sans);
@@ -84,17 +86,25 @@
       transform: scale(0.97);
     }
 
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      background: rgba(30, 41, 59, 0.9);
+      padding: 2px 5px;
+      border-radius: 5px;
+      color: var(--gold-300);
+    }
+
     .hidden {
       display: none !important;
     }
 
-    /* Custom Scrollbar */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: var(--bg-surface); }
     ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
 
     /* =========================================================================
-       ANIMATIONS
+       2. KEYFRAME ANIMATIONS
        ========================================================================= */
     @keyframes waveBar {
       0%, 100% { transform: scaleY(0.28); }
@@ -103,7 +113,7 @@
 
     @keyframes pulseRing {
       0% { transform: scale(0.96); opacity: 0.9; }
-      75%, 100% { transform: scale(1.08); opacity: 0; }
+      75%, 100% { transform: scale(1.06); opacity: 0; }
     }
 
     @keyframes badgePop {
@@ -114,12 +124,12 @@
 
     @keyframes goldGlow {
       0%, 100% { box-shadow: 0 0 12px rgba(251, 191, 36, 0.35); }
-      50% { box-shadow: 0 0 28px rgba(251, 191, 36, 0.78); }
+      50% { box-shadow: 0 0 26px rgba(251, 191, 36, 0.78); }
     }
 
     @keyframes emeraldGlow {
       0%, 100% { box-shadow: 0 0 10px rgba(52, 211, 153, 0.3); }
-      50% { box-shadow: 0 0 24px rgba(52, 211, 153, 0.65); }
+      50% { box-shadow: 0 0 22px rgba(52, 211, 153, 0.65); }
     }
 
     @keyframes pingDot {
@@ -128,16 +138,17 @@
     }
 
     /* =========================================================================
-       APP SHELL & HEADER
+       3. APP SHELL & STICKY HEADER
        ========================================================================= */
     .app-shell {
+      width: 100%;
       max-width: 640px;
       min-height: 100vh;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
       background: var(--bg-base);
-      box-shadow: 0 0 50px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 0 48px rgba(0, 0, 0, 0.65);
     }
 
     .app-header {
@@ -147,9 +158,9 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 12px 16px;
-      background: rgba(13, 21, 38, 0.94);
+      gap: 8px;
+      padding: 11px 14px;
+      background: rgba(15, 23, 42, 0.95);
       border-bottom: 1px solid var(--border-subtle);
       backdrop-filter: blur(12px);
     }
@@ -157,57 +168,58 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       min-width: 0;
     }
 
     .brand-icon {
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       flex-shrink: 0;
-      border-radius: 12px;
+      border-radius: 11px;
       background: linear-gradient(135deg, var(--gold-300), var(--gold-600));
       color: var(--bg-base);
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 6px 16px rgba(245, 158, 11, 0.25);
+      box-shadow: 0 5px 14px rgba(245, 158, 11, 0.28);
     }
 
     .brand-title {
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 800;
       letter-spacing: -0.02em;
       color: #ffffff;
       line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .brand-sub {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 600;
       color: var(--gold-400);
       line-height: 1.2;
       margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .header-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 7px 11px;
-      border-radius: 11px;
+      padding: 7px 10px;
+      border-radius: 10px;
       border: 1px solid var(--border-strong);
-      background: rgba(20, 31, 56, 0.9);
+      background: rgba(22, 33, 58, 0.9);
       font-size: 11px;
       font-weight: 700;
       color: var(--text-secondary);
       white-space: nowrap;
-      transition: border-color 0.2s, color 0.2s;
-    }
-
-    .header-pill:hover {
-      border-color: var(--gold-500);
-      color: var(--gold-300);
+      flex-shrink: 0;
     }
 
     .status-dot {
@@ -215,55 +227,57 @@
       height: 8px;
       border-radius: 50%;
       background: var(--emerald-400);
+      flex-shrink: 0;
     }
 
     .status-dot.off {
       background: var(--text-dim);
     }
 
-    /* Main Scroll Area */
     .app-main {
       flex: 1;
-      padding: 16px 14px calc(var(--nav-height) + var(--safe-bottom) + 148px);
+      width: 100%;
+      padding: 14px 12px calc(var(--nav-height) + var(--safe-bottom) + 28px);
+    }
+
+    .app-main.roleplay-padding {
+      padding-bottom: calc(148px + var(--safe-bottom));
     }
 
     .section-stack {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 13px;
     }
 
     /* =========================================================================
-       CARDS, INPUTS & SHARED UI COMPONENTS
+       4. CARDS, INPUTS, BUTTONS & CHIPS
        ========================================================================= */
     .card {
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
-      padding: 16px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      padding: 15px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
     }
 
     .card-elevated {
       background: linear-gradient(180deg, var(--bg-elevated) 0%, var(--bg-surface) 100%);
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-lg);
-      padding: 16px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      padding: 15px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.34);
     }
 
-    .card-gold {
-      border-color: rgba(245, 158, 11, 0.35);
-    }
-
-    .card-emerald {
-      border-color: rgba(16, 185, 129, 0.4);
-    }
+    .card-gold { border-color: rgba(245, 158, 11, 0.42); }
+    .card-sky { border-color: rgba(56, 189, 248, 0.42); }
+    .card-emerald { border-color: rgba(16, 185, 129, 0.42); }
 
     .card-title {
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 800;
       color: #ffffff;
+      line-height: 1.35;
     }
 
     .card-desc {
@@ -273,12 +287,24 @@
       margin-top: 4px;
     }
 
+    .info-callout {
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: rgba(245, 158, 11, 0.11);
+      border: 1px solid rgba(251, 191, 36, 0.34);
+      font-size: 11.5px;
+      color: var(--gold-300);
+      line-height: 1.5;
+      word-break: break-word;
+    }
+
     .input, .select, .textarea {
       width: 100%;
+      max-width: 100%;
       background: var(--bg-input);
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-md);
-      padding: 10px 13px;
+      padding: 10px 12px;
       font-size: 14px;
       color: var(--text-primary);
       transition: border-color 0.2s, box-shadow 0.2s;
@@ -291,7 +317,7 @@
     .input:focus, .select:focus, .textarea:focus {
       outline: none;
       border-color: var(--gold-500);
-      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.2);
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.22);
     }
 
     .textarea {
@@ -309,17 +335,23 @@
       margin-bottom: 6px;
     }
 
-    /* Buttons */
+    .field-hint {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
       border-radius: var(--radius-md);
-      padding: 11px 14px;
+      padding: 11px 13px;
       font-size: 13px;
       font-weight: 800;
-      transition: background-color 0.18s, border-color 0.18s, filter 0.18s, transform 0.1s;
+      text-align: center;
+      transition: filter 0.16s, background-color 0.16s, border-color 0.16s, transform 0.1s;
     }
 
     .btn-gold {
@@ -328,54 +360,44 @@
       box-shadow: 0 6px 18px rgba(245, 158, 11, 0.25);
     }
 
-    .btn-gold:hover { filter: brightness(1.06); }
-
     .btn-emerald {
       background: linear-gradient(135deg, var(--emerald-400), var(--emerald-500));
       color: var(--bg-base);
       box-shadow: 0 6px 18px rgba(16, 185, 129, 0.25);
     }
 
-    .btn-emerald:hover { filter: brightness(1.06); }
-
     .btn-ghost {
-      background: rgba(30, 45, 77, 0.65);
+      background: rgba(30, 41, 59, 0.78);
       border: 1px solid var(--border-strong);
       color: var(--text-secondary);
     }
 
-    .btn-ghost:hover {
-      border-color: var(--gold-500);
-      color: #ffffff;
-    }
-
     .btn-sky-soft {
       background: rgba(14, 165, 233, 0.16);
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      border: 1px solid rgba(56, 189, 248, 0.42);
       color: var(--sky-300);
     }
 
     .btn-gold-soft {
-      background: rgba(245, 158, 11, 0.14);
-      border: 1px solid rgba(251, 191, 36, 0.35);
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(251, 191, 36, 0.42);
       color: var(--gold-300);
     }
 
     .btn-emerald-soft {
       background: rgba(16, 185, 129, 0.16);
-      border: 1px solid rgba(52, 211, 153, 0.42);
+      border: 1px solid rgba(52, 211, 153, 0.48);
       color: var(--emerald-300);
     }
 
     .btn-rose-soft {
-      background: rgba(244, 63, 94, 0.12);
-      border: 1px solid rgba(251, 113, 133, 0.35);
+      background: rgba(244, 63, 94, 0.14);
+      border: 1px solid rgba(251, 113, 133, 0.42);
       color: var(--rose-300);
     }
 
     .btn-full { width: 100%; }
 
-    /* Chips & Badges */
     .chip-row {
       display: flex;
       flex-wrap: wrap;
@@ -391,16 +413,17 @@
       border-radius: 7px;
       font-size: 11px;
       font-weight: 700;
+      max-width: 100%;
     }
 
     .chip-slate { background: var(--bg-elevated); color: var(--text-secondary); border: 1px solid var(--border-subtle); }
-    .chip-sky { background: rgba(14, 165, 233, 0.14); color: var(--sky-300); border: 1px solid rgba(56, 189, 248, 0.25); }
-    .chip-gold { background: rgba(245, 158, 11, 0.14); color: var(--gold-300); border: 1px solid rgba(251, 191, 36, 0.28); }
-    .chip-emerald { background: rgba(16, 185, 129, 0.16); color: var(--emerald-300); border: 1px solid rgba(52, 211, 153, 0.4); }
-    .chip-rose { background: rgba(244, 63, 94, 0.14); color: var(--rose-300); border: 1px solid rgba(251, 113, 133, 0.4); }
+    .chip-sky { background: rgba(14, 165, 233, 0.15); color: var(--sky-300); border: 1px solid rgba(56, 189, 248, 0.3); }
+    .chip-gold { background: rgba(245, 158, 11, 0.15); color: var(--gold-300); border: 1px solid rgba(251, 191, 36, 0.32); }
+    .chip-emerald { background: rgba(16, 185, 129, 0.17); color: var(--emerald-300); border: 1px solid rgba(52, 211, 153, 0.42); }
+    .chip-rose { background: rgba(244, 63, 94, 0.15); color: var(--rose-300); border: 1px solid rgba(251, 113, 133, 0.42); }
 
     /* =========================================================================
-       TAB 1: SCENARIO LIST
+       5. TAB 1: SCENARIO LIST
        ========================================================================= */
     .summary-strip {
       display: flex;
@@ -408,12 +431,19 @@
       justify-content: space-between;
       gap: 8px;
       flex-wrap: wrap;
-      padding: 11px 14px;
+      padding: 10px 13px;
       border-radius: var(--radius-md);
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--text-secondary);
+    }
+
+    .summary-voice-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
     }
 
     .search-row {
@@ -424,11 +454,12 @@
     .search-wrap {
       position: relative;
       flex: 1;
+      min-width: 0;
     }
 
     .search-wrap svg {
       position: absolute;
-      left: 12px;
+      left: 11px;
       top: 50%;
       transform: translateY(-50%);
       color: var(--text-dim);
@@ -436,7 +467,7 @@
     }
 
     .search-wrap .input {
-      padding-left: 36px;
+      padding-left: 34px;
     }
 
     .tag-scroll {
@@ -451,7 +482,7 @@
 
     .tag-pill {
       flex-shrink: 0;
-      padding: 6px 13px;
+      padding: 6px 12px;
       border-radius: var(--radius-full);
       border: 1px solid var(--border-subtle);
       background: var(--bg-surface);
@@ -470,7 +501,7 @@
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
-      padding: 15px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -480,7 +511,7 @@
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
     .scenario-title {
@@ -488,6 +519,7 @@
       font-weight: 800;
       color: #ffffff;
       line-height: 1.35;
+      word-break: break-word;
     }
 
     .scenario-actions {
@@ -496,13 +528,8 @@
       margin-top: 2px;
     }
 
-    .scenario-actions .btn-play {
-      flex: 1;
-      padding: 11px 12px;
-    }
-
     /* =========================================================================
-       TAB 2: ROLEPLAY SESSION
+       6. ROLEPLAY SCREEN
        ========================================================================= */
     .rp-top-bar {
       display: flex;
@@ -515,19 +542,15 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 7px 10px;
+      padding: 8px 10px;
       border-radius: 10px;
       border: 1px solid var(--border-strong);
       background: var(--bg-surface);
-      font-size: 11px;
-      font-weight: 700;
+      font-size: 11.5px;
+      font-weight: 800;
       color: var(--text-secondary);
       white-space: nowrap;
-    }
-
-    .rp-top-btn:hover {
-      border-color: var(--gold-500);
-      color: var(--gold-300);
+      flex-shrink: 0;
     }
 
     .rp-title-center {
@@ -537,7 +560,7 @@
     }
 
     .rp-title-text {
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 800;
       color: #ffffff;
       white-space: nowrap;
@@ -559,7 +582,7 @@
     .accent-tag {
       padding: 1px 6px;
       border-radius: 5px;
-      background: rgba(56, 189, 248, 0.14);
+      background: rgba(56, 189, 248, 0.16);
       color: var(--sky-300);
       font-size: 10px;
       font-weight: 800;
@@ -580,7 +603,6 @@
       transition: width 0.3s ease;
     }
 
-    /* 3-Level Mode Switcher */
     .level-switcher {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -594,25 +616,24 @@
     .level-btn {
       padding: 8px 4px;
       border-radius: 9px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
       color: var(--text-muted);
-      transition: background 0.18s, color 0.18s;
+      white-space: nowrap;
     }
 
     .level-btn.active {
       background: var(--gold-500);
       color: var(--bg-base);
-      box-shadow: 0 3px 10px rgba(245, 158, 11, 0.25);
+      box-shadow: 0 3px 10px rgba(245, 158, 11, 0.26);
     }
 
-    /* Guest & Staff Cards */
     .speaker-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 7px;
       margin-bottom: 10px;
     }
 
@@ -620,12 +641,14 @@
       display: flex;
       align-items: center;
       gap: 7px;
+      min-width: 0;
     }
 
     .avatar-badge {
       width: 28px;
       height: 28px;
       border-radius: 8px;
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -633,43 +656,54 @@
       font-weight: 900;
     }
 
-    .avatar-guest { background: rgba(14, 165, 233, 0.2); color: var(--sky-300); }
-    .avatar-staff { background: rgba(245, 158, 11, 0.2); color: var(--gold-300); }
+    .avatar-guest { background: rgba(14, 165, 233, 0.22); color: var(--sky-300); }
+    .avatar-staff { background: rgba(245, 158, 11, 0.22); color: var(--gold-300); }
 
     .speaker-label {
       font-size: 11px;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
     }
 
     .speaking-wave {
       display: inline-flex;
       align-items: center;
       gap: 2px;
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 999px;
-      background: rgba(245, 158, 11, 0.2);
+      background: rgba(245, 158, 11, 0.22);
       color: var(--gold-300);
       font-size: 10px;
       font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .speaking-wave.staff-wave {
+      background: rgba(56, 189, 248, 0.2);
+      color: var(--sky-300);
     }
 
     .wave-bar {
       width: 2.5px;
       height: 11px;
       border-radius: 2px;
-      background: var(--gold-400);
+      background: currentColor;
       animation: waveBar 0.8s ease-in-out infinite;
     }
 
     .guest-card-speaking {
-      border-color: rgba(251, 191, 36, 0.72) !important;
-      box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.25), 0 10px 28px rgba(0, 0, 0, 0.35);
+      border-color: rgba(251, 191, 36, 0.78) !important;
+      box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.28), 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .staff-card-speaking {
+      border-color: rgba(56, 189, 248, 0.78) !important;
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25), 0 10px 28px rgba(0, 0, 0, 0.35);
     }
 
     .mini-toggle {
-      padding: 5px 9px;
+      padding: 5px 8px;
       border-radius: 8px;
       border: 1px solid var(--border-strong);
       background: var(--bg-elevated);
@@ -679,16 +713,17 @@
     }
 
     .mini-toggle.on {
-      border-color: rgba(56, 189, 248, 0.55);
+      border-color: rgba(56, 189, 248, 0.58);
       background: rgba(14, 165, 233, 0.2);
       color: var(--sky-300);
     }
 
     .dialogue-en {
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 600;
       line-height: 1.55;
       color: #ffffff;
+      word-break: break-word;
     }
 
     .dialogue-ja {
@@ -696,6 +731,7 @@
       font-size: 12.5px;
       line-height: 1.55;
       color: var(--text-muted);
+      word-break: break-word;
     }
 
     .staff-script-box {
@@ -706,7 +742,7 @@
     }
 
     .idiom-mark {
-      background: rgba(245, 158, 11, 0.24);
+      background: rgba(245, 158, 11, 0.25);
       color: var(--gold-300);
       border-radius: 5px;
       padding: 1px 4px;
@@ -715,9 +751,9 @@
 
     .blind-box {
       border: 1px dashed var(--border-strong);
-      background: rgba(6, 11, 22, 0.5);
+      background: rgba(6, 11, 22, 0.55);
       border-radius: var(--radius-md);
-      padding: 16px 12px;
+      padding: 15px 12px;
       text-align: center;
       font-size: 12px;
       color: var(--text-muted);
@@ -727,8 +763,8 @@
     .live-box {
       margin-top: 10px;
       border-radius: var(--radius-md);
-      border: 1px solid rgba(244, 63, 94, 0.55);
-      background: rgba(244, 63, 94, 0.12);
+      border: 1px solid rgba(244, 63, 94, 0.58);
+      background: rgba(244, 63, 94, 0.13);
       padding: 11px 12px;
     }
 
@@ -747,6 +783,7 @@
       height: 9px;
       border-radius: 50%;
       background: var(--rose-500);
+      flex-shrink: 0;
     }
 
     .live-dot::after {
@@ -770,13 +807,13 @@
     }
 
     .celebration-box.perfect {
-      border-color: rgba(251, 191, 36, 0.55);
-      background: linear-gradient(180deg, rgba(245, 158, 11, 0.16), rgba(6, 11, 22, 0.92));
+      border-color: rgba(251, 191, 36, 0.6);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.18), rgba(6, 11, 22, 0.92));
     }
 
     .celebration-box.great {
-      border-color: rgba(52, 211, 153, 0.5);
-      background: linear-gradient(180deg, rgba(16, 185, 129, 0.16), rgba(6, 11, 22, 0.92));
+      border-color: rgba(52, 211, 153, 0.55);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.18), rgba(6, 11, 22, 0.92));
     }
 
     .celebration-badge {
@@ -803,7 +840,7 @@
     }
 
     .badge-good {
-      background: rgba(245, 158, 11, 0.2);
+      background: rgba(245, 158, 11, 0.22);
       border: 1px solid rgba(251, 191, 36, 0.5);
       color: var(--gold-300);
       animation: badgePop 0.35s ease forwards;
@@ -821,7 +858,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
     }
 
     .score-value {
@@ -849,19 +886,18 @@
       transition: width 0.45s ease;
     }
 
-    /* Word Diff Chips */
     .word-diff-wrap {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
       padding: 11px;
       border-radius: var(--radius-md);
-      background: rgba(6, 11, 22, 0.78);
+      background: rgba(6, 11, 22, 0.8);
       border: 1px solid var(--border-subtle);
     }
 
     .word-chip {
-      padding: 4px 8px;
+      padding: 5px 8px;
       border-radius: 8px;
       font-size: 13.5px;
       font-weight: 700;
@@ -870,15 +906,15 @@
 
     .word-chip.ok {
       background: rgba(16, 185, 129, 0.16);
-      border: 1px solid rgba(52, 211, 153, 0.35);
+      border: 1px solid rgba(52, 211, 153, 0.36);
       color: var(--emerald-300);
     }
 
     .word-chip.miss {
-      background: rgba(244, 63, 94, 0.18);
-      border: 1px solid rgba(251, 113, 133, 0.55);
+      background: rgba(244, 63, 94, 0.2);
+      border: 1px solid rgba(251, 113, 133, 0.58);
       color: var(--rose-300);
-      text-decoration: underline dotted rgba(253, 164, 175, 0.8);
+      text-decoration: underline dotted rgba(253, 164, 175, 0.85);
       text-underline-offset: 3px;
     }
 
@@ -891,7 +927,7 @@
     .said-box {
       padding: 10px 12px;
       border-radius: var(--radius-md);
-      background: rgba(6, 11, 22, 0.6);
+      background: rgba(6, 11, 22, 0.62);
       border: 1px solid var(--border-subtle);
     }
 
@@ -912,24 +948,25 @@
     }
 
     /* =========================================================================
-       STICKY ROLEPLAY ACTION DOCK (LEFT 62% MIC + RIGHT 38% RETRY SIDE-BY-SIDE)
+       7. STICKY ROLEPLAY BOTTOM ACTION DOCK
+       Main Row:      Left (62%) [🎤 マイクで返答] + Right (38%) [↺ もう一度やり直す]
+       Secondary Row: Left (50%) [🔊 お手本を聞く（男性）] + Right (50%) [完了して次へ ▶]
        ========================================================================= */
     .roleplay-dock {
       position: fixed;
       left: 50%;
       transform: translateX(-50%);
-      bottom: calc(var(--nav-height) + var(--safe-bottom));
+      bottom: 0;
       width: 100%;
       max-width: 640px;
-      z-index: 35;
-      background: rgba(10, 17, 32, 0.96);
+      z-index: 45;
+      background: rgba(11, 18, 34, 0.98);
       border-top: 1px solid var(--border-strong);
       backdrop-filter: blur(14px);
-      padding: 10px 12px 10px;
-      box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.5);
+      padding: 10px 12px calc(10px + var(--safe-bottom));
+      box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.6);
     }
 
-    /* Primary Row: Left ~62% Mic Button + Right ~38% Retry Button */
     .dock-primary-row {
       display: grid;
       grid-template-columns: 62fr 38fr;
@@ -951,12 +988,11 @@
       background: linear-gradient(135deg, var(--gold-400), var(--gold-500));
       color: var(--bg-base);
       box-shadow: 0 6px 20px rgba(245, 158, 11, 0.3);
-      transition: background 0.18s, box-shadow 0.18s, transform 0.1s;
     }
 
     .mic-main-btn.barge-ready {
       background: linear-gradient(135deg, #fde047, var(--gold-500));
-      box-shadow: 0 0 0 2px rgba(254, 240, 138, 0.55), 0 6px 22px rgba(245, 158, 11, 0.42);
+      box-shadow: 0 0 0 2px rgba(254, 240, 138, 0.58), 0 6px 22px rgba(245, 158, 11, 0.45);
     }
 
     .mic-main-btn.listening {
@@ -986,65 +1022,52 @@
       margin-top: 2px;
       padding: 1px 7px;
       border-radius: 999px;
-      background: rgba(6, 11, 22, 0.88);
+      background: rgba(6, 11, 22, 0.92);
       color: var(--gold-300);
       font-size: 10px;
       font-weight: 800;
-      letter-spacing: 0.02em;
     }
 
     .retry-side-btn {
       min-height: 54px;
-      padding: 8px 8px;
+      padding: 8px 6px;
       border-radius: 15px;
-      border: 1.5px solid rgba(56, 189, 248, 0.48);
-      background: rgba(14, 165, 233, 0.15);
+      border: 1.5px solid rgba(56, 189, 248, 0.5);
+      background: rgba(14, 165, 233, 0.16);
       color: var(--sky-300);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 2px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
       line-height: 1.15;
       text-align: center;
-      transition: background 0.18s, border-color 0.18s, transform 0.1s;
     }
 
-    .retry-side-btn:hover {
-      background: rgba(14, 165, 233, 0.24);
-      border-color: var(--sky-400);
-      color: #ffffff;
-    }
-
-    .retry-icon-line {
-      font-size: 15px;
-      line-height: 1;
-    }
-
-    /* Sub Action Row: Model Audio + Complete & Next */
-    .dock-sub-row {
+    .dock-secondary-row {
+      margin-top: 8px;
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-      margin-top: 8px;
     }
 
     .dock-sub-btn {
-      min-height: 40px;
+      min-height: 44px;
       padding: 8px 10px;
-      border-radius: 11px;
-      font-size: 12px;
+      border-radius: 12px;
+      font-size: 12.5px;
       font-weight: 800;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 5px;
+      text-align: center;
     }
 
     /* =========================================================================
-       BOTTOM 4-TAB NAVIGATION
+       8. BOTTOM 3-TAB NAVIGATION (シナリオ / 取込・AI作成 / 設定)
        ========================================================================= */
     .bottom-nav {
       position: fixed;
@@ -1057,7 +1080,7 @@
       padding-bottom: var(--safe-bottom);
       z-index: 40;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       background: rgba(6, 11, 22, 0.97);
       border-top: 1px solid var(--border-subtle);
       backdrop-filter: blur(12px);
@@ -1069,10 +1092,9 @@
       align-items: center;
       justify-content: center;
       gap: 3px;
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 800;
       color: var(--text-dim);
-      transition: color 0.18s;
     }
 
     .nav-btn.active {
@@ -1080,14 +1102,14 @@
     }
 
     /* =========================================================================
-       SETTINGS & TOGGLES
+       9. SETTINGS, TOGGLES & SLIDERS
        ========================================================================= */
     .toggle-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 12px 13px;
+      padding: 12px;
       border-radius: var(--radius-md);
       background: rgba(6, 11, 22, 0.72);
       border: 1px solid var(--border-subtle);
@@ -1132,17 +1154,9 @@
       transition: transform 0.2s;
     }
 
-    .switch:checked {
-      background: var(--emerald-500);
-    }
-
-    .switch.gold:checked {
-      background: var(--gold-500);
-    }
-
-    .switch:checked::after {
-      transform: translateX(20px);
-    }
+    .switch:checked { background: var(--emerald-500); }
+    .switch.gold:checked { background: var(--gold-500); }
+    .switch:checked::after { transform: translateX(20px); }
 
     .grid-2 {
       display: grid;
@@ -1150,12 +1164,26 @@
       gap: 10px;
     }
 
-    @media (max-width: 400px) {
-      .grid-2-sm-stack {
-        grid-template-columns: 1fr;
-      }
+    @media (max-width: 390px) {
+      .grid-2-sm-stack { grid-template-columns: 1fr; }
       .mic-main-btn { font-size: 13px; }
       .retry-side-btn { font-size: 11px; }
+      .dock-sub-btn { font-size: 11.5px; }
+    }
+
+    .slider-card {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(6, 11, 22, 0.68);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 800;
     }
 
     .range-input {
@@ -1164,8 +1192,12 @@
       margin-top: 8px;
     }
 
+    .range-input.emerald {
+      accent-color: var(--emerald-400);
+    }
+
     /* =========================================================================
-       MODALS & TOASTS (No window.alert / window.confirm)
+       10. MODALS & TOAST NOTIFICATIONS (No window.alert / window.confirm)
        ========================================================================= */
     .modal-backdrop {
       position: fixed;
@@ -1202,7 +1234,7 @@
 
     .toast-container {
       position: fixed;
-      top: 66px;
+      top: 64px;
       left: 50%;
       transform: translateX(-50%);
       width: 92%;
@@ -1224,30 +1256,30 @@
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
       backdrop-filter: blur(10px);
       transition: opacity 0.25s, transform 0.25s;
+      word-break: break-word;
     }
 
-    .toast-success { background: rgba(6, 78, 59, 0.95); border: 1px solid rgba(52, 211, 153, 0.55); color: #a7f3d0; }
-    .toast-error { background: rgba(136, 19, 55, 0.95); border: 1px solid rgba(251, 113, 133, 0.55); color: #fecdd3; }
-    .toast-info { background: rgba(13, 21, 38, 0.96); border: 1px solid rgba(251, 191, 36, 0.5); color: var(--gold-300); }
+    .toast-success { background: rgba(6, 78, 59, 0.96); border: 1px solid rgba(52, 211, 153, 0.55); color: #a7f3d0; }
+    .toast-error { background: rgba(136, 19, 55, 0.96); border: 1px solid rgba(251, 113, 133, 0.55); color: #fecdd3; }
+    .toast-info { background: rgba(15, 23, 42, 0.96); border: 1px solid rgba(251, 191, 36, 0.5); color: var(--gold-300); }
   </style>
 </head>
 <body>
   <div class="app-shell">
 
     <!-- =======================================================================
-         STICKY TOP HEADER
+         TOP APP HEADER (Hidden during active roleplay to keep mobile screen spacious)
          ======================================================================= -->
-    <header class="app-header">
+    <header id="main-header" class="app-header">
       <div class="brand">
         <div class="brand-icon" aria-hidden="true">
-          <!-- Concierge Bell SVG -->
-          <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3">
+          <svg width="19" height="19" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v2m-3 0h6M5 17h14a1 1 0 001-1c0-4.418-3.582-8-8-8s-8 3.582-8 8a1 1 0 001 1zm-2 3h18" />
           </svg>
         </div>
-        <div>
-          <div class="brand-title">FrontDesk Roleplay</div>
-          <div class="brand-sub">英語接客ロールプレイ・トレーナー</div>
+        <div style="min-width:0;">
+          <div class="brand-title">FrontDesk Roleplay Trainer</div>
+          <div class="brand-sub">ホテル夜勤・英語接客トレーナー</div>
         </div>
       </div>
 
@@ -1258,18 +1290,24 @@
     </header>
 
     <!-- =======================================================================
-         MAIN VIEWS
+         MAIN CONTENT AREA
          ======================================================================= -->
-    <main class="app-main">
+    <main id="app-main" class="app-main">
 
       <!-- =====================================================================
-           TAB 1: SCENARIO LIST
+           TAB 1: シナリオ (Scenario List)
            ===================================================================== -->
       <section id="view-scenarios" class="section-stack">
         <div class="summary-strip">
-          <div style="display:flex;align-items:center;gap:7px;">
-            <span style="width:8px;height:8px;border-radius:50%;background:var(--sky-400);display:inline-block;"></span>
-            <span id="home-voice-summary">音声: 標準英語</span>
+          <div class="summary-voice-lines">
+            <div style="display:flex;align-items:center;gap:6px;">
+              <span style="width:7px;height:7px;border-radius:50%;background:var(--sky-400);flex-shrink:0;"></span>
+              <span id="home-guest-voice-summary">ゲスト音声: 標準英語</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <span style="width:7px;height:7px;border-radius:50%;background:var(--gold-400);flex-shrink:0;"></span>
+              <span id="home-staff-voice-summary">返答音声: 男性ボイス優先</span>
+            </div>
           </div>
           <span id="home-scenario-count" class="chip chip-gold">0 シナリオ</span>
         </div>
@@ -1281,7 +1319,7 @@
             </svg>
             <input id="search-input" class="input" type="text" placeholder="タイトル・慣用表現・タグで検索..." />
           </div>
-          <button id="btn-quick-import" type="button" class="btn btn-gold" style="flex-shrink:0;padding:10px 14px;">
+          <button id="btn-quick-import" type="button" class="btn btn-gold" style="flex-shrink:0;padding:10px 13px;">
             ＋ 追加
           </button>
         </div>
@@ -1291,64 +1329,309 @@
       </section>
 
       <!-- =====================================================================
-           TAB 2: ROLEPLAY SESSION
+           TAB 2: 取込・AI作成 (Bulk Import / Export / AI Prompt)
+           ===================================================================== -->
+      <section id="view-import" class="section-stack hidden">
+        <!-- AI Prompt Generator Card -->
+        <div class="card card-gold">
+          <h2 class="card-title">⚡ 新規テーマの教材をAIで作成</h2>
+          <p class="card-desc">
+            テーマを入力してコピーし、チャットに貼り付けるだけで <code>===</code> 形式のロールプレイ教材を生成できます。
+          </p>
+          <div style="margin-top:12px;display:flex;flex-direction:column;gap:9px;">
+            <input id="ai-theme-input" class="input" type="text" placeholder="例：チェックアウト時の精算トラブル、深夜のタクシー手配" />
+            <button id="btn-copy-ai-prompt" type="button" class="btn btn-gold btn-full" style="padding:13px;">
+              📋 AI生成用プロンプトをコピー
+            </button>
+          </div>
+        </div>
+
+        <!-- Bulk Import Card -->
+        <div class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <h2 class="card-title">📥 テキスト一括取込（===形式）</h2>
+            <button id="btn-insert-sample-format" type="button" style="font-size:12px;font-weight:800;color:var(--gold-400);">
+              サンプル挿入
+            </button>
+          </div>
+          <p class="card-desc">
+            <code>===</code> 区切りで複数シナリオをまとめて追加できます。カスタム音源用の <code>G_AUDIO:</code>（ゲスト） / <code>S_AUDIO:</code>（スタッフ）にも対応しています。
+          </p>
+          <textarea id="import-textarea" class="textarea" rows="10" style="margin-top:10px;" placeholder="===&#10;TITLE: シナリオタイトル&#10;TAG: 夜勤, チェックイン&#10;ACCENT: en-US&#10;IDIOMS: pull up | all set&#10;G: Hello, I'd like to check in.&#10;G_JA: こんにちは、チェックインをお願いします。&#10;G_AUDIO: ./audio/guest_01.mp3&#10;S: Welcome! Let me pull up your reservation.&#10;S_JA: ようこそ！ご予約を呼び出します。&#10;S_AUDIO: ./audio/staff_male_01.mp3&#10;==="></textarea>
+          <div style="display:flex;gap:8px;margin-top:10px;">
+            <button id="btn-run-import" type="button" class="btn btn-emerald" style="flex:1;padding:13px;">
+              シナリオを追加取込
+            </button>
+            <button id="btn-clear-import" type="button" class="btn btn-ghost" style="padding:13px 15px;">
+              クリア
+            </button>
+          </div>
+        </div>
+
+        <!-- Export & Restore Card -->
+        <div class="card">
+          <h2 class="card-title">💾 エクスポート・プリセット復元</h2>
+          <div class="grid-2 grid-2-sm-stack" style="margin-top:12px;">
+            <button id="btn-export-all" type="button" class="btn btn-ghost" style="padding:12px;">
+              📋 全シナリオを書き出し
+            </button>
+            <button id="btn-reset-presets-import" type="button" class="btn btn-rose-soft" style="padding:12px;">
+              ↺ 初期5シナリオを復元
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           TAB 3: 設定 (Voice, Staff Male Voice, Feedback SE/Voice, ElevenLabs)
+           ===================================================================== -->
+      <section id="view-settings" class="section-stack hidden">
+
+        <!-- 1. STAFF MALE VOICE SETTINGS -->
+        <div class="card-elevated card-gold">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <h2 class="card-title">🎙 返答側（スタッフ）男性ボイス設定</h2>
+            <span class="chip chip-gold">男性優先</span>
+          </div>
+          <p class="card-desc">
+            「お手本を聞く（男性）」および単語タップ時の発音ドリルに使われます。Android Google TTSの男性ボイスIDを自動検出し、見つからない場合は低めピッチ（0.82以下）へ自動補正します。
+          </p>
+
+          <div style="margin-top:12px;display:flex;flex-direction:column;gap:11px;">
+            <div>
+              <label for="setting-staff-voice" class="field-label">返答ボイス選択（男性候補に [男性候補] 表示）</label>
+              <select id="setting-staff-voice" class="select"></select>
+            </div>
+
+            <div id="staff-voice-resolved-note" class="info-callout">
+              現在の選択: 読み込み中...
+            </div>
+
+            <div class="grid-2">
+              <div class="slider-card">
+                <div class="slider-head">
+                  <span>読み上げ速度</span>
+                  <span id="setting-staff-rate-val" style="color:var(--gold-400);">0.95x</span>
+                </div>
+                <input id="setting-staff-rate" class="range-input" type="range" min="0.70" max="1.20" step="0.05" value="0.95" />
+              </div>
+
+              <div class="slider-card">
+                <div class="slider-head">
+                  <span>声の高さ (Pitch)</span>
+                  <span id="setting-staff-pitch-val" style="color:var(--gold-400);">1.00</span>
+                </div>
+                <input id="setting-staff-pitch" class="range-input" type="range" min="0.65" max="1.20" step="0.05" value="1.00" />
+              </div>
+            </div>
+
+            <button id="btn-test-staff-voice" type="button" class="btn btn-gold btn-full" style="padding:12px;">
+              🔊 返答ボイス（男性）をテスト
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. GUEST VOICE SETTINGS -->
+        <div class="card card-sky">
+          <h2 class="card-title">🗣 ゲスト音声・アクセント設定</h2>
+          <div style="margin-top:12px;display:flex;flex-direction:column;gap:11px;">
+            <label class="toggle-row">
+              <div>
+                <div class="toggle-title">ランダム訛りモード</div>
+                <div class="toggle-sub">開始ごとに米・英・豪・印など様々な英語音声を自動切替</div>
+              </div>
+              <input id="setting-random-accent" type="checkbox" class="switch gold" />
+            </label>
+
+            <div>
+              <label for="setting-accent-filter" class="field-label">アクセント絞り込み</label>
+              <select id="setting-accent-filter" class="select">
+                <option value="all">すべての英語音声 (en-*)</option>
+                <option value="en-US">アメリカ英語 (en-US)</option>
+                <option value="en-GB">イギリス英語 (en-GB)</option>
+                <option value="en-AU">オーストラリア英語 (en-AU)</option>
+                <option value="en-IN">インド英語 (en-IN)</option>
+                <option value="en-OTHER">その他 (en-CA / en-IE / en-ZA 等)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="setting-voice-select" class="field-label">ゲスト用ブラウザ音声（Web Speech API）</label>
+              <select id="setting-voice-select" class="select"></select>
+            </div>
+
+            <div class="grid-2">
+              <div class="slider-card">
+                <div class="slider-head">
+                  <span>読み上げ速度</span>
+                  <span id="setting-rate-val" style="color:var(--sky-300);">1.00x</span>
+                </div>
+                <input id="setting-rate" class="range-input" type="range" min="0.80" max="1.20" step="0.05" value="1.00" />
+              </div>
+
+              <div class="slider-card">
+                <div class="slider-head">
+                  <span>声の高さ</span>
+                  <span id="setting-pitch-val" style="color:var(--sky-300);">1.00</span>
+                </div>
+                <input id="setting-pitch" class="range-input" type="range" min="0.70" max="1.30" step="0.05" value="1.00" />
+              </div>
+            </div>
+
+            <button id="btn-test-guest-voice" type="button" class="btn btn-sky-soft btn-full" style="padding:11px;">
+              🔊 ゲスト音声をテスト再生
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. RETRY BEHAVIOR -->
+        <div class="card">
+          <h2 class="card-title">🎛 操作設定</h2>
+          <div style="margin-top:10px;">
+            <label class="toggle-row">
+              <div>
+                <div class="toggle-title">やり直し時にゲスト音声を自動再再生</div>
+                <div class="toggle-sub">「↺ もう一度やり直す」を押した直後にゲスト発話を最初から再生（再生中もマイクで即割り込み可能）</div>
+              </div>
+              <input id="setting-retry-autoplay" type="checkbox" class="switch gold" />
+            </label>
+          </div>
+        </div>
+
+        <!-- 4. CELEBRATION FEEDBACK SE & VOICE SETTINGS -->
+        <div class="card-elevated card-emerald">
+          <h2 class="card-title">🎉 達成フィードバック音・褒め音声設定</h2>
+          <p class="card-desc">
+            達成ライン以上で3音上昇チャイム＋「Great!」、95%以上で4音ファンファーレ＋「Perfect!」を再生します。
+          </p>
+
+          <div style="margin-top:12px;display:flex;flex-direction:column;gap:10px;">
+            <label class="toggle-row">
+              <div>
+                <div class="toggle-title">効果音 (SE) を鳴らす</div>
+                <div class="toggle-sub">Web Audio APIによるオフライン対応チャイム</div>
+              </div>
+              <input id="setting-fb-se" type="checkbox" class="switch" />
+            </label>
+
+            <label class="toggle-row">
+              <div>
+                <div class="toggle-title">褒め音声（「Great!」「Perfect!」等）</div>
+                <div class="toggle-sub">チャイムの220ms後に英語ボイスで祝福</div>
+              </div>
+              <input id="setting-fb-voice" type="checkbox" class="switch" />
+            </label>
+
+            <div class="slider-card">
+              <div class="slider-head">
+                <span>達成ライン（Great! 発動スコア）</span>
+                <span id="setting-fb-threshold-val" style="color:var(--emerald-400);">80% 以上</span>
+              </div>
+              <input id="setting-fb-threshold" class="range-input emerald" type="range" min="70" max="90" step="5" value="80" />
+            </div>
+
+            <div class="grid-2 grid-2-sm-stack">
+              <button id="btn-test-great" type="button" class="btn btn-emerald-soft" style="padding:12px;">
+                <span id="label-test-great">🔊 80% (Great!) をテスト</span>
+              </button>
+              <button id="btn-test-perfect" type="button" class="btn btn-gold-soft" style="padding:12px;">
+                🔊 95% (Perfect!) をテスト
+              </button>
+            </div>
+
+            <div>
+              <label for="setting-phrases-great" class="field-label">Great! 褒めフレーズ（カンマ区切り）</label>
+              <input id="setting-phrases-great" class="input" type="text" />
+            </div>
+
+            <div>
+              <label for="setting-phrases-perfect" class="field-label">Perfect! (95%以上) 褒めフレーズ（カンマ区切り）</label>
+              <input id="setting-phrases-perfect" class="input" type="text" />
+            </div>
+
+            <div class="grid-2 grid-2-sm-stack">
+              <div>
+                <label for="setting-fb-custom-great" class="field-label">Great! カスタム音声URL（任意）</label>
+                <input id="setting-fb-custom-great" class="input" type="text" placeholder="./audio/great.mp3" />
+              </div>
+              <div>
+                <label for="setting-fb-custom-perfect" class="field-label">Perfect! カスタム音声URL（任意）</label>
+                <input id="setting-fb-custom-perfect" class="input" type="text" placeholder="./audio/perfect.mp3" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. ELEVENLABS EXTENSION SETTINGS -->
+        <div class="card">
+          <details>
+            <summary style="cursor:pointer;font-size:13px;font-weight:800;color:var(--gold-400);user-select:none;">
+              🔌 拡張設定：ElevenLabs API（ゲスト／スタッフ別Voice ID）
+            </summary>
+            <div style="margin-top:12px;display:flex;flex-direction:column;gap:11px;">
+              <p class="card-desc">
+                シナリオ内の <code>G_AUDIO:</code> / <code>S_AUDIO:</code> が最優先です。ElevenLabsを有効にするとゲスト・スタッフ（男性）ごとにリアルなネイティブ音源を再生できます（失敗時は標準音声に自動フォールバック）。
+              </p>
+
+              <label class="toggle-row">
+                <div class="toggle-title">ElevenLabs TTSを有効にする</div>
+                <input id="setting-el-enabled" type="checkbox" class="switch gold" />
+              </label>
+
+              <div>
+                <label for="setting-el-key" class="field-label">ElevenLabs API Key（この端末内のみ保存）</label>
+                <input id="setting-el-key" class="input" type="password" placeholder="sk_..." />
+              </div>
+
+              <div>
+                <label for="setting-el-voice" class="field-label">ゲスト用 Voice ID（Guest）</label>
+                <input id="setting-el-voice" class="input" type="text" placeholder="例: 21m00Tcm4TlvDq8ikWAM" />
+              </div>
+
+              <div>
+                <label for="setting-el-staff-voice" class="field-label">スタッフ用 Voice ID（男性・任意）</label>
+                <input id="setting-el-staff-voice" class="input" type="text" placeholder="例: pNInz6obpgDQGcFmaJgB (Adam)" />
+                <p class="field-hint">空欄の場合、返答側はブラウザ標準の男性ボイスを使用します。</p>
+              </div>
+
+              <div>
+                <label for="setting-el-model" class="field-label">モデル選択</label>
+                <select id="setting-el-model" class="select">
+                  <option value="eleven_multilingual_v2">eleven_multilingual_v2（高品質・多言語）</option>
+                  <option value="eleven_turbo_v2_5">eleven_turbo_v2_5（低遅延・バランス）</option>
+                  <option value="eleven_flash_v2_5">eleven_flash_v2_5（超低遅延）</option>
+                  <option value="eleven_monolingual_v1">eleven_monolingual_v1（英語特化）</option>
+                </select>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <button id="btn-save-settings" type="button" class="btn btn-gold btn-full" style="padding:14px;font-size:15px;border-radius:15px;">
+          設定を保存する
+        </button>
+
+        <button id="btn-reset-presets-settings" type="button" class="btn btn-rose-soft btn-full" style="padding:12px;">
+          ↺ 初期5シナリオ（夜勤プリセット）を復元
+        </button>
+      </section>
+
+      <!-- =====================================================================
+           ROLEPLAY DEDICATED VIEW (Active Practice + Summary)
            ===================================================================== -->
       <section id="view-roleplay" class="section-stack hidden">
 
-        <!-- Empty State -->
-        <div id="rp-empty-state" class="card hidden" style="text-align:center;padding:32px 20px;border-style:dashed;">
-          <p class="card-title">練習するシナリオを選択してください</p>
-          <p class="card-desc">シナリオ一覧から選ぶと、すぐにロールプレイを開始できます。</p>
-          <button id="btn-empty-go-list" type="button" class="btn btn-gold" style="margin-top:16px;">
-            シナリオ一覧へ
-          </button>
-        </div>
-
-        <!-- Ready / Pre-Start Screen -->
-        <div id="rp-ready-state" class="card-elevated card-gold hidden">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-            <span class="chip chip-gold">READY TO PRACTICE</span>
-            <span id="rp-ready-turns" class="chip chip-sky">2 ターン</span>
-          </div>
-
-          <h2 id="rp-ready-title" style="margin-top:12px;font-size:18px;font-weight:900;color:#fff;line-height:1.35;"></h2>
-          <div id="rp-ready-tags" class="chip-row" style="margin-top:8px;"></div>
-
-          <div style="margin-top:14px;padding:12px;border-radius:12px;background:rgba(6,11,22,0.72);border:1px solid var(--border-subtle);">
-            <p style="font-size:11px;font-weight:800;color:var(--gold-400);margin-bottom:7px;">このシーンで狙う慣用表現</p>
-            <div id="rp-ready-idioms" class="chip-row"></div>
-          </div>
-
-          <div style="margin-top:14px;">
-            <p class="field-label" style="font-size:11px;color:var(--text-muted);">返答ガイドの難易度</p>
-            <div class="level-switcher">
-              <button type="button" data-level="1" class="level-btn rp-level-btn">Lv.1 全文</button>
-              <button type="button" data-level="2" class="level-btn rp-level-btn">Lv.2 ヒント</button>
-              <button type="button" data-level="3" class="level-btn rp-level-btn">Lv.3 ブラインド</button>
-            </div>
-          </div>
-
-          <button id="btn-start-session" type="button" class="btn btn-gold btn-full" style="margin-top:18px;padding:15px;font-size:15px;border-radius:15px;">
-            ▶ スタート（1ターン目のゲスト音声を再生）
-          </button>
-
-          <button id="btn-ready-back" type="button" class="btn btn-ghost btn-full" style="margin-top:9px;">
-            別のシナリオを選ぶ
-          </button>
-        </div>
-
-        <!-- Active Practice Screen -->
+        <!-- Active Turn View -->
         <div id="rp-active-state" class="section-stack hidden">
-
-          <!-- Roleplay Header: Back + Title/Progress + Restart from Turn 1 -->
+          <!-- Roleplay Header: ← 戻る | Title / Turn / Accent | ↺ 最初から -->
           <div class="rp-top-bar">
             <button id="btn-exit-roleplay" type="button" class="rp-top-btn">
-              ← 一覧へ
+              ← 戻る
             </button>
             <div class="rp-title-center">
               <div id="rp-title" class="rp-title-text"></div>
               <div class="rp-progress-meta">
-                <span id="rp-progress-text">Turn 1 / 2</span>
+                <span id="rp-progress-text">1 / 2</span>
                 <span id="rp-accent-badge" class="accent-tag">en-US</span>
               </div>
             </div>
@@ -1357,14 +1640,13 @@
             </button>
           </div>
 
-          <!-- Progress Bar -->
           <div class="progress-track">
             <div id="rp-progress-bar" class="progress-fill" style="width:50%;"></div>
           </div>
 
-          <!-- 3-Level Guide Switcher -->
+          <!-- 3 Staff Prompt Modes -->
           <div class="level-switcher">
-            <button type="button" data-level="1" class="level-btn rp-level-btn">Lv.1 全文</button>
+            <button type="button" data-level="1" class="level-btn rp-level-btn">Lv.1 スクリプト</button>
             <button type="button" data-level="2" class="level-btn rp-level-btn">Lv.2 ヒント</button>
             <button type="button" data-level="3" class="level-btn rp-level-btn">Lv.3 ブラインド</button>
           </div>
@@ -1386,7 +1668,7 @@
                 <button id="btn-toggle-guest-en" type="button" class="mini-toggle on">英語</button>
                 <button id="btn-toggle-guest-ja" type="button" class="mini-toggle on">和訳</button>
                 <button id="btn-replay-guest" type="button" class="btn btn-sky-soft" style="padding:5px 9px;font-size:11px;border-radius:8px;">
-                  🔊 もう一度
+                  🔊 再再生
                 </button>
               </div>
             </div>
@@ -1399,18 +1681,19 @@
           </div>
 
           <!-- STAFF PROMPT CARD -->
-          <div class="card card-gold">
+          <div id="staff-card" class="card card-gold">
             <div class="speaker-head">
               <div class="speaker-id">
                 <span class="avatar-badge avatar-staff">S</span>
-                <span class="speaker-label" style="color:var(--gold-300);">Your Turn (Front Desk)</span>
+                <span class="speaker-label" style="color:var(--gold-300);">Staff Reply</span>
+                <span id="staff-speaking-indicator" class="speaking-wave staff-wave hidden">
+                  <span class="wave-bar" style="animation-delay:0ms"></span>
+                  <span class="wave-bar" style="animation-delay:140ms"></span>
+                  <span class="wave-bar" style="animation-delay:280ms"></span>
+                  <span style="margin-left:3px;">男性お手本</span>
+                </span>
               </div>
-              <div style="display:flex;align-items:center;gap:6px;">
-                <button id="btn-peek-staff" type="button" class="mini-toggle hidden">チラ見</button>
-                <button id="btn-play-model" type="button" class="btn btn-gold-soft" style="padding:5px 9px;font-size:11px;border-radius:8px;">
-                  🔊 お手本
-                </button>
-              </div>
+              <button id="btn-peek-staff" type="button" class="mini-toggle hidden">チラ見</button>
             </div>
 
             <div id="rp-staff-en-box" class="staff-script-box">
@@ -1421,20 +1704,20 @@
             <p id="rp-staff-ja" class="dialogue-ja"></p>
 
             <div id="rp-blind-placeholder" class="blind-box hidden">
-              ブラインドモード：ヒントを見ずに英語で返答してみましょう（右上の「チラ見」で確認可能）
+              ブラインドモード：ヒントなしで返答しましょう（右上の「チラ見」で確認可能）
             </div>
           </div>
 
           <!-- SPEECH RECOGNITION & PRONUNCIATION FEEDBACK CARD -->
-          <div id="rp-eval-card" class="card">
+          <div class="card">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
               <span style="font-size:11px;font-weight:800;letter-spacing:0.05em;text-transform:uppercase;color:var(--text-muted);">
                 発音・返答フィードバック
               </span>
-              <span id="rp-mic-status" style="font-size:12px;font-weight:800;color:var(--text-muted);">待機中</span>
+              <span id="rp-mic-status" style="font-size:11.5px;font-weight:800;color:var(--text-muted);">待機中</span>
             </div>
 
-            <!-- Live Interim Transcript -->
+            <!-- Live Transcript -->
             <div id="rp-live-box" class="live-box hidden">
               <div class="live-head">
                 <span class="live-dot"></span>
@@ -1443,9 +1726,8 @@
               <p id="rp-live-transcript" style="margin-top:6px;font-size:14px;font-weight:700;color:#fff;"></p>
             </div>
 
-            <!-- Evaluation Result -->
+            <!-- Result Area -->
             <div id="rp-result-box" class="section-stack hidden" style="margin-top:12px;gap:12px;">
-              <!-- Celebration Badge & Score -->
               <div id="rp-celebration-wrap" class="celebration-box">
                 <div id="rp-celebration-badge" class="celebration-badge"></div>
 
@@ -1466,10 +1748,10 @@
                 </div>
               </div>
 
-              <!-- Word-by-Word Tappable Pronunciation Chips -->
+              <!-- Tappable Word Chips (Male Pronunciation Drill) -->
               <div>
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
-                  <span style="font-size:11px;font-weight:700;color:var(--text-muted);">単語別チェック（赤い単語タップで1語発音ドリル）</span>
+                  <span style="font-size:11px;font-weight:700;color:var(--text-muted);">単語チェック（タップで男性ボイス発音）</span>
                   <span style="font-size:10px;font-weight:800;">
                     <span style="color:var(--emerald-400);margin-right:8px;">● 一致</span>
                     <span style="color:var(--rose-400);">● 要練習</span>
@@ -1480,18 +1762,17 @@
 
               <!-- Target Idioms Check -->
               <div id="rp-idiom-eval-section" class="hidden">
-                <p style="font-size:11px;font-weight:700;color:var(--text-muted);margin-bottom:6px;">ターゲット慣用表現クリア判定</p>
+                <p style="font-size:11px;font-weight:700;color:var(--text-muted);margin-bottom:6px;">慣用表現クリア判定</p>
                 <div id="rp-idiom-eval-list" class="chip-row"></div>
               </div>
 
-              <!-- Recognized Transcript -->
               <div class="said-box">
                 <p style="font-size:10px;font-weight:800;text-transform:uppercase;color:var(--text-dim);">You said（認識された英語）</p>
                 <p id="rp-you-said" style="margin-top:3px;font-size:13px;color:var(--text-secondary);"></p>
               </div>
             </div>
 
-            <!-- Collapsible Manual Text Input Fallback -->
+            <!-- Manual Text Input Fallback -->
             <details class="manual-details">
               <summary>テキスト入力で判定テスト（マイク不使用時）</summary>
               <div style="display:flex;gap:8px;margin-top:9px;">
@@ -1502,16 +1783,16 @@
           </div>
         </div>
 
-        <!-- Scenario End Summary Screen -->
+        <!-- Scenario Completion Summary Screen -->
         <div id="rp-summary-state" class="card-elevated card-gold hidden" style="text-align:center;">
           <p style="font-size:11px;font-weight:900;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold-400);">
             Scenario Complete
           </p>
-          <h2 id="summary-title" style="margin-top:5px;font-size:18px;font-weight:900;color:#fff;"></h2>
+          <h2 id="summary-title" style="margin-top:5px;font-size:17.5px;font-weight:900;color:#fff;"></h2>
 
           <div style="margin-top:16px;display:flex;flex-direction:column;align-items:center;gap:10px;">
             <div id="summary-celebration-badge" class="celebration-badge"></div>
-            <div style="padding:16px 34px;border-radius:16px;background:rgba(6,11,22,0.85);border:1px solid var(--border-strong);display:inline-flex;flex-direction:column;align-items:center;">
+            <div style="padding:16px 32px;border-radius:16px;background:rgba(6,11,22,0.85);border:1px solid var(--border-strong);display:inline-flex;flex-direction:column;align-items:center;">
               <span style="font-size:11px;font-weight:700;color:var(--text-muted);">平均一致率スコア</span>
               <span id="summary-avg-score" style="margin-top:4px;font-size:40px;font-weight:900;line-height:1;">0%</span>
               <span id="summary-record-badge" class="chip chip-gold hidden" style="margin-top:8px;">🏆 NEW BEST!</span>
@@ -1524,261 +1805,30 @@
           </div>
 
           <div style="margin-top:16px;text-align:left;">
-            <p style="font-size:12px;font-weight:800;color:var(--text-secondary);margin-bottom:8px;">引っかかった単語（タップで発音復習）</p>
+            <p style="font-size:12px;font-weight:800;color:var(--text-secondary);margin-bottom:8px;">引っかかった単語（タップで男性ボイス復習）</p>
             <div id="summary-missed-words" class="chip-row"></div>
           </div>
 
           <div class="grid-2 grid-2-sm-stack" style="margin-top:22px;">
-            <button id="btn-summary-repeat" type="button" class="btn btn-gold" style="padding:14px;">
-              ↺ もう一度このシーンを練習
+            <button id="btn-summary-repeat" type="button" class="btn btn-gold" style="padding:13px;">
+              ↺ もう一度練習する
             </button>
-            <button id="btn-summary-home" type="button" class="btn btn-ghost" style="padding:14px;">
+            <button id="btn-summary-home" type="button" class="btn btn-ghost" style="padding:13px;">
               シナリオ一覧へ戻る
             </button>
           </div>
         </div>
       </section>
 
-      <!-- =====================================================================
-           TAB 3: IMPORT / EXPORT / AI PROMPT
-           ===================================================================== -->
-      <section id="view-import" class="section-stack hidden">
-        <!-- AI Prompt Card -->
-        <div class="card card-gold">
-          <h2 class="card-title">⚡ AI教材生成用プロンプトをコピー</h2>
-          <p class="card-desc">
-            テーマを入力してコピーし、チャットに貼り付けるだけで <code>===</code> 形式の新規ロールプレイ教材を作成できます。
-          </p>
-          <div style="margin-top:12px;display:flex;flex-direction:column;gap:9px;">
-            <input id="ai-theme-input" class="input" type="text" placeholder="例：チェックアウト時の精算トラブル、深夜のタクシー手配" />
-            <button id="btn-copy-ai-prompt" type="button" class="btn btn-gold btn-full" style="padding:13px;">
-              📋 AI教材生成用プロンプトをコピー
-            </button>
-          </div>
-        </div>
-
-        <!-- Bulk Import Card -->
-        <div class="card">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-            <h2 class="card-title">📥 テキスト一括取込（追記）</h2>
-            <button id="btn-insert-sample-format" type="button" style="font-size:12px;font-weight:800;color:var(--gold-400);">
-              書式サンプルを挿入
-            </button>
-          </div>
-          <p class="card-desc">
-            <code>===</code> 区切りで複数シナリオを追加可能。カスタム訛り音源用の <code>G_AUDIO:</code> にも対応しています。
-          </p>
-          <textarea id="import-textarea" class="textarea" rows="10" style="margin-top:10px;" placeholder="===&#10;TITLE: シナリオタイトル&#10;TAG: 夜勤, チェックイン&#10;ACCENT: en-US&#10;IDIOMS: pull up | all set&#10;G: Hello, I'd like to check in.&#10;G_JA: こんにちは、チェックインをお願いします。&#10;G_AUDIO: ./audio/custom_guest.mp3&#10;S: Welcome! Let me pull up your reservation.&#10;S_JA: ようこそ！ただいまご予約を呼び出します。&#10;==="></textarea>
-          <div style="display:flex;gap:8px;margin-top:10px;">
-            <button id="btn-run-import" type="button" class="btn btn-emerald" style="flex:1;padding:13px;">
-              シナリオを追加取込
-            </button>
-            <button id="btn-clear-import" type="button" class="btn btn-ghost" style="padding:13px 16px;">
-              クリア
-            </button>
-          </div>
-        </div>
-
-        <!-- Export & Restore Card -->
-        <div class="card">
-          <h2 class="card-title">💾 バックアップ・プリセット復元</h2>
-          <div class="grid-2 grid-2-sm-stack" style="margin-top:12px;">
-            <button id="btn-export-all" type="button" class="btn btn-ghost" style="padding:12px;">
-              📋 全シナリオをテキスト書き出し
-            </button>
-            <button id="btn-reset-presets" type="button" class="btn btn-rose-soft" style="padding:12px;">
-              ↺ 初期5シナリオを復元
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <!-- =====================================================================
-           TAB 4: SETTINGS
-           ===================================================================== -->
-      <section id="view-settings" class="section-stack hidden">
-
-        <!-- CARD 1: OPERATION SETTINGS (Retry Auto-Play) -->
-        <div class="card card-gold">
-          <h2 class="card-title">🎛 ロールプレイ操作設定</h2>
-          <div style="margin-top:12px;display:flex;flex-direction:column;gap:10px;">
-            <label class="toggle-row">
-              <div>
-                <div class="toggle-title">「もう一度やり直す」時にゲスト音声も自動再生する</div>
-                <div class="toggle-sub">ON：やり直し押下後すぐゲスト発話を最初から再再生（再生中もマイクで即割り込み可能）／OFF：待機状態に戻すのみ</div>
-              </div>
-              <input id="setting-retry-autoplay" type="checkbox" class="switch gold" />
-            </label>
-          </div>
-        </div>
-
-        <!-- CARD 2: FEEDBACK SOUND & VOICE SETTINGS -->
-        <div class="card-elevated card-emerald">
-          <h2 class="card-title">🎉 達成フィードバック音・褒め音声設定</h2>
-          <p class="card-desc">80%以上で上昇チャイム＋「Great!」、95%以上でファンファーレ＋「Perfect!」を鳴らします。</p>
-
-          <div style="margin-top:12px;display:flex;flex-direction:column;gap:10px;">
-            <label class="toggle-row">
-              <div>
-                <div class="toggle-title">効果音 (SE) を鳴らす</div>
-                <div class="toggle-sub">Web Audio APIで生成するオフライン対応のチャイム</div>
-              </div>
-              <input id="setting-fb-se" type="checkbox" class="switch" />
-            </label>
-
-            <label class="toggle-row">
-              <div>
-                <div class="toggle-title">褒め音声（「Great!」「Perfect!」等）を再生</div>
-                <div class="toggle-sub">チャイムから約0.22秒後にクリアな英語ボイスで祝福</div>
-              </div>
-              <input id="setting-fb-voice" type="checkbox" class="switch" />
-            </label>
-
-            <div class="toggle-row" style="cursor:default;">
-              <label for="setting-fb-threshold" class="toggle-title">達成ライン（Great! 発動スコア）</label>
-              <select id="setting-fb-threshold" class="select" style="width:auto;min-width:128px;padding:7px 10px;font-size:12px;font-weight:800;color:var(--emerald-300);">
-                <option value="70">70% 以上</option>
-                <option value="75">75% 以上</option>
-                <option value="80">80% 以上（標準）</option>
-                <option value="85">85% 以上</option>
-                <option value="90">90% 以上</option>
-              </select>
-            </div>
-
-            <!-- Instant Test Buttons -->
-            <div class="grid-2 grid-2-sm-stack">
-              <button id="btn-test-great" type="button" class="btn btn-emerald-soft" style="padding:12px;">
-                <span id="label-test-great">🔊 80% (Great!) をテスト</span>
-              </button>
-              <button id="btn-test-perfect" type="button" class="btn btn-gold-soft" style="padding:12px;">
-                🔊 95% (Perfect!) をテスト
-              </button>
-            </div>
-
-            <div>
-              <label for="setting-phrases-great" class="field-label">Great! 褒めフレーズ（カンマ区切り・ランダム再生）</label>
-              <input id="setting-phrases-great" class="input" type="text" />
-            </div>
-
-            <div>
-              <label for="setting-phrases-perfect" class="field-label">Perfect! (95%以上) 褒めフレーズ（カンマ区切り）</label>
-              <input id="setting-phrases-perfect" class="input" type="text" />
-            </div>
-
-            <div>
-              <label for="setting-fb-custom-audio" class="field-label">カスタム褒め音声URL（任意・空欄なら標準英語音声）</label>
-              <input id="setting-fb-custom-audio" class="input" type="text" placeholder="例: ./audio/great.mp3" />
-            </div>
-          </div>
-        </div>
-
-        <!-- CARD 3: VOICE ENGINE & ACCENT -->
-        <div class="card">
-          <h2 class="card-title">🗣 音声エンジン・アクセント設定</h2>
-          <div style="margin-top:12px;display:flex;flex-direction:column;gap:12px;">
-            <label class="toggle-row">
-              <div>
-                <div class="toggle-title">ランダム訛りモード</div>
-                <div class="toggle-sub">シナリオ開始ごとに米・英・豪・印などの英語音声を自動切替</div>
-              </div>
-              <input id="setting-random-accent" type="checkbox" class="switch gold" />
-            </label>
-
-            <div>
-              <label for="setting-accent-filter" class="field-label">アクセント絞り込み（ロケール）</label>
-              <select id="setting-accent-filter" class="select">
-                <option value="all">すべての英語音声 (en-*)</option>
-                <option value="en-US">アメリカ英語 (en-US)</option>
-                <option value="en-GB">イギリス英語 (en-GB)</option>
-                <option value="en-AU">オーストラリア英語 (en-AU)</option>
-                <option value="en-IN">インド英語 (en-IN)</option>
-                <option value="en-OTHER">その他 (en-CA / en-IE / en-ZA 等)</option>
-              </select>
-            </div>
-
-            <div>
-              <label for="setting-voice-select" class="field-label">ブラウザ標準英語音声（Web Speech API）</label>
-              <select id="setting-voice-select" class="select"></select>
-            </div>
-
-            <div class="grid-2">
-              <div style="padding:10px 12px;border-radius:12px;background:rgba(6,11,22,0.65);border:1px solid var(--border-subtle);">
-                <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;">
-                  <span>読み上げ速度</span>
-                  <span id="setting-rate-val" style="color:var(--gold-400);">1.00x</span>
-                </div>
-                <input id="setting-rate" class="range-input" type="range" min="0.7" max="1.3" step="0.05" value="1.0" />
-              </div>
-
-              <div style="padding:10px 12px;border-radius:12px;background:rgba(6,11,22,0.65);border:1px solid var(--border-subtle);">
-                <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;">
-                  <span>声の高さ</span>
-                  <span id="setting-pitch-val" style="color:var(--gold-400);">1.00</span>
-                </div>
-                <input id="setting-pitch" class="range-input" type="range" min="0.7" max="1.3" step="0.05" value="1.0" />
-              </div>
-            </div>
-
-            <button id="btn-test-guest-voice" type="button" class="btn btn-sky-soft btn-full" style="padding:11px;">
-              🔊 ゲスト音声をテスト再生
-            </button>
-          </div>
-        </div>
-
-        <!-- CARD 4: ELEVENLABS & CUSTOM AUDIO EXTENSION -->
-        <div class="card">
-          <details>
-            <summary style="cursor:pointer;font-size:13px;font-weight:800;color:var(--gold-400);user-select:none;">
-              🔌 拡張設定：ElevenLabs API / カスタム訛り音源 (G_AUDIO)
-            </summary>
-            <div style="margin-top:12px;display:flex;flex-direction:column;gap:11px;">
-              <p class="card-desc">
-                シナリオ内に <code>G_AUDIO: ./audio/sample.mp3</code> を書くと最優先で再生されます。ElevenLabs APIを有効化すると、任意の訛り・声質のカスタムボイスでゲスト音声を生成できます（通信失敗時は自動で標準音声にフォールバック）。
-              </p>
-
-              <label class="toggle-row">
-                <div class="toggle-title">ElevenLabs TTSを有効にする</div>
-                <input id="setting-el-enabled" type="checkbox" class="switch gold" />
-              </label>
-
-              <div>
-                <label for="setting-el-key" class="field-label">ElevenLabs API Key（この端末内にのみ保存）</label>
-                <input id="setting-el-key" class="input" type="password" placeholder="sk_..." />
-              </div>
-
-              <div>
-                <label for="setting-el-voice" class="field-label">Voice ID</label>
-                <input id="setting-el-voice" class="input" type="text" placeholder="例: 21m00Tcm4TlvDq8ikWAM" />
-              </div>
-
-              <div>
-                <label for="setting-el-model" class="field-label">モデル選択</label>
-                <select id="setting-el-model" class="select">
-                  <option value="eleven_multilingual_v2">eleven_multilingual_v2（高品質・多言語）</option>
-                  <option value="eleven_turbo_v2_5">eleven_turbo_v2_5（低遅延・バランス）</option>
-                  <option value="eleven_flash_v2_5">eleven_flash_v2_5（超低遅延）</option>
-                  <option value="eleven_monolingual_v1">eleven_monolingual_v1（英語特化）</option>
-                </select>
-              </div>
-            </div>
-          </details>
-        </div>
-
-        <button id="btn-save-settings" type="button" class="btn btn-gold btn-full" style="padding:15px;font-size:15px;border-radius:15px;">
-          設定を保存する
-        </button>
-      </section>
-
     </main>
 
     <!-- =======================================================================
-         STICKY ROLEPLAY ACTION DOCK
-         Primary Row: [Left 62%: 🎤 マイクで返答] + [Right 38%: ↺ もう一度やり直す]
-         Sub Row:     [🔊 お手本音声を聞く]       + [✅ 完了して次へ]
+         STICKY ROLEPLAY BOTTOM ACTION DOCK
+         Main Row:      Left (62%) [🎤 マイクで返答] + Right (38%) [↺ もう一度やり直す]
+         Secondary Row: [🔊 お手本を聞く（男性）] + [完了して次へ ▶]
          ======================================================================= -->
     <div id="roleplay-dock" class="roleplay-dock hidden">
       <div class="dock-primary-row">
-        <!-- LEFT (62%): Manual Mic + Forced Barge-In / Stop Recording -->
         <button id="btn-mic-action" type="button" class="mic-main-btn">
           <span id="mic-pulse-ring" class="mic-pulse-ring hidden"></span>
           <span id="mic-icon-emoji" style="font-size:18px;line-height:1;">🎤</span>
@@ -1788,39 +1838,31 @@
           </span>
         </button>
 
-        <!-- RIGHT (38%): Instant Turn Retry Right Next to Mic -->
         <button id="btn-retry-turn" type="button" class="retry-side-btn">
-          <span class="retry-icon-line">↺</span>
+          <span style="font-size:15px;line-height:1;">↺</span>
           <span>もう一度<br />やり直す</span>
         </button>
       </div>
 
-      <div class="dock-sub-row">
-        <button id="btn-dock-model" type="button" class="dock-sub-btn btn-gold-soft">
-          🔊 お手本音声を聞く
+      <div class="dock-secondary-row">
+        <button id="btn-play-model" type="button" class="btn btn-gold-soft dock-sub-btn">
+          🔊 お手本を聞く（男性）
         </button>
-        <button id="btn-next-turn" type="button" class="dock-sub-btn btn-emerald-soft">
-          <span id="next-btn-label">✅ 完了して次へ</span>
+        <button id="btn-next-turn" type="button" class="btn btn-emerald-soft dock-sub-btn">
+          <span id="next-btn-label">完了して次へ ▶</span>
         </button>
       </div>
     </div>
 
     <!-- =======================================================================
-         BOTTOM 4-TAB NAVIGATION BAR
+         BOTTOM 3-TAB NAVIGATION (シナリオ / 取込・AI作成 / 設定)
          ======================================================================= -->
-    <nav class="bottom-nav" aria-label="メインメニュー">
+    <nav id="bottom-nav" class="bottom-nav" aria-label="メインメニュー">
       <button id="nav-scenarios" type="button" class="nav-btn active">
         <svg width="21" height="21" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
         </svg>
-        <span>シナリオ一覧</span>
-      </button>
-
-      <button id="nav-roleplay" type="button" class="nav-btn">
-        <svg width="21" height="21" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
-        </svg>
-        <span>ロールプレイ</span>
+        <span>シナリオ</span>
       </button>
 
       <button id="nav-import" type="button" class="nav-btn">
@@ -1884,10 +1926,10 @@
     'use strict';
 
     /* =========================================================================
-       1. PRESET NIGHT-SHIFT HOTEL SCENARIOS (5 Default Scenarios)
+       1. PRESET 5 HOTEL NIGHT-SHIFT SCENARIOS
        ========================================================================= */
     const PRESET_SCENARIOS_TEXT = `===
-TITLE: レイトチェックイン（フライト遅延・深夜到着）
+TITLE: レイトチェックイン
 TAG: 夜勤, チェックイン
 ACCENT: en-US
 IDIOMS: made it in | run through | get you settled in | all set | wind down
@@ -1900,7 +1942,7 @@ G_JA: 本当にありがとう。
 S: Here are your keys. You're all set. Hope you can wind down and get some rest tonight.
 S_JA: こちらが鍵です。お手続きは以上です。今夜はゆっくりお疲れを癒やしてください。
 ===
-TITLE: 深夜の騒音クレーム（隣室・廊下からの物音）
+TITLE: 深夜の騒音クレーム
 TAG: 夜勤, クレーム
 ACCENT: en-US
 IDIOMS: bringing this to my attention | head up | keep it down | sorted out
@@ -1913,8 +1955,8 @@ G_JA: お願いしますよ。もう深夜2時なんです。
 S: I completely understand. I'll get this sorted out immediately—please call me right back if it continues.
 S_JA: おっしゃる通りです。すぐに対処いたしますので、もし続くようでしたらまたすぐにお電話ください。
 ===
-TITLE: 深夜の設備トラブル（空調・備品不具合）
-TAG: 夜勤, 設備トラブル
+TITLE: 深夜の設備トラブル
+TAG: 夜勤, トラブル
 ACCENT: en-US
 IDIOMS: out of our control | work around | pass this along | make it up to you
 G: My room is freezing, and the thermostat won't turn up!
@@ -1926,8 +1968,8 @@ G_JA: じゃあ一晩中凍えてろってこと？
 S: Not at all. Let's work around this tonight—I'll bring up a space heater and extra blankets right away. I'll also pass this along to the morning shift so we can look into moving your room tomorrow and make it up to you.
 S_JA: とんでもございません。今夜の代替策として、すぐに小型ヒーターと追加の毛布をお持ちします。また、明日のお部屋移動と埋め合わせの件も朝のシフトへ確実に引き継いでおきます。
 ===
-TITLE: 酔客対応・深夜のルール違反（ロビーでの騒ぎ・未登録者の入室）
-TAG: 夜勤, ルール説明
+TITLE: 酔客対応・深夜のルール違反
+TAG: 夜勤, 酔客
 ACCENT: en-US
 IDIOMS: keep our voices down | goes against our policy | hands are tied | call it a night
 G: Come on, man, my buddy's just coming up for one drink!
@@ -1939,8 +1981,8 @@ G_JA: 10分だけだって、誰にもバレないよ！
 S: I'm afraid my hands are tied for security reasons. You're welcome to chat quietly here in the lobby, or maybe it's a good time to call it a night.
 S_JA: セキュリティ上、私どもではどうにも判断できかねるのです。ロビーでお静かにお話しいただくか、今夜はこのあたりでお開きにしていただけますと幸いです。
 ===
-TITLE: 深夜のロックアウト（鍵の締め出し）
-TAG: 夜勤, トラブル対応
+TITLE: 深夜のロックアウト
+TAG: 夜勤, 鍵
 ACCENT: en-US
 IDIOMS: locked out | pull up | bear with me | take care of
 G: Oh no, I stepped out to the vending machine and got locked out of room 504!
@@ -1953,7 +1995,6 @@ S: Got it, Mr. Smith. I'll issue a spare key and take care of this right away so
 S_JA: 確認いたしました、スミス様。すぐにお休みいただけるよう、スペアキーを発行して対応いたしますね。
 ===`;
 
-    // Maintain storage key compatibility with previous versions
     const STORAGE_KEYS = {
       SCENARIOS: 'fd_rp_scenarios_v1',
       SETTINGS: 'fd_rp_settings_v1',
@@ -1961,33 +2002,45 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
     };
 
     const DEFAULT_SETTINGS = {
-      // Operation setting: Auto-replay guest voice when tapping "もう一度やり直す"
-      retryAutoPlayGuest: true,
-      // Celebration feedback settings
-      feedbackSeEnabled: true,
-      feedbackVoiceEnabled: true,
-      feedbackThreshold: 80,
-      greatPhrases: 'Great!, Awesome!, Nice job!, Well done!',
-      perfectPhrases: 'Perfect!, Excellent!, Spot on!, Outstanding!',
-      feedbackCustomAudioUrl: '',
-      // Voice engine settings
+      // Staff Male Voice settings
+      staffVoiceURI: 'auto_male',
+      staffRate: 0.95,
+      staffPitch: 1.0,
+      elStaffVoiceId: '',
+
+      // Guest Voice settings
       randomAccent: false,
       accentFilter: 'all',
       voiceURI: '',
       rate: 1.0,
       pitch: 1.0,
+
+      // Retry behavior
+      retryAutoPlayGuest: true,
+
+      // Celebration SE & Voice
+      feedbackSeEnabled: true,
+      feedbackVoiceEnabled: true,
+      feedbackThreshold: 80,
+      greatPhrases: 'Great!, Awesome!, Nice job!',
+      perfectPhrases: 'Perfect!, Excellent!, Spot on!',
+      feedbackCustomGreatUrl: '',
+      feedbackCustomPerfectUrl: '',
+
+      // Optional ElevenLabs API
       elEnabled: false,
       elApiKey: '',
       elVoiceId: '',
       elModelId: 'eleven_multilingual_v2',
-      // Practice display toggles
+
+      // Practice Display Toggles
       showGuestEn: true,
       showGuestJa: true,
       staffLevel: 1,
     };
 
     /* =========================================================================
-       2. SAFE STORAGE, TOAST, CLIPBOARD & CONFIRM MODAL HELPERS
+       2. STORAGE, TOAST, CLIPBOARD & CONFIRM HELPERS
        ========================================================================= */
     const SafeStorage = {
       get(key, fallback) {
@@ -2035,11 +2088,10 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
         el.style.opacity = '0';
         el.style.transform = 'translateY(-6px)';
         setTimeout(() => el.remove(), 260);
-      }, 2400);
+      }, 2600);
     }
 
     function copyTextToClipboard(text) {
-      // Prioritize document.execCommand('copy') for reliable Android Chrome & iframe support
       try {
         const ta = document.createElement('textarea');
         ta.value = text;
@@ -2076,7 +2128,7 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
     }
 
     /* =========================================================================
-       3. TEXT PARSER & SERIALIZER (=== Format)
+       3. SCENARIO TEXT PARSER & SERIALIZER (=== Format)
        ========================================================================= */
     function parseScenariosText(rawText) {
       const blocks = String(rawText || '')
@@ -2188,7 +2240,7 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
     }
 
     /* =========================================================================
-       4. WEB AUDIO API CELEBRATION SE ENGINE (100% Offline, Mobile-Safe)
+       4. WEB AUDIO API CELEBRATION SE SYNTHESIZER (100% Offline)
        ========================================================================= */
     class ChimeSynth {
       constructor() {
@@ -2196,9 +2248,6 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
         this.activeNodes = [];
       }
 
-      /**
-       * Unlock/resume AudioContext on direct user interaction (Android Chrome requirement)
-       */
       unlock() {
         try {
           const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -2256,7 +2305,7 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
         }
       }
 
-      // 95%–100%: 4-note rising fanfare (C5 -> E5 -> G5 -> C6)
+      // Score >= 95%: 4-note fanfare (C5-E5-G5-C6)
       playPerfectFanfare() {
         const ctx = this.unlock();
         if (!ctx) return;
@@ -2272,7 +2321,7 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
         this._playBellNote(ctx, 783.99, now + 0.225, 0.48, 0.1, false);
       }
 
-      // Threshold–94%: 3-note uplifting chime (C5 -> E5 -> G5)
+      // Score >= threshold (80%): 3-note rising chime (C5-E5-G5)
       playGreatChime() {
         const ctx = this.unlock();
         if (!ctx) return;
@@ -2286,7 +2335,6 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
         notes.forEach((n) => this._playBellNote(ctx, n.freq, now + n.off, n.dur, n.vol, true));
       }
 
-      // Below threshold: Soft neutral tone
       playNeutralTone() {
         const ctx = this.unlock();
         if (!ctx) return;
@@ -2296,7 +2344,6 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
         this._playBellNote(ctx, 349.23, now + 0.09, 0.18, 0.055, false);
       }
 
-      // Summary victory fanfare
       playSummaryVictory(isPerfect) {
         const ctx = this.unlock();
         if (!ctx) return;
@@ -2313,8 +2360,19 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
     }
 
     /* =========================================================================
-       5. MODULAR AUDIO ENGINE (Custom G_AUDIO -> ElevenLabs -> Web Speech API)
+       5. SMART MALE VOICE PRIORITY & MODULAR AUDIO ENGINE
        ========================================================================= */
+    const ANDROID_MALE_VOICE_IDS = [
+      'en-us-x-iom', 'en-us-x-iol', 'en-us-x-tpd',
+      'en-gb-x-gbb', 'en-gb-x-gbd', 'en-gb-x-rjs',
+      'en-au-x-aub', 'en-au-x-aud',
+      'en-in-x-end', 'en-in-x-ene',
+    ];
+
+    const MALE_NAME_REGEX = /\b(male|man|david|daniel|alex|guy|christopher|mark|james|matthew|ryan|aaron|arthur|brian|eric|andrew|george|liam|william|roger|steffan|oliver|gordon|fred|thomas|joey|justin|russell)\b/i;
+
+    const FEMALE_EXCLUDE_REGEX = /(\b(female|woman|samantha|victoria|karen|moira|tessa|zira|aria|jenny|sara|michelle|emma|amy|joanna|kendra|kimberly|salli|ivy)\b|en-[a-z]{2}-x-(sfg|tpf|tpc|gba|gbc)|\b(sfg|tpf|tpc|gba|gbc)\b)/i;
+
     class AudioEngine {
       constructor() {
         this.voices = [];
@@ -2343,8 +2401,28 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
         if (window.speechSynthesis.onvoiceschanged !== undefined) {
           window.speechSynthesis.onvoiceschanged = load;
         }
-        setTimeout(load, 400);
-        setTimeout(load, 1200);
+        setTimeout(load, 350);
+        setTimeout(load, 1100);
+        setTimeout(load, 2200);
+      }
+
+      _voiceKey(voice) {
+        return `${voice.name || ''} ${voice.voiceURI || ''}`.toLowerCase();
+      }
+
+      isFemaleVoice(voice) {
+        if (!voice) return false;
+        return FEMALE_EXCLUDE_REGEX.test(this._voiceKey(voice));
+      }
+
+      isMaleVoice(voice) {
+        if (!voice) return false;
+        const hay = this._voiceKey(voice);
+        if (FEMALE_EXCLUDE_REGEX.test(hay)) return false;
+        for (const id of ANDROID_MALE_VOICE_IDS) {
+          if (hay.includes(id)) return true;
+        }
+        return MALE_NAME_REGEX.test(hay);
       }
 
       getFilteredVoices(filter = 'all') {
@@ -2381,6 +2459,68 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
         return usGoogle || this.voices.find((v) => /en[-_]US/i.test(v.lang)) || this.voices[0];
       }
 
+      /**
+       * Prioritizes Male English voice for Staff model playback & single-word drill.
+       * Automatically falls back to lower pitch (<= 0.82) if no male voice is exposed.
+       */
+      resolveStaffMaleVoice(cfg = state.settings) {
+        const staffURI = cfg.staffVoiceURI || 'auto_male';
+        const configuredPitch = parseFloat(cfg.staffPitch) || 1.0;
+
+        if (staffURI && staffURI !== 'auto_male') {
+          const exact = this.voices.find((v) => v.voiceURI === staffURI);
+          if (exact) {
+            const isMale = this.isMaleVoice(exact);
+            return {
+              voice: exact,
+              pitch: configuredPitch,
+              isDetectedMale: isMale,
+              usedPitchFallback: false,
+              label: `${exact.name} (${exact.lang})${isMale ? ' [男性候補]' : ''}`,
+            };
+          }
+        }
+
+        const maleVoices = this.voices.filter((v) => this.isMaleVoice(v));
+        if (maleVoices.length > 0) {
+          const usMales = maleVoices.filter((v) => /en[-_]US/i.test(v.lang));
+          const pool = usMales.length > 0 ? usMales : maleVoices;
+          const preferred =
+            pool.find((v) => /iom|iol|tpd|natural|google|david|daniel|alex|guy|christopher|mark|james|matthew|ryan/i.test(this._voiceKey(v))) ||
+            pool[0];
+
+          return {
+            voice: preferred,
+            pitch: configuredPitch,
+            isDetectedMale: true,
+            usedPitchFallback: false,
+            label: `${preferred.name} (${preferred.lang}) [男性ボイス検出]`,
+          };
+        }
+
+        // No explicit male voice available -> lower pitch <= 0.82 for masculine tone
+        const nonFemaleUs = this.voices.find((v) => /en[-_]US/i.test(v.lang) && !this.isFemaleVoice(v));
+        const nonFemaleAny = this.voices.find((v) => !this.isFemaleVoice(v));
+        const fallbackVoice =
+          nonFemaleUs ||
+          nonFemaleAny ||
+          this.voices.find((v) => /en[-_]US/i.test(v.lang)) ||
+          this.voices[0] ||
+          null;
+
+        const masculinePitch = Math.min(configuredPitch, 0.82);
+
+        return {
+          voice: fallbackVoice,
+          pitch: masculinePitch,
+          isDetectedMale: false,
+          usedPitchFallback: true,
+          label: fallbackVoice
+            ? `${fallbackVoice.name} (${fallbackVoice.lang}) [低めピッチ ${masculinePitch.toFixed(2)} 補正]`
+            : `標準英語ボイス [低めピッチ ${masculinePitch.toFixed(2)} 補正]`,
+        };
+      }
+
       pickClearPraiseVoice() {
         if (this.voices.length === 0) return null;
         return (
@@ -2405,9 +2545,6 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
         }
       }
 
-      /**
-       * Immediately stops all active playback, timers, fetch requests, and SE chimes
-       */
       stop() {
         this.playToken++;
         this.clearFeedbackTimer();
@@ -2464,30 +2601,30 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
 
         const token = this.playToken;
 
-        // Priority 1: Custom MP3/WAV URL (e.g., G_AUDIO)
+        // 1. Custom URL (G_AUDIO / S_AUDIO / Custom Feedback MP3)
         if (audioUrl) {
           try {
             await this._playHtmlAudio(audioUrl, role, token);
             return;
           } catch (err) {
-            console.warn('Custom audio failed, falling back:', err);
+            console.warn('Custom audio playback failed, falling back:', err);
             if (token !== this.playToken) return;
           }
         }
 
-        // Priority 2: Optional ElevenLabs API
+        // 2. Optional ElevenLabs API
         if (useElevenLabs && elEnabled && elApiKey && elVoiceId) {
           try {
             await this._playElevenLabs(text, elApiKey, elVoiceId, elModelId, role, token);
             return;
           } catch (err) {
-            console.warn('ElevenLabs failed, falling back to browser TTS:', err);
+            console.warn('ElevenLabs playback failed, falling back to browser TTS:', err);
             if (token !== this.playToken) return;
-            showToast('ElevenLabs再生失敗のため標準音声に切り替えました', 'info');
+            showToast('ElevenLabs再生失敗のため標準音声へ切り替えました', 'info');
           }
         }
 
-        // Priority 3: Standard Web Speech API
+        // 3. Browser Web Speech API
         this._playBrowserTTS(text, { voice, accentHint, rate, pitch, role, token });
       }
 
@@ -2590,7 +2727,7 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
     const audioEngine = new AudioEngine();
 
     /* =========================================================================
-       6. FEEDBACK CELEBRATION CONTROLLER (SE + Voice)
+       6. FEEDBACK CELEBRATION AUDIO CONTROLLER
        ========================================================================= */
     function parsePhraseList(str, fallbackList) {
       const list = String(str || '')
@@ -2609,7 +2746,9 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
       const threshold = Number(cfg.feedbackThreshold) || 80;
       const seOn = !!cfg.feedbackSeEnabled;
       const voiceOn = !!cfg.feedbackVoiceEnabled;
-      const customUrl = (cfg.feedbackCustomAudioUrl || '').trim();
+
+      const customGreatUrl = (cfg.feedbackCustomGreatUrl || '').trim();
+      const customPerfectUrl = (cfg.feedbackCustomPerfectUrl || '').trim();
 
       audioEngine.stop();
       const myToken = audioEngine.playToken;
@@ -2625,7 +2764,7 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
           audioEngine.feedbackTimer = setTimeout(() => {
             if (myToken !== audioEngine.playToken) return;
             audioEngine.play(chosen, {
-              audioUrl: customUrl,
+              audioUrl: customPerfectUrl,
               role: 'feedback',
               voice: audioEngine.pickClearPraiseVoice(),
               accentHint: 'en-US',
@@ -2643,7 +2782,7 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
           audioEngine.feedbackTimer = setTimeout(() => {
             if (myToken !== audioEngine.playToken) return;
             audioEngine.play(chosen, {
-              audioUrl: customUrl,
+              audioUrl: customGreatUrl,
               role: 'feedback',
               voice: audioEngine.pickClearPraiseVoice(),
               accentHint: 'en-US',
@@ -2683,7 +2822,7 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
             pitch: 1.08,
             keepChime: true,
           });
-        }, seOn ? 240 : 30);
+        }, seOn ? 220 : 20);
       }
     }
 
@@ -2766,9 +2905,6 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
       return tokens;
     }
 
-    /**
-     * Longest Common Subsequence (LCS) alignment for fair word-by-word pronunciation check
-     */
     function computeLcsMatchedIndices(modelTokens, spokenTokens) {
       const m = modelTokens.length;
       const n = spokenTokens.length;
@@ -2890,10 +3026,10 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
     }
 
     /* =========================================================================
-       8. APP STATE & RECOGNITION VARIABLES
+       8. APP STATE & INITIALIZATION
        ========================================================================= */
     const state = {
-      tab: 'scenarios',
+      view: 'scenarios', // 'scenarios' | 'import' | 'settings' | 'roleplay'
       scenarios: [],
       settings: { ...DEFAULT_SETTINGS },
       bestScores: {},
@@ -2911,7 +3047,12 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
     let bargeInTimer = null;
 
     function loadInitialData() {
-      state.settings = { ...DEFAULT_SETTINGS, ...SafeStorage.get(STORAGE_KEYS.SETTINGS, {}) };
+      const storedSettings = SafeStorage.get(STORAGE_KEYS.SETTINGS, {});
+      state.settings = { ...DEFAULT_SETTINGS, ...storedSettings };
+      if (!state.settings.staffVoiceURI) state.settings.staffVoiceURI = 'auto_male';
+      if (!state.settings.staffRate) state.settings.staffRate = 0.95;
+      if (!state.settings.staffPitch) state.settings.staffPitch = 1.0;
+
       state.bestScores = SafeStorage.get(STORAGE_KEYS.SCORES, {});
       const saved = SafeStorage.get(STORAGE_KEYS.SCENARIOS, null);
       if (Array.isArray(saved) && saved.length > 0) {
@@ -2942,7 +3083,7 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
     }
 
     /* =========================================================================
-       9. NAVIGATION & HEADER
+       9. VIEW NAVIGATION
        ========================================================================= */
     function updateHeaderStatusPill() {
       const dot = document.getElementById('header-se-dot');
@@ -2953,53 +3094,65 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
       pill.textContent = anyOn ? `${th}%達成音 ON` : '達成音 OFF';
     }
 
-    function switchTab(tabName) {
+    function switchView(viewName) {
       audioEngine.stop();
       stopRecognition(false);
-      state.tab = tabName;
+      state.view = viewName;
 
-      document.getElementById('view-scenarios').classList.toggle('hidden', tabName !== 'scenarios');
-      document.getElementById('view-roleplay').classList.toggle('hidden', tabName !== 'roleplay');
-      document.getElementById('view-import').classList.toggle('hidden', tabName !== 'import');
-      document.getElementById('view-settings').classList.toggle('hidden', tabName !== 'settings');
+      const isRoleplay = viewName === 'roleplay';
+      const isActiveRoleplay = isRoleplay && state.session && state.session.phase === 'active';
 
-      ['scenarios', 'roleplay', 'import', 'settings'].forEach((key) => {
-        document.getElementById(`nav-${key}`).classList.toggle('active', key === tabName);
+      document.getElementById('view-scenarios').classList.toggle('hidden', viewName !== 'scenarios');
+      document.getElementById('view-import').classList.toggle('hidden', viewName !== 'import');
+      document.getElementById('view-settings').classList.toggle('hidden', viewName !== 'settings');
+      document.getElementById('view-roleplay').classList.toggle('hidden', !isRoleplay);
+
+      // Clean mobile focus: hide top header & 3-tab bar during active roleplay; show Action Dock instead
+      document.getElementById('main-header').classList.toggle('hidden', isRoleplay);
+      document.getElementById('bottom-nav').classList.toggle('hidden', isRoleplay);
+      document.getElementById('roleplay-dock').classList.toggle('hidden', !isActiveRoleplay);
+      document.getElementById('app-main').classList.toggle('roleplay-padding', isActiveRoleplay);
+
+      ['scenarios', 'import', 'settings'].forEach((key) => {
+        document.getElementById(`nav-${key}`).classList.toggle('active', key === viewName);
       });
 
-      const showDock = tabName === 'roleplay' && state.session && state.session.phase === 'active';
-      document.getElementById('roleplay-dock').classList.toggle('hidden', !showDock);
-
-      if (tabName === 'scenarios') renderScenariosList();
-      if (tabName === 'roleplay') renderRoleplayContainer();
-      if (tabName === 'settings') syncSettingsForm();
+      if (viewName === 'scenarios') renderScenariosList();
+      if (viewName === 'settings') syncSettingsForm();
 
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
     /* =========================================================================
-       10. SCENARIO LIST RENDERING
+       10. TAB 1: SCENARIO LIST RENDERING
        ========================================================================= */
     function updateVoiceSummaryText() {
-      const el = document.getElementById('home-voice-summary');
+      const guestEl = document.getElementById('home-guest-voice-summary');
+      const staffEl = document.getElementById('home-staff-voice-summary');
+
       if (state.settings.elEnabled && state.settings.elApiKey && state.settings.elVoiceId) {
-        el.textContent = `音声: ElevenLabs (${state.settings.elModelId || 'v2'})`;
-        return;
-      }
-      if (state.settings.randomAccent) {
-        el.textContent = `音声: ランダム訛り (${Number(state.settings.rate).toFixed(2)}x)`;
-        return;
-      }
-      const v = audioEngine.pickVoice({
-        preferredURI: state.settings.voiceURI,
-        accentHint: 'en-US',
-        randomMode: false,
-        accentFilter: state.settings.accentFilter,
-      });
-      if (v) {
-        el.textContent = `音声: ${v.name.slice(0, 22)} (${v.lang})`;
+        guestEl.textContent = `ゲスト: ElevenLabs (${state.settings.elModelId || 'v2'})`;
+      } else if (state.settings.randomAccent) {
+        guestEl.textContent = `ゲスト: ランダム訛り (${Number(state.settings.rate).toFixed(2)}x)`;
       } else {
-        el.textContent = `音声: 標準英語 (${Number(state.settings.rate).toFixed(2)}x)`;
+        const gv = audioEngine.pickVoice({
+          preferredURI: state.settings.voiceURI,
+          accentHint: 'en-US',
+          randomMode: false,
+          accentFilter: state.settings.accentFilter,
+        });
+        guestEl.textContent = gv
+          ? `ゲスト: ${gv.name.slice(0, 20)} (${gv.lang})`
+          : `ゲスト: 標準英語 (${Number(state.settings.rate).toFixed(2)}x)`;
+      }
+
+      if (state.settings.elEnabled && state.settings.elApiKey && state.settings.elStaffVoiceId) {
+        staffEl.textContent = '返答(男性): ElevenLabs カスタムボイス';
+      } else {
+        const resolved = audioEngine.resolveStaffMaleVoice(state.settings);
+        staffEl.textContent = resolved.voice
+          ? `返答(男性): ${resolved.voice.name.slice(0, 18)}${resolved.usedPitchFallback ? ' (低め補正)' : ''}`
+          : '返答(男性): 男性ボイス優先';
       }
     }
 
@@ -3074,7 +3227,7 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
           .join('');
 
         const idiomsHtml = (sc.idioms || [])
-          .slice(0, 4)
+          .slice(0, 5)
           .map((id) => `<span class="chip chip-gold" style="font-weight:600;">${escapeHtml(id)}</span>`)
           .join('');
 
@@ -3093,15 +3246,15 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
           ${idiomsHtml ? `<div class="chip-row">${idiomsHtml}</div>` : ''}
 
           <div class="scenario-actions">
-            <button type="button" data-action="open" class="btn btn-gold btn-play">▶ 練習する</button>
-            <button type="button" data-action="edit" class="btn btn-ghost" style="padding:10px 13px;">編集</button>
-            <button type="button" data-action="delete" class="btn btn-rose-soft" style="padding:10px 13px;">削除</button>
+            <button type="button" data-action="start" class="btn btn-gold" style="flex:1;padding:12px;">▶ 開始（音声自動再生）</button>
+            <button type="button" data-action="edit" class="btn btn-ghost" style="padding:10px 12px;">編集</button>
+            <button type="button" data-action="delete" class="btn btn-rose-soft" style="padding:10px 12px;">削除</button>
           </div>
         `;
 
-        card.querySelector('[data-action="open"]').addEventListener('click', () => {
+        card.querySelector('[data-action="start"]').addEventListener('click', () => {
           chimeSynth.unlock();
-          openScenarioSession(sc.id, false);
+          startScenarioRoleplay(sc.id);
         });
         card.querySelector('[data-action="edit"]').addEventListener('click', () => openEditModal(sc.id));
         card.querySelector('[data-action="delete"]').addEventListener('click', () => confirmDeleteScenario(sc.id));
@@ -3121,12 +3274,18 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
       }));
     }
 
-    function openScenarioSession(scenarioId, autoStart = false) {
+    /**
+     * Immediately starts a scenario from the Scenario List tap,
+     * unlocking AudioContext and auto-playing Turn 1 Guest audio.
+     */
+    function startScenarioRoleplay(scenarioId) {
       const sc = state.scenarios.find((s) => s.id === scenarioId);
       if (!sc || sc.turns.length === 0) {
         showToast('このシナリオには会話データがありません', 'error');
         return;
       }
+
+      chimeSynth.unlock();
 
       const sessionVoice = audioEngine.pickVoice({
         preferredURI: state.settings.voiceURI,
@@ -3137,66 +3296,53 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
 
       state.session = {
         scenario: sc,
-        phase: autoStart ? 'active' : 'ready',
+        phase: 'active',
         turnIndex: 0,
         sessionVoice,
         peekRevealed: false,
         turnRecords: createEmptyTurnRecords(sc.turns.length),
       };
 
-      switchTab('roleplay');
-
-      if (autoStart) {
-        renderRoleplayTurn(true);
-      }
-    }
-
-    function beginActiveSessionFromReady() {
-      if (!state.session) return;
-      chimeSynth.unlock();
-      state.session.phase = 'active';
-      state.session.turnIndex = 0;
-      state.session.peekRevealed = false;
-      state.session.turnRecords = createEmptyTurnRecords(state.session.scenario.turns.length);
-      renderRoleplayContainer();
+      document.getElementById('rp-active-state').classList.remove('hidden');
+      document.getElementById('rp-summary-state').classList.add('hidden');
+      switchView('roleplay');
       renderRoleplayTurn(true);
     }
 
-    /**
-     * Restart entire scenario from Turn 1
-     */
     function restartScenarioFromBeginning() {
       if (!state.session) return;
       chimeSynth.unlock();
       audioEngine.stop();
       stopRecognition(false);
+
       state.session.phase = 'active';
       state.session.turnIndex = 0;
       state.session.peekRevealed = false;
       state.session.turnRecords = createEmptyTurnRecords(state.session.scenario.turns.length);
-      renderRoleplayContainer();
+
+      document.getElementById('rp-active-state').classList.remove('hidden');
+      document.getElementById('rp-summary-state').classList.add('hidden');
+      document.getElementById('roleplay-dock').classList.remove('hidden');
+      document.getElementById('app-main').classList.add('roleplay-padding');
+
       renderRoleplayTurn(true);
       showToast('1ターン目からやり直します', 'info');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     /**
-     * CORE FEATURE: "↺ もう一度やり直す" button right beside Mic button
-     * Completely resets the current turn (cancels mic/guest/feedback audio, clears score/diff/idioms/badge)
-     * and optionally auto-replays the guest line depending on setting.
+     * "↺ もう一度やり直す" right next to Mic button:
+     * Immediately stops audio/mic/SE, clears current turn score/transcript/highlights/badge,
+     * and auto-replays guest line if retryAutoPlayGuest is ON.
      */
     function retryCurrentTurn() {
       const sess = state.session;
       if (!sess || sess.phase !== 'active') return;
 
-      // Unlock AudioContext immediately on user tap
       chimeSynth.unlock();
-
-      // 1. Cancel any active mic recognition (without scoring), barge-in timer, guest audio, or feedback voice/SE
       stopRecognition(false);
       audioEngine.stop();
 
-      // 2. Completely reset current turn record & UI
       sess.turnRecords[sess.turnIndex] = {
         bestScore: null,
         lastEval: null,
@@ -3215,50 +3361,10 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
 
       updateMicButtonUI();
 
-      // 3. Replay guest audio if enabled in settings (default ON)
       if (state.settings.retryAutoPlayGuest) {
         playCurrentGuestLine();
       } else {
         showToast('このターンをリセットしました', 'info');
-      }
-    }
-
-    function renderRoleplayContainer() {
-      const emptyEl = document.getElementById('rp-empty-state');
-      const readyEl = document.getElementById('rp-ready-state');
-      const activeEl = document.getElementById('rp-active-state');
-      const summaryEl = document.getElementById('rp-summary-state');
-      const dockEl = document.getElementById('roleplay-dock');
-
-      if (!state.session) {
-        emptyEl.classList.remove('hidden');
-        readyEl.classList.add('hidden');
-        activeEl.classList.add('hidden');
-        summaryEl.classList.add('hidden');
-        dockEl.classList.add('hidden');
-        return;
-      }
-
-      const { phase, scenario } = state.session;
-      emptyEl.classList.add('hidden');
-      readyEl.classList.toggle('hidden', phase !== 'ready');
-      activeEl.classList.toggle('hidden', phase !== 'active');
-      summaryEl.classList.toggle('hidden', phase !== 'summary');
-      dockEl.classList.toggle('hidden', state.tab !== 'roleplay' || phase !== 'active');
-
-      syncLevelButtonsUI();
-
-      if (phase === 'ready') {
-        document.getElementById('rp-ready-title').textContent = scenario.title;
-        document.getElementById('rp-ready-turns').textContent = `${scenario.turns.length} ターン`;
-        document.getElementById('rp-ready-tags').innerHTML = (scenario.tags || [])
-          .map((t) => `<span class="chip chip-slate">${escapeHtml(t)}</span>`)
-          .join('');
-        document.getElementById('rp-ready-idioms').innerHTML = (scenario.idioms || []).length
-          ? scenario.idioms.map((id) => `<span class="chip chip-gold">${escapeHtml(id)}</span>`).join('')
-          : '<span style="font-size:12px;color:var(--text-dim);">登録された慣用表現はありません</span>';
-      } else if (phase === 'active') {
-        renderRoleplayTurn(false);
       }
     }
 
@@ -3276,7 +3382,7 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
       const rec = sess.turnRecords[sess.turnIndex];
 
       document.getElementById('rp-title').textContent = sc.title;
-      document.getElementById('rp-progress-text').textContent = `Turn ${sess.turnIndex + 1} / ${sc.turns.length}`;
+      document.getElementById('rp-progress-text').textContent = `${sess.turnIndex + 1} / ${sc.turns.length}`;
       document.getElementById('rp-progress-bar').style.width = `${((sess.turnIndex + 1) / sc.turns.length) * 100}%`;
 
       const accentLabel = sess.sessionVoice ? sess.sessionVoice.lang : sc.accent || 'en-US';
@@ -3298,7 +3404,7 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
       guestJaEl.textContent = turn.guestJa || '';
       guestJaEl.classList.toggle('hidden', !showJa || !turn.guestJa);
 
-      // Staff prompt based on Lv1 / Lv2 / Lv3
+      // Staff prompt display according to Lv.1 / Lv.2 / Lv.3
       const turnIdioms = getIdiomsForTurn(turn.staff, sc.idioms);
       const lvl = state.settings.staffLevel;
       const peek = sess.peekRevealed;
@@ -3350,7 +3456,7 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
       }
 
       const isLast = sess.turnIndex === sc.turns.length - 1;
-      document.getElementById('next-btn-label').textContent = isLast ? '✅ 結果を見る' : '✅ 完了して次へ';
+      document.getElementById('next-btn-label').textContent = isLast ? '結果を見る ▶' : '完了して次へ ▶';
 
       document.getElementById('rp-manual-input').value = '';
       renderEvaluationResult(rec.lastEval, rec.bestScore, false);
@@ -3384,66 +3490,85 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
       });
     }
 
+    /**
+     * Plays Staff reply / single-word drill using prioritized Male English Voice
+     * (or S_AUDIO / optional ElevenLabs Staff Male Voice ID).
+     */
+    function playStaffMaleSpeech(text, { audioUrl = '', role = 'staff', rateOffset = 0, cfg = state.settings } = {}) {
+      if (!text) return null;
+      stopRecognition(false);
+
+      const resolved = audioEngine.resolveStaffMaleVoice(cfg);
+      const staffRate = Math.max(0.65, Math.min(1.25, (parseFloat(cfg.staffRate) || 0.95) + rateOffset));
+      const useElStaff = role === 'staff' && !!cfg.elEnabled && !!cfg.elApiKey && !!(cfg.elStaffVoiceId || '').trim();
+
+      audioEngine.play(text, {
+        audioUrl,
+        role,
+        voice: resolved.voice,
+        accentHint: 'en-US',
+        rate: staffRate,
+        pitch: resolved.pitch,
+        elEnabled: cfg.elEnabled,
+        elApiKey: cfg.elApiKey,
+        elVoiceId: (cfg.elStaffVoiceId || '').trim(),
+        elModelId: cfg.elModelId,
+        useElevenLabs: useElStaff,
+      });
+
+      return useElStaff
+        ? `ElevenLabs Staff Male (${cfg.elStaffVoiceId.trim().slice(0, 12)}...)`
+        : resolved.label;
+    }
+
     function playCurrentModelLine() {
       const sess = state.session;
       if (!sess || sess.phase !== 'active') return;
       const turn = sess.scenario.turns[sess.turnIndex];
       if (!turn || !turn.staff) return;
 
-      stopRecognition(false);
-
-      const modelVoice = audioEngine.pickVoice({
-        preferredURI: state.settings.voiceURI,
-        accentHint: 'en-US',
-        randomMode: false,
-        accentFilter: 'en-US',
-      });
-
-      audioEngine.play(turn.staff, {
+      chimeSynth.unlock();
+      playStaffMaleSpeech(turn.staff, {
         audioUrl: turn.staffAudio || '',
         role: 'staff',
-        voice: modelVoice,
-        accentHint: 'en-US',
-        rate: state.settings.rate,
-        pitch: 1.0,
-        useElevenLabs: false,
+        rateOffset: 0,
+        cfg: state.settings,
       });
     }
 
     function speakSingleWord(word) {
       if (!word) return;
       chimeSynth.unlock();
-      stopRecognition(false);
-      const v = audioEngine.pickVoice({
-        preferredURI: state.settings.voiceURI,
-        accentHint: 'en-US',
-        randomMode: false,
-        accentFilter: 'en-US',
-      });
-      audioEngine.play(word, {
+      playStaffMaleSpeech(word, {
+        audioUrl: '',
         role: 'word',
-        voice: v,
-        accentHint: 'en-US',
-        rate: Math.max(0.75, Number(state.settings.rate) - 0.1),
-        pitch: 1.0,
-        useElevenLabs: false,
+        rateOffset: -0.1,
+        cfg: state.settings,
       });
     }
 
-    // Audio playing state updates visual indicators + Barge-In button state
     audioEngine.onStateChange = (playing, role) => {
-      const wave = document.getElementById('guest-speaking-indicator');
+      const guestWave = document.getElementById('guest-speaking-indicator');
       const guestCard = document.getElementById('guest-card');
-      const guestSpeaking = playing && role === 'guest';
+      const staffWave = document.getElementById('staff-speaking-indicator');
+      const staffCard = document.getElementById('staff-card');
 
-      wave.classList.toggle('hidden', !guestSpeaking);
+      const guestSpeaking = playing && role === 'guest';
+      const staffSpeaking = playing && (role === 'staff' || role === 'word');
+
+      guestWave.classList.toggle('hidden', !guestSpeaking);
       guestCard.classList.toggle('guest-card-speaking', guestSpeaking);
+      staffWave.classList.toggle('hidden', !staffSpeaking);
+      staffCard.classList.toggle('staff-card-speaking', staffSpeaking);
 
       if (!isListening) {
         const statusEl = document.getElementById('rp-mic-status');
         if (guestSpeaking) {
           statusEl.textContent = 'ゲスト発話中（割り込み可）';
           statusEl.style.color = 'var(--gold-400)';
+        } else if (staffSpeaking) {
+          statusEl.textContent = '男性お手本再生中';
+          statusEl.style.color = 'var(--sky-300)';
         } else {
           statusEl.textContent = '待機中';
           statusEl.style.color = 'var(--text-muted)';
@@ -3453,7 +3578,7 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
     };
 
     /* =========================================================================
-       12. MANUAL MIC RECOGNITION + FORCED BARGE-IN (120ms Android Focus Release)
+       12. MANUAL MIC + FORCED BARGE-IN (120ms Android Focus Release)
        ========================================================================= */
     function updateMicButtonUI() {
       const btn = document.getElementById('btn-mic-action');
@@ -3465,7 +3590,6 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
       const statusEl = document.getElementById('rp-mic-status');
 
       const guestSpeaking = audioEngine.isPlaying && audioEngine.currentRole === 'guest';
-
       btn.classList.remove('listening', 'barge-ready');
 
       if (isListening) {
@@ -3494,7 +3618,6 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
     }
 
     function handleMicButtonTap() {
-      // Unlock/resume Web Audio API on user gesture
       chimeSynth.unlock();
 
       if (isListening) {
@@ -3508,7 +3631,6 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
         return;
       }
 
-      // Immediately stop guest playback, model audio, or feedback audio/SE
       const needsAudioReleaseWait = audioEngine.isPlaying || audioEngine.feedbackTimer !== null;
       audioEngine.stop();
 
@@ -3687,7 +3809,7 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
           wrapCls: 'celebration-box',
           scoreCls: 'score-value score-good',
           barColor: '#fbbf24',
-          comment: `あと少しで達成（${th}%）！赤い単語をタップして発音確認`,
+          comment: `あと少しで達成（${th}%）！赤い単語をタップして男性発音を確認`,
         };
       }
       return {
@@ -3696,7 +3818,7 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
         wrapCls: 'celebration-box',
         scoreCls: 'score-value score-low',
         barColor: '#fb7185',
-        comment: '右の「もう一度やり直す」や「お手本」でリトライしましょう！',
+        comment: '「もう一度やり直す」や「お手本を聞く（男性）」でリトライ！',
       };
     }
 
@@ -3731,7 +3853,7 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
       commentEl.textContent = spec.comment;
       bestEl.textContent = bestScore !== null ? `(Best: ${bestScore}%)` : '';
 
-      // Word-by-word tappable chips (red words -> tap for single-word pronunciation drill)
+      // Word-by-word chips: tap any word to hear male pronunciation
       const diffEl = document.getElementById('rp-word-diff');
       diffEl.innerHTML = '';
       result.wordResults.forEach((wr) => {
@@ -3745,13 +3867,12 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = `word-chip ${wr.matched ? 'ok' : 'miss'}`;
-        btn.title = 'タップしてこの単語の発音を聞く';
+        btn.title = 'タップして男性ボイスで発音を聞く';
         btn.textContent = wr.display;
         btn.addEventListener('click', () => speakSingleWord(wr.speakText));
         diffEl.appendChild(btn);
       });
 
-      // Idiom clear check
       const idiomSec = document.getElementById('rp-idiom-eval-section');
       const idiomList = document.getElementById('rp-idiom-eval-list');
       idiomList.innerHTML = '';
@@ -3793,7 +3914,10 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
       const sc = sess.scenario;
 
       sess.phase = 'summary';
-      renderRoleplayContainer();
+      document.getElementById('rp-active-state').classList.add('hidden');
+      document.getElementById('rp-summary-state').classList.remove('hidden');
+      document.getElementById('roleplay-dock').classList.add('hidden');
+      document.getElementById('app-main').classList.remove('roleplay-padding');
 
       const scores = sess.turnRecords.map((r) => (r.bestScore !== null ? r.bestScore : 0));
       const avg = scores.length > 0 ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : 0;
@@ -3909,6 +4033,20 @@ S_JA: 確認いたしました、スミス様。すぐにお休みいただけ�
       );
     }
 
+    function confirmResetPresets() {
+      showConfirmModal(
+        '初期5シナリオを復元しますか？',
+        '現在のシナリオ一覧を夜勤・深夜帯の初期5シナリオに戻します（必要であれば先に書き出しでバックアップしてください）。',
+        () => {
+          state.scenarios = parseScenariosText(PRESET_SCENARIOS_TEXT);
+          saveScenarios();
+          showToast('初期5シナリオを復元しました', 'success');
+          switchView('scenarios');
+        },
+        '初期データに戻す'
+      );
+    }
+
     function buildAiPrompt(themeText) {
       const theme = themeText.trim() || '（ここに想定テーマを入力：例 チェックアウト時の精算トラブル、深夜のタクシー手配など）';
       return `ホテルのフロント接客英語のロールプレイ教材を作成してください。
@@ -3938,9 +4076,61 @@ S_JA: スタッフの日本語訳2
     }
 
     /* =========================================================================
-       14. SETTINGS FORM SYNC
+       14. SETTINGS FORM SYNC & VOICE DROPDOWNS
        ========================================================================= */
-    function populateVoiceDropdown() {
+    function populateStaffVoiceDropdown() {
+      const select = document.getElementById('setting-staff-voice');
+      const currentVal = select.value || state.settings.staffVoiceURI || 'auto_male';
+      select.innerHTML = '';
+
+      const autoOpt = document.createElement('option');
+      autoOpt.value = 'auto_male';
+      autoOpt.textContent = '自動（男性ボイス優先）';
+      select.appendChild(autoOpt);
+
+      // Sort detected male voices to top for quick selection
+      const sortedVoices = [...audioEngine.voices].sort((a, b) => {
+        const am = audioEngine.isMaleVoice(a) ? 0 : 1;
+        const bm = audioEngine.isMaleVoice(b) ? 0 : 1;
+        if (am !== bm) return am - bm;
+        return a.lang.localeCompare(b.lang) || a.name.localeCompare(b.name);
+      });
+
+      sortedVoices.forEach((v) => {
+        const opt = document.createElement('option');
+        opt.value = v.voiceURI;
+        const maleTag = audioEngine.isMaleVoice(v) ? ' [男性候補]' : '';
+        opt.textContent = `${v.name} (${v.lang})${maleTag}`;
+        select.appendChild(opt);
+      });
+
+      const exists = Array.from(select.options).some((o) => o.value === currentVal);
+      select.value = exists ? currentVal : 'auto_male';
+      updateStaffVoiceResolvedNote();
+    }
+
+    function updateStaffVoiceResolvedNote(customLabel = null) {
+      const noteEl = document.getElementById('staff-voice-resolved-note');
+      if (customLabel) {
+        noteEl.textContent = `再生した音声: ${customLabel}`;
+        return;
+      }
+      const draft = readSettingsFromForm();
+      if (draft.elEnabled && draft.elApiKey && draft.elStaffVoiceId) {
+        noteEl.textContent = `現在の選択: ElevenLabs スタッフ男性ボイス (${draft.elStaffVoiceId.slice(0, 14)}...)`;
+        return;
+      }
+      const resolved = audioEngine.resolveStaffMaleVoice(draft);
+      if (audioEngine.voices.length === 0) {
+        noteEl.textContent = `現在の選択: ${resolved.label}（音声一覧を取得中...）`;
+      } else if (resolved.usedPitchFallback) {
+        noteEl.textContent = `現在の選択: ${resolved.label} ※端末から男性ボイスが公開されていないため低めピッチで自動補正`;
+      } else {
+        noteEl.textContent = `現在の選択: ${resolved.label}（Pitch ${resolved.pitch.toFixed(2)}）`;
+      }
+    }
+
+    function populateGuestVoiceDropdown() {
       const select = document.getElementById('setting-voice-select');
       const filter = document.getElementById('setting-accent-filter').value;
       const voices = audioEngine.getFilteredVoices(filter);
@@ -3970,50 +4160,77 @@ S_JA: スタッフの日本語訳2
 
     function updateGreatTestLabel() {
       const th = document.getElementById('setting-fb-threshold').value || '80';
+      document.getElementById('setting-fb-threshold-val').textContent = `${th}% 以上`;
       document.getElementById('label-test-great').textContent = `🔊 ${th}% (Great!) をテスト`;
     }
 
     function syncSettingsForm() {
       const s = state.settings;
+
+      // Staff Male Voice
+      document.getElementById('setting-staff-rate').value = s.staffRate;
+      document.getElementById('setting-staff-rate-val').textContent = `${Number(s.staffRate).toFixed(2)}x`;
+      document.getElementById('setting-staff-pitch').value = s.staffPitch;
+      document.getElementById('setting-staff-pitch-val').textContent = Number(s.staffPitch).toFixed(2);
+      populateStaffVoiceDropdown();
+      document.getElementById('setting-staff-voice').value = s.staffVoiceURI || 'auto_male';
+
+      // Guest Voice
+      document.getElementById('setting-random-accent').checked = !!s.randomAccent;
+      document.getElementById('setting-accent-filter').value = s.accentFilter || 'all';
+      populateGuestVoiceDropdown();
+      document.getElementById('setting-rate').value = s.rate;
+      document.getElementById('setting-rate-val').textContent = `${Number(s.rate).toFixed(2)}x`;
+      document.getElementById('setting-pitch').value = s.pitch;
+      document.getElementById('setting-pitch-val').textContent = Number(s.pitch).toFixed(2);
+
+      // Operation
       document.getElementById('setting-retry-autoplay').checked = s.retryAutoPlayGuest !== false;
+
+      // Feedback SE/Voice
       document.getElementById('setting-fb-se').checked = !!s.feedbackSeEnabled;
       document.getElementById('setting-fb-voice').checked = !!s.feedbackVoiceEnabled;
       document.getElementById('setting-fb-threshold').value = String(s.feedbackThreshold || 80);
       updateGreatTestLabel();
       document.getElementById('setting-phrases-great').value = s.greatPhrases || DEFAULT_SETTINGS.greatPhrases;
       document.getElementById('setting-phrases-perfect').value = s.perfectPhrases || DEFAULT_SETTINGS.perfectPhrases;
-      document.getElementById('setting-fb-custom-audio').value = s.feedbackCustomAudioUrl || '';
+      document.getElementById('setting-fb-custom-great').value = s.feedbackCustomGreatUrl || '';
+      document.getElementById('setting-fb-custom-perfect').value = s.feedbackCustomPerfectUrl || '';
 
-      document.getElementById('setting-random-accent').checked = !!s.randomAccent;
-      document.getElementById('setting-accent-filter').value = s.accentFilter || 'all';
-      populateVoiceDropdown();
-
-      document.getElementById('setting-rate').value = s.rate;
-      document.getElementById('setting-rate-val').textContent = `${Number(s.rate).toFixed(2)}x`;
-      document.getElementById('setting-pitch').value = s.pitch;
-      document.getElementById('setting-pitch-val').textContent = Number(s.pitch).toFixed(2);
-
+      // ElevenLabs
       document.getElementById('setting-el-enabled').checked = !!s.elEnabled;
       document.getElementById('setting-el-key').value = s.elApiKey || '';
       document.getElementById('setting-el-voice').value = s.elVoiceId || '';
+      document.getElementById('setting-el-staff-voice').value = s.elStaffVoiceId || '';
       document.getElementById('setting-el-model').value = s.elModelId || 'eleven_multilingual_v2';
+
+      updateStaffVoiceResolvedNote();
     }
 
     function readSettingsFromForm() {
       return {
         ...state.settings,
-        retryAutoPlayGuest: document.getElementById('setting-retry-autoplay').checked,
-        feedbackSeEnabled: document.getElementById('setting-fb-se').checked,
-        feedbackVoiceEnabled: document.getElementById('setting-fb-voice').checked,
-        feedbackThreshold: Number(document.getElementById('setting-fb-threshold').value) || 80,
-        greatPhrases: document.getElementById('setting-phrases-great').value.trim() || DEFAULT_SETTINGS.greatPhrases,
-        perfectPhrases: document.getElementById('setting-phrases-perfect').value.trim() || DEFAULT_SETTINGS.perfectPhrases,
-        feedbackCustomAudioUrl: document.getElementById('setting-fb-custom-audio').value.trim(),
+        staffVoiceURI: document.getElementById('setting-staff-voice').value || 'auto_male',
+        staffRate: parseFloat(document.getElementById('setting-staff-rate').value) || 0.95,
+        staffPitch: parseFloat(document.getElementById('setting-staff-pitch').value) || 1.0,
+        elStaffVoiceId: document.getElementById('setting-el-staff-voice').value.trim(),
+
         randomAccent: document.getElementById('setting-random-accent').checked,
         accentFilter: document.getElementById('setting-accent-filter').value,
         voiceURI: document.getElementById('setting-voice-select').value,
         rate: parseFloat(document.getElementById('setting-rate').value) || 1.0,
         pitch: parseFloat(document.getElementById('setting-pitch').value) || 1.0,
+
+        retryAutoPlayGuest: document.getElementById('setting-retry-autoplay').checked,
+
+        feedbackSeEnabled: document.getElementById('setting-fb-se').checked,
+        feedbackVoiceEnabled: document.getElementById('setting-fb-voice').checked,
+        feedbackThreshold: Number(document.getElementById('setting-fb-threshold').value) || 80,
+        greatPhrases: document.getElementById('setting-phrases-great').value.trim() || DEFAULT_SETTINGS.greatPhrases,
+        perfectPhrases: document.getElementById('setting-phrases-perfect').value.trim() || DEFAULT_SETTINGS.perfectPhrases,
+        feedbackCustomGreatUrl: document.getElementById('setting-fb-custom-great').value.trim(),
+        feedbackCustomPerfectUrl: document.getElementById('setting-fb-custom-perfect').value.trim(),
+
         elEnabled: document.getElementById('setting-el-enabled').checked,
         elApiKey: document.getElementById('setting-el-key').value.trim(),
         elVoiceId: document.getElementById('setting-el-voice').value.trim(),
@@ -4022,31 +4239,27 @@ S_JA: スタッフの日本語訳2
     }
 
     /* =========================================================================
-       15. EVENT BINDING & BOOTSTRAP
+       15. EVENT BINDINGS & BOOTSTRAP
        ========================================================================= */
     function bindEvents() {
-      // Bottom 4-Tab Navigation
-      document.getElementById('nav-scenarios').addEventListener('click', () => switchTab('scenarios'));
-      document.getElementById('nav-roleplay').addEventListener('click', () => switchTab('roleplay'));
-      document.getElementById('nav-import').addEventListener('click', () => switchTab('import'));
-      document.getElementById('nav-settings').addEventListener('click', () => switchTab('settings'));
-      document.getElementById('btn-header-settings').addEventListener('click', () => switchTab('settings'));
-      document.getElementById('btn-quick-import').addEventListener('click', () => switchTab('import'));
+      // Bottom 3-Tab Navigation
+      document.getElementById('nav-scenarios').addEventListener('click', () => switchView('scenarios'));
+      document.getElementById('nav-import').addEventListener('click', () => switchView('import'));
+      document.getElementById('nav-settings').addEventListener('click', () => switchView('settings'));
+      document.getElementById('btn-header-settings').addEventListener('click', () => switchView('settings'));
+      document.getElementById('btn-quick-import').addEventListener('click', () => switchView('import'));
 
-      // Search
+      // Scenario Search
       document.getElementById('search-input').addEventListener('input', (e) => {
         state.searchQuery = e.target.value;
         renderScenariosList();
       });
 
-      // Roleplay Header & Ready Controls
-      document.getElementById('btn-empty-go-list').addEventListener('click', () => switchTab('scenarios'));
-      document.getElementById('btn-ready-back').addEventListener('click', () => switchTab('scenarios'));
-      document.getElementById('btn-start-session').addEventListener('click', beginActiveSessionFromReady);
-      document.getElementById('btn-exit-roleplay').addEventListener('click', () => switchTab('scenarios'));
+      // Roleplay Header Controls
+      document.getElementById('btn-exit-roleplay').addEventListener('click', () => switchView('scenarios'));
       document.getElementById('btn-restart-scenario').addEventListener('click', restartScenarioFromBeginning);
 
-      // Level Switchers (Ready & Active views)
+      // 3 Staff Prompt Modes
       document.querySelectorAll('.rp-level-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           state.settings.staffLevel = Number(btn.dataset.level);
@@ -4074,29 +4287,19 @@ S_JA: スタッフの日本語訳2
         chimeSynth.unlock();
         playCurrentGuestLine();
       });
-      document.getElementById('btn-play-model').addEventListener('click', () => {
-        chimeSynth.unlock();
-        playCurrentModelLine();
-      });
       document.getElementById('btn-peek-staff').addEventListener('click', () => {
         if (!state.session) return;
         state.session.peekRevealed = !state.session.peekRevealed;
         renderRoleplayTurn(false);
       });
 
-      // STICKY ROLEPLAY DOCK CONTROLS
-      // Left 62%: Manual Mic (with 120ms Barge-In)
+      // Sticky Bottom Action Dock
       document.getElementById('btn-mic-action').addEventListener('click', handleMicButtonTap);
-      // Right 38%: Instant Turn Retry
       document.getElementById('btn-retry-turn').addEventListener('click', retryCurrentTurn);
-      // Sub Row: Model Audio & Complete/Next
-      document.getElementById('btn-dock-model').addEventListener('click', () => {
-        chimeSynth.unlock();
-        playCurrentModelLine();
-      });
+      document.getElementById('btn-play-model').addEventListener('click', playCurrentModelLine);
       document.getElementById('btn-next-turn').addEventListener('click', advanceTurnOrFinish);
 
-      // Manual Text Evaluation
+      // Manual Text Evaluation Fallback
       document.getElementById('btn-manual-eval').addEventListener('click', () => {
         chimeSynth.unlock();
         const val = document.getElementById('rp-manual-input').value.trim();
@@ -4116,15 +4319,15 @@ S_JA: スタッフの日本語訳2
       // Summary Controls
       document.getElementById('btn-summary-repeat').addEventListener('click', () => {
         chimeSynth.unlock();
-        if (state.session) openScenarioSession(state.session.scenario.id, true);
+        if (state.session) startScenarioRoleplay(state.session.scenario.id);
       });
-      document.getElementById('btn-summary-home').addEventListener('click', () => switchTab('scenarios'));
+      document.getElementById('btn-summary-home').addEventListener('click', () => switchView('scenarios'));
 
       // Import / Export / AI Prompt Controls
       document.getElementById('btn-copy-ai-prompt').addEventListener('click', async () => {
         const theme = document.getElementById('ai-theme-input').value;
         const ok = await copyTextToClipboard(buildAiPrompt(theme));
-        showToast(ok ? 'AI教材生成用プロンプトをコピーしました！' : 'コピーに失敗しました', ok ? 'success' : 'error');
+        showToast(ok ? 'AI生成用プロンプトをコピーしました！' : 'コピーに失敗しました', ok ? 'success' : 'error');
       });
 
       document.getElementById('btn-insert-sample-format').addEventListener('click', () => {
@@ -4151,7 +4354,7 @@ S_JA: かしこまりました、すぐに手配いたします。少々お待�
         saveScenarios();
         document.getElementById('import-textarea').value = '';
         showToast(`${parsed.length} 件のシナリオを追加しました！`, 'success');
-        switchTab('scenarios');
+        switchView('scenarios');
       });
 
       document.getElementById('btn-clear-import').addEventListener('click', () => {
@@ -4162,28 +4365,40 @@ S_JA: かしこまりました、すぐに手配いたします。少々お待�
         const text = serializeAllScenarios(state.scenarios);
         const ok = await copyTextToClipboard(text);
         showToast(
-          ok ? `全 ${state.scenarios.length} シナリオをクリップボードにコピーしました` : 'コピーに失敗しました',
+          ok ? `全 ${state.scenarios.length} シナリオをコピーしました` : 'コピーに失敗しました',
           ok ? 'success' : 'error'
         );
       });
 
-      document.getElementById('btn-reset-presets').addEventListener('click', () => {
-        showConfirmModal(
-          '初期5シナリオを復元しますか？',
-          '現在のシナリオ一覧を夜勤・深夜帯の初期5シナリオに戻します（必要であれば先にバックアップしてください）。',
-          () => {
-            state.scenarios = parseScenariosText(PRESET_SCENARIOS_TEXT);
-            saveScenarios();
-            showToast('初期5シナリオを復元しました', 'success');
-            switchTab('scenarios');
-          },
-          '初期データに戻す'
+      document.getElementById('btn-reset-presets-import').addEventListener('click', confirmResetPresets);
+      document.getElementById('btn-reset-presets-settings').addEventListener('click', confirmResetPresets);
+
+      // Settings: Staff Male Voice
+      document.getElementById('setting-staff-voice').addEventListener('change', () => updateStaffVoiceResolvedNote());
+      document.getElementById('setting-staff-rate').addEventListener('input', (e) => {
+        document.getElementById('setting-staff-rate-val').textContent = `${Number(e.target.value).toFixed(2)}x`;
+      });
+      document.getElementById('setting-staff-pitch').addEventListener('input', (e) => {
+        document.getElementById('setting-staff-pitch-val').textContent = Number(e.target.value).toFixed(2);
+        updateStaffVoiceResolvedNote();
+      });
+      document.getElementById('setting-el-staff-voice').addEventListener('input', () => updateStaffVoiceResolvedNote());
+      document.getElementById('setting-el-enabled').addEventListener('change', () => updateStaffVoiceResolvedNote());
+
+      document.getElementById('btn-test-staff-voice').addEventListener('click', () => {
+        chimeSynth.unlock();
+        const draft = readSettingsFromForm();
+        const usedLabel = playStaffMaleSpeech(
+          "I completely understand. I'll get this sorted out immediately.",
+          { role: 'staff', rateOffset: 0, cfg: draft }
         );
+        updateStaffVoiceResolvedNote(usedLabel);
+        showToast(`🔊 返答ボイス: ${usedLabel}`, 'info');
       });
 
-      // Settings Tab Controls
-      document.getElementById('setting-fb-threshold').addEventListener('change', updateGreatTestLabel);
-      document.getElementById('setting-accent-filter').addEventListener('change', populateVoiceDropdown);
+      // Settings: Guest Voice & Feedback
+      document.getElementById('setting-fb-threshold').addEventListener('input', updateGreatTestLabel);
+      document.getElementById('setting-accent-filter').addEventListener('change', populateGuestVoiceDropdown);
       document.getElementById('setting-rate').addEventListener('input', (e) => {
         document.getElementById('setting-rate-val').textContent = `${Number(e.target.value).toFixed(2)}x`;
       });
@@ -4196,14 +4411,14 @@ S_JA: かしこまりました、すぐに手配いたします。少々お待�
         const draft = readSettingsFromForm();
         const testScore = Math.min(94, Math.max(Number(draft.feedbackThreshold) || 80, 80));
         triggerTurnFeedbackAudio(testScore, draft);
-        showToast(`✨ GREAT! (${testScore}%) のサウンドをテスト再生中`, 'success');
+        showToast(`✨ GREAT! (${testScore}%) をテスト再生中`, 'success');
       });
 
       document.getElementById('btn-test-perfect').addEventListener('click', () => {
         chimeSynth.unlock();
         const draft = readSettingsFromForm();
         triggerTurnFeedbackAudio(98, draft);
-        showToast('🏆 PERFECT! (98%) のファンファーレをテスト再生中', 'success');
+        showToast('🏆 PERFECT! (98%) をテスト再生中', 'success');
       });
 
       document.getElementById('btn-test-guest-voice').addEventListener('click', () => {
@@ -4232,6 +4447,8 @@ S_JA: かしこまりました、すぐに手配いたします。少々お待�
       document.getElementById('btn-save-settings').addEventListener('click', () => {
         state.settings = readSettingsFromForm();
         saveSettings();
+        updateVoiceSummaryText();
+        updateStaffVoiceResolvedNote();
         showToast('設定を保存しました！', 'success');
       });
 
@@ -4247,10 +4464,12 @@ S_JA: かしこまりました、すぐに手配いたします。少々お待�
         closeConfirmModal();
       });
 
-      // Refresh voices asynchronously when browser finishes loading them
       audioEngine.onVoicesLoaded = () => {
         updateVoiceSummaryText();
-        if (state.tab === 'settings') populateVoiceDropdown();
+        if (state.view === 'settings') {
+          populateStaffVoiceDropdown();
+          populateGuestVoiceDropdown();
+        }
       };
     }
 
@@ -4258,7 +4477,7 @@ S_JA: かしこまりました、すぐに手配いたします。少々お待�
       loadInitialData();
       bindEvents();
       updateHeaderStatusPill();
-      switchTab('scenarios');
+      switchView('scenarios');
     });
   </script>
 </body>
