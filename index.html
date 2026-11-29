@@ -1,0 +1,2537 @@
+<!DOCTYPE html>
+<html lang="ja" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>FrontDesk Roleplay Trainer | 英語接客ロールプレイ</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans JP', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#070b14',
+              900: '#0d1424',
+              850: '#131d33',
+              800: '#192642',
+            },
+          },
+          keyframes: {
+            wave: {
+              '0%, 100%': { transform: 'scaleY(0.35)' },
+              '50%': { transform: 'scaleY(1)' },
+            },
+            pulseRing: {
+              '0%': { transform: 'scale(0.95)', opacity: '0.8' },
+              '70%': { transform: 'scale(1.15)', opacity: '0' },
+              '100%': { transform: 'scale(1.15)', opacity: '0' },
+            },
+          },
+          animation: {
+            wave: 'wave 0.9s ease-in-out infinite',
+            pulseRing: 'pulseRing 1.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #070b14;
+      color: #f1f5f9;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: contain;
+    }
+    /* Custom thin scrollbar for dark UI */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0d1424;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen font-sans antialiased selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- =====================================================================
+       APP SHELL
+       ===================================================================== -->
+  <div id="app" class="mx-auto flex min-h-screen max-w-2xl flex-col bg-navy-950 shadow-2xl">
+
+    <!-- Top Header -->
+    <header class="sticky top-0 z-30 flex items-center justify-between border-b border-slate-800/90 bg-navy-900/95 px-4 py-3 backdrop-blur-md">
+      <div class="flex items-center gap-2.5">
+        <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 text-navy-950 shadow-lg shadow-amber-500/20">
+          <!-- Concierge Bell SVG -->
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v2m-3 0h6M5 17h14a1 1 0 001-1c0-4.418-3.582-8-8-8s-8 3.582-8 8a1 1 0 001 1zm-2 3h18" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-sm font-bold tracking-tight text-slate-100 sm:text-base">FrontDesk Roleplay</h1>
+          <p class="text-[11px] font-medium text-amber-400/90">英語接客ロールプレイ・トレーナー</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="btn-open-settings" type="button" class="flex items-center gap-1.5 rounded-xl border border-slate-700/80 bg-slate-800/80 px-3 py-2 text-xs font-semibold text-slate-200 transition hover:border-amber-500/50 hover:text-amber-300 active:scale-95">
+          <svg class="h-4 w-4 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          <span>音声・設定</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main View Container -->
+    <main class="flex-1 px-4 pb-28 pt-4">
+
+      <!-- =================================================================
+           VIEW 1: SCENARIO LIST (HOME)
+           ================================================================= -->
+      <section id="view-home" class="space-y-4">
+        <!-- Quick Status Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-800 bg-navy-900/90 px-4 py-3">
+          <div class="flex items-center gap-2 text-xs text-slate-300">
+            <span class="inline-block h-2 w-2 rounded-full bg-emerald-400"></span>
+            <span id="home-voice-summary">音声: 読み込み中...</span>
+          </div>
+          <span id="home-scenario-count" class="rounded-full bg-slate-800 px-2.5 py-0.5 text-xs font-semibold text-amber-400">0 シナリオ</span>
+        </div>
+
+        <!-- Search & Add Row -->
+        <div class="flex gap-2">
+          <div class="relative flex-1">
+            <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+            </svg>
+            <input id="search-input" type="text" placeholder="タイトル・慣用表現で検索..." class="w-full rounded-xl border border-slate-800 bg-navy-900 py-2.5 pl-10 pr-4 text-sm text-slate-100 placeholder-slate-500 focus:border-amber-500/70 focus:outline-none focus:ring-1 focus:ring-amber-500/50" />
+          </div>
+          <button id="btn-quick-import" type="button" class="flex shrink-0 items-center gap-1 rounded-xl bg-amber-500 px-3.5 py-2.5 text-xs font-bold text-navy-950 shadow-md shadow-amber-500/20 transition hover:bg-amber-400 active:scale-95">
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            <span>追加</span>
+          </button>
+        </div>
+
+        <!-- Tag Filter Chips -->
+        <div id="tag-filter-bar" class="no-scrollbar flex gap-2 overflow-x-auto pb-1"></div>
+
+        <!-- Scenario Cards List -->
+        <div id="scenario-list" class="space-y-3"></div>
+      </section>
+
+      <!-- =================================================================
+           VIEW 2: ROLEPLAY PRACTICE SESSION
+           ================================================================= -->
+      <section id="view-roleplay" class="hidden space-y-4">
+        <!-- Session Top Controls -->
+        <div class="flex items-center justify-between gap-2">
+          <button id="btn-exit-roleplay" type="button" class="flex items-center gap-1 rounded-xl border border-slate-700/80 bg-navy-900 px-3 py-2 text-xs font-semibold text-slate-300 transition hover:text-white active:scale-95">
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+            <span>一覧へ</span>
+          </button>
+          <div class="text-center">
+            <p id="rp-title" class="max-w-[190px] truncate text-xs font-bold text-slate-100 sm:max-w-xs sm:text-sm"></p>
+            <p id="rp-progress-text" class="text-[11px] font-semibold text-amber-400"></p>
+          </div>
+          <span id="rp-accent-badge" class="rounded-lg border border-slate-700 bg-slate-800/90 px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-300">en-US</span>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
+          <div id="rp-progress-bar" class="h-full rounded-full bg-gradient-to-r from-amber-500 to-amber-300 transition-all duration-300" style="width: 0%"></div>
+        </div>
+
+        <!-- Difficulty Selector (Lv1 / Lv2 / Lv3) -->
+        <div class="grid grid-cols-3 gap-1.5 rounded-xl border border-slate-800 bg-navy-900 p-1">
+          <button type="button" data-level="1" class="rp-level-btn rounded-lg py-2 text-xs font-bold transition">Lv.1 全文</button>
+          <button type="button" data-level="2" class="rp-level-btn rounded-lg py-2 text-xs font-bold transition">Lv.2 ヒント</button>
+          <button type="button" data-level="3" class="rp-level-btn rounded-lg py-2 text-xs font-bold transition">Lv.3 本番</button>
+        </div>
+
+        <!-- Active Roleplay Body -->
+        <div id="rp-active-container" class="space-y-4">
+          <!-- GUEST CARD -->
+          <div id="guest-card" class="rounded-2xl border border-slate-700/80 bg-gradient-to-b from-navy-850 to-navy-900 p-4 shadow-lg">
+            <div class="mb-2.5 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-sky-500/20 text-xs font-extrabold text-sky-300">G</span>
+                <span class="text-xs font-bold uppercase tracking-wider text-sky-300">Guest</span>
+                <!-- Speaking Wave Indicator -->
+                <div id="guest-speaking-indicator" class="hidden items-center gap-0.5 rounded-full bg-amber-500/15 px-2 py-0.5">
+                  <span class="h-3 w-0.5 animate-wave rounded-full bg-amber-400" style="animation-delay: 0ms"></span>
+                  <span class="h-3 w-0.5 animate-wave rounded-full bg-amber-400" style="animation-delay: 150ms"></span>
+                  <span class="h-3 w-0.5 animate-wave rounded-full bg-amber-400" style="animation-delay: 300ms"></span>
+                  <span class="ml-1 text-[10px] font-bold text-amber-300">発話中</span>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-1.5">
+                <button id="btn-toggle-guest-en" type="button" class="rounded-lg border px-2 py-1 text-[11px] font-semibold transition">英語</button>
+                <button id="btn-toggle-guest-ja" type="button" class="rounded-lg border px-2 py-1 text-[11px] font-semibold transition">和訳</button>
+                <button id="btn-replay-guest" type="button" class="flex items-center gap-1 rounded-lg bg-sky-500/20 px-2.5 py-1 text-[11px] font-bold text-sky-300 transition hover:bg-sky-500/30 active:scale-95">
+                  <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                  </svg>
+                  <span>もう一度</span>
+                </button>
+              </div>
+            </div>
+
+            <p id="rp-guest-en" class="text-base font-semibold leading-relaxed text-white"></p>
+            <p id="rp-guest-en-hidden-msg" class="hidden text-xs italic text-slate-400">（英語字幕OFF — リスニングモード）</p>
+            <p id="rp-guest-ja" class="mt-1.5 text-xs leading-relaxed text-slate-400"></p>
+          </div>
+
+          <!-- STAFF PROMPT CARD -->
+          <div class="rounded-2xl border border-amber-500/25 bg-navy-900 p-4 shadow-lg">
+            <div class="mb-2.5 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-500/20 text-xs font-extrabold text-amber-300">S</span>
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Your Turn (Front Desk)</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button id="btn-peek-staff" type="button" class="hidden rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1 text-[11px] font-semibold text-slate-300 transition hover:text-amber-300 active:scale-95">チラ見</button>
+                <button id="btn-play-model" type="button" class="flex items-center gap-1 rounded-lg bg-amber-500/15 px-2.5 py-1 text-[11px] font-bold text-amber-300 transition hover:bg-amber-500/25 active:scale-95">
+                  <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  <span>お手本音声</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Model English Script -->
+            <div id="rp-staff-en-box" class="rounded-xl bg-navy-950/70 p-3">
+              <p id="rp-staff-en" class="text-sm font-medium leading-relaxed text-slate-100 sm:text-base"></p>
+            </div>
+
+            <!-- Target Idioms Chips (Shown in Lv1 & Lv2) -->
+            <div id="rp-turn-idioms-wrap" class="mt-2.5 flex flex-wrap items-center gap-1.5"></div>
+
+            <!-- Japanese Translation -->
+            <p id="rp-staff-ja" class="mt-2.5 text-xs leading-relaxed text-slate-400"></p>
+
+            <!-- Blind Mode Placeholder -->
+            <p id="rp-blind-placeholder" class="hidden rounded-xl border border-dashed border-slate-700 bg-navy-950/40 px-3 py-4 text-center text-xs text-slate-400">
+              本番モード：自力で英語で返答してみましょう（右上の「チラ見」で模範解答を確認できます）
+            </p>
+          </div>
+
+          <!-- LIVE SPEECH & EVALUATION CARD -->
+          <div id="rp-eval-card" class="rounded-2xl border border-slate-800 bg-navy-900 p-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-400">発音・返答チェック</span>
+              <span id="rp-mic-status" class="text-xs font-semibold text-slate-400">待機中</span>
+            </div>
+
+            <!-- Live Interim Transcript -->
+            <div id="rp-live-box" class="mt-2 hidden rounded-xl border border-rose-500/40 bg-rose-500/10 p-3">
+              <p class="text-[11px] font-bold text-rose-300">聞き取り中...</p>
+              <p id="rp-live-transcript" class="mt-1 text-sm font-medium text-white"></p>
+            </div>
+
+            <!-- Scored Evaluation Result -->
+            <div id="rp-result-box" class="mt-3 hidden space-y-3">
+              <!-- Score Header -->
+              <div class="flex items-center justify-between rounded-xl bg-navy-950/80 px-3.5 py-2.5">
+                <div>
+                  <p class="text-[11px] font-semibold text-slate-400">一致率スコア</p>
+                  <div class="flex items-baseline gap-2">
+                    <span id="rp-score-num" class="text-2xl font-extrabold text-emerald-400">0%</span>
+                    <span id="rp-best-turn-score" class="text-[11px] font-semibold text-amber-400"></span>
+                  </div>
+                </div>
+                <div class="w-36 sm:w-44">
+                  <div class="h-2.5 w-full overflow-hidden rounded-full bg-slate-800">
+                    <div id="rp-score-bar" class="h-full rounded-full bg-emerald-400 transition-all duration-500" style="width: 0%"></div>
+                  </div>
+                  <p id="rp-score-comment" class="mt-1 text-right text-[11px] font-semibold text-slate-300"></p>
+                </div>
+              </div>
+
+              <!-- Word-by-word Comparison -->
+              <div>
+                <div class="mb-1.5 flex items-center justify-between">
+                  <span class="text-[11px] font-bold text-slate-400">単語別チェック（赤い単語をタップで発音確認）</span>
+                  <div class="flex items-center gap-2 text-[10px]">
+                    <span class="text-emerald-400">● 一致</span>
+                    <span class="text-rose-400">● 要練習</span>
+                  </div>
+                </div>
+                <div id="rp-word-diff" class="flex flex-wrap gap-1.5 rounded-xl bg-navy-950/70 p-3 text-sm leading-relaxed"></div>
+              </div>
+
+              <!-- Target Idioms Check -->
+              <div id="rp-idiom-eval-section" class="hidden">
+                <p class="mb-1.5 text-[11px] font-bold text-slate-400">ターゲット慣用表現チェック</p>
+                <div id="rp-idiom-eval-list" class="flex flex-wrap gap-1.5"></div>
+              </div>
+
+              <!-- Recognized Transcript -->
+              <div class="rounded-xl border border-slate-800 bg-navy-950/50 px-3 py-2">
+                <p class="text-[10px] font-bold uppercase tracking-wider text-slate-500">You said (認識テキスト)</p>
+                <p id="rp-you-said" class="mt-0.5 text-xs text-slate-200"></p>
+              </div>
+            </div>
+
+            <!-- Fallback Text Input (Collapsible) -->
+            <details class="mt-3 rounded-xl border border-slate-800/80 bg-navy-950/40 px-3 py-2">
+              <summary class="cursor-pointer select-none text-xs font-semibold text-slate-400 hover:text-slate-200">
+                テキスト入力で判定テスト（マイク不使用時）
+              </summary>
+              <div class="mt-2 flex gap-2">
+                <input id="rp-manual-input" type="text" placeholder="英語の返答を入力して判定..." class="flex-1 rounded-lg border border-slate-700 bg-navy-900 px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-amber-500 focus:outline-none" />
+                <button id="btn-manual-eval" type="button" class="rounded-lg bg-amber-500 px-3 py-2 text-xs font-bold text-navy-950 hover:bg-amber-400 active:scale-95">判定</button>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <!-- SESSION SUMMARY SCREEN -->
+        <div id="rp-summary-container" class="hidden space-y-4">
+          <div class="rounded-2xl border border-amber-500/30 bg-gradient-to-b from-navy-850 to-navy-900 p-5 text-center shadow-xl">
+            <p class="text-xs font-bold uppercase tracking-widest text-amber-400">Roleplay Complete</p>
+            <h2 id="summary-title" class="mt-1 text-lg font-bold text-white"></h2>
+            <div class="my-4 inline-flex flex-col items-center justify-center rounded-2xl border border-emerald-500/30 bg-navy-950/80 px-8 py-4">
+              <span class="text-xs font-semibold text-slate-400">平均一致率スコア</span>
+              <span id="summary-avg-score" class="mt-1 text-4xl font-extrabold text-emerald-400">0%</span>
+              <span id="summary-record-badge" class="mt-1 hidden rounded-full bg-amber-500/20 px-2.5 py-0.5 text-[11px] font-bold text-amber-300">NEW BEST!</span>
+            </div>
+
+            <!-- Cleared / Missed Idioms -->
+            <div class="mt-3 text-left">
+              <p class="mb-2 text-xs font-bold text-slate-300">ターゲット慣用表現の結果</p>
+              <div id="summary-idioms" class="flex flex-wrap gap-1.5"></div>
+            </div>
+
+            <!-- Missed Words Drill -->
+            <div class="mt-4 text-left">
+              <p class="mb-2 text-xs font-bold text-slate-300">引っかかった単語（タップで発音ドリル）</p>
+              <div id="summary-missed-words" class="flex flex-wrap gap-1.5"></div>
+            </div>
+
+            <div class="mt-6 grid grid-cols-2 gap-3">
+              <button id="btn-summary-repeat" type="button" class="rounded-xl bg-amber-500 py-3 text-sm font-bold text-navy-950 shadow-lg shadow-amber-500/20 transition hover:bg-amber-400 active:scale-95">
+                もう一度リピート
+              </button>
+              <button id="btn-summary-home" type="button" class="rounded-xl border border-slate-700 bg-slate-800 py-3 text-sm font-bold text-slate-100 transition hover:bg-slate-700 active:scale-95">
+                一覧へ戻る
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           VIEW 3: IMPORT / EXPORT / AI PROMPT
+           ================================================================= -->
+      <section id="view-import" class="hidden space-y-5">
+        <!-- AI Prompt Generator Card -->
+        <div class="rounded-2xl border border-amber-500/30 bg-navy-900 p-4 shadow-lg">
+          <div class="flex items-center gap-2">
+            <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-500/20 text-amber-400">
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+            </span>
+            <h2 class="text-sm font-bold text-white">AI生成プロンプトをコピー</h2>
+          </div>
+          <p class="mt-1.5 text-xs leading-relaxed text-slate-400">
+            テーマを入力してコピーし、AIチャットに貼り付けるだけで、そのまま取り込める <code class="rounded bg-slate-800 px-1 text-amber-300">===</code> 形式の教材を作れます。
+          </p>
+          <div class="mt-3 space-y-2.5">
+            <input id="ai-theme-input" type="text" placeholder="例：チェックアウト時の会計トラブル、タクシー手配など" class="w-full rounded-xl border border-slate-700 bg-navy-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-amber-500 focus:outline-none" />
+            <button id="btn-copy-ai-prompt" type="button" class="flex w-full items-center justify-center gap-2 rounded-xl bg-amber-500 py-3 text-sm font-bold text-navy-950 shadow-md shadow-amber-500/20 transition hover:bg-amber-400 active:scale-95">
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+              </svg>
+              <span>AI生成プロンプトをコピー</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Bulk Text Import Card -->
+        <div class="rounded-2xl border border-slate-800 bg-navy-900 p-4 shadow-lg">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold text-white">テキスト取込・追加</h2>
+            <button id="btn-insert-sample-format" type="button" class="text-xs font-semibold text-amber-400 hover:underline">書式サンプルを挿入</button>
+          </div>
+          <p class="mt-1 text-xs text-slate-400">
+            <code class="rounded bg-slate-800 px-1 text-slate-200">===</code> 区切りで複数シナリオを一括登録できます。任意で <code class="rounded bg-slate-800 px-1 text-slate-200">G_AUDIO:</code>（MP3等のURL）も指定可能です。
+          </p>
+          <textarea id="import-textarea" rows="9" placeholder="===&#10;TITLE: シナリオタイトル&#10;TAG: 夜勤, チェックイン&#10;ACCENT: en-US&#10;IDIOMS: pull up | all set&#10;G: Hello, I'd like to check in.&#10;G_JA: こんにちは、チェックインをお願いします。&#10;S: Welcome! Let me pull up your reservation.&#10;S_JA: ようこそ！ただいまご予約を呼び出します。&#10;===" class="mt-3 w-full rounded-xl border border-slate-700 bg-navy-950 p-3 font-mono text-xs leading-relaxed text-slate-100 placeholder-slate-600 focus:border-amber-500 focus:outline-none"></textarea>
+          <div class="mt-3 flex gap-2">
+            <button id="btn-run-import" type="button" class="flex-1 rounded-xl bg-emerald-500 py-3 text-sm font-bold text-navy-950 shadow-md shadow-emerald-500/20 transition hover:bg-emerald-400 active:scale-95">
+              シナリオを追加取込
+            </button>
+            <button id="btn-clear-import" type="button" class="rounded-xl border border-slate-700 bg-slate-800 px-4 py-3 text-xs font-bold text-slate-300 hover:bg-slate-700 active:scale-95">
+              クリア
+            </button>
+          </div>
+        </div>
+
+        <!-- Backup / Reset Card -->
+        <div class="rounded-2xl border border-slate-800 bg-navy-900 p-4 shadow-lg">
+          <h2 class="text-sm font-bold text-white">バックアップ・初期データ管理</h2>
+          <div class="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            <button id="btn-export-all" type="button" class="flex items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-800 py-3 text-xs font-bold text-slate-100 transition hover:border-amber-500/50 hover:text-amber-300 active:scale-95">
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              <span>全シナリオをテキストコピー</span>
+            </button>
+            <button id="btn-reset-presets" type="button" class="flex items-center justify-center gap-2 rounded-xl border border-rose-500/30 bg-rose-500/10 py-3 text-xs font-bold text-rose-300 transition hover:bg-rose-500/20 active:scale-95">
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+              <span>初期データ（5選）に戻す</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- =====================================================================
+         BOTTOM NAVIGATION BAR (Home & Import Views)
+         ===================================================================== -->
+    <nav id="bottom-nav" class="fixed bottom-0 left-1/2 z-30 flex w-full max-w-2xl -translate-x-1/2 border-t border-slate-800 bg-navy-900/95 px-4 pb-3 pt-2 backdrop-blur-md">
+      <button id="nav-home" type="button" class="flex flex-1 flex-col items-center gap-1 rounded-xl py-1.5 text-xs font-bold transition">
+        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+        </svg>
+        <span>シナリオ一覧</span>
+      </button>
+      <button id="nav-import" type="button" class="flex flex-1 flex-col items-center gap-1 rounded-xl py-1.5 text-xs font-bold transition">
+        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 13h6m-3-3v6m5 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+        </svg>
+        <span>テキスト取込・AI作成</span>
+      </button>
+    </nav>
+
+    <!-- =====================================================================
+         BOTTOM ACTION BAR (Roleplay Active View — Thumb-Friendly Barge-In)
+         ===================================================================== -->
+    <div id="roleplay-bottom-bar" class="fixed bottom-0 left-1/2 z-30 hidden w-full max-w-2xl -translate-x-1/2 border-t border-slate-800 bg-navy-900/95 px-4 pb-4 pt-3 backdrop-blur-md">
+      <div class="flex items-center gap-3">
+        <!-- Main Mic Button (Always Clickable — Supports Barge-In) -->
+        <button id="btn-mic-action" type="button" class="relative flex flex-1 items-center justify-center gap-2.5 rounded-2xl bg-amber-500 px-4 py-3.5 text-sm font-extrabold text-navy-950 shadow-lg shadow-amber-500/25 transition active:scale-[0.98]">
+          <span id="mic-pulse-ring" class="pointer-events-none absolute inset-0 hidden animate-pulseRing rounded-2xl border-2 border-rose-400"></span>
+          <svg id="mic-icon" class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
+          </svg>
+          <span id="mic-btn-label">マイクで返答</span>
+          <span id="barge-in-badge" class="hidden rounded-full bg-navy-950/90 px-2 py-0.5 text-[10px] font-bold text-amber-300">割り込みOK</span>
+        </button>
+
+        <!-- Next / Complete Turn Button -->
+        <button id="btn-next-turn" type="button" class="flex shrink-0 items-center justify-center gap-1.5 rounded-2xl border border-emerald-500/40 bg-emerald-500/15 px-4 py-3.5 text-sm font-bold text-emerald-300 transition hover:bg-emerald-500/25 active:scale-[0.98]">
+          <span id="next-btn-label">完了して次へ</span>
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- =====================================================================
+       MODAL 1: AUDIO & ACCENT SETTINGS
+       ===================================================================== -->
+  <div id="modal-settings" class="fixed inset-0 z-50 hidden items-end justify-center bg-black/75 backdrop-blur-sm sm:items-center">
+    <div class="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-t-3xl border border-slate-700/80 bg-navy-900 p-5 shadow-2xl sm:rounded-3xl">
+      <div class="mb-4 flex items-center justify-between">
+        <h3 class="text-base font-bold text-white">音声・アクセント設定</h3>
+        <button id="btn-close-settings" type="button" class="rounded-xl bg-slate-800 p-2 text-slate-400 hover:text-white">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="space-y-4">
+        <!-- Random Accent Toggle -->
+        <label class="flex cursor-pointer items-center justify-between rounded-xl border border-slate-800 bg-navy-950/70 p-3.5">
+          <div>
+            <p class="text-sm font-bold text-slate-100">ランダム訛りモード</p>
+            <p class="text-[11px] text-slate-400">セッション開始ごとに英語音声（米/英/豪/印など）を自動切替</p>
+          </div>
+          <input id="setting-random-accent" type="checkbox" class="h-5 w-5 rounded accent-amber-500" />
+        </label>
+
+        <!-- Accent / Locale Filter -->
+        <div>
+          <label for="setting-accent-filter" class="mb-1.5 block text-xs font-bold text-slate-300">アクセント絞り込み（ロケール）</label>
+          <select id="setting-accent-filter" class="w-full rounded-xl border border-slate-700 bg-navy-950 px-3 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none">
+            <option value="all">すべての英語音声 (en-*)</option>
+            <option value="en-US">アメリカ英語 (en-US)</option>
+            <option value="en-GB">イギリス英語 (en-GB)</option>
+            <option value="en-AU">オーストラリア英語 (en-AU)</option>
+            <option value="en-IN">インド英語 (en-IN)</option>
+            <option value="en-OTHER">その他 (en-CA / en-IE / en-ZA 等)</option>
+          </select>
+        </div>
+
+        <!-- Standard Voice Picker -->
+        <div>
+          <label for="setting-voice-select" class="mb-1.5 block text-xs font-bold text-slate-300">標準音声（ゲスト用 Web Speech API）</label>
+          <select id="setting-voice-select" class="w-full rounded-xl border border-slate-700 bg-navy-950 px-3 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none"></select>
+        </div>
+
+        <!-- Speed & Pitch Sliders -->
+        <div class="grid grid-cols-2 gap-3">
+          <div class="rounded-xl border border-slate-800 bg-navy-950/60 p-3">
+            <div class="flex justify-between text-xs font-bold">
+              <span class="text-slate-300">再生速度</span>
+              <span id="setting-rate-val" class="text-amber-400">1.0x</span>
+            </div>
+            <input id="setting-rate" type="range" min="0.7" max="1.3" step="0.05" value="1.0" class="mt-2 w-full accent-amber-500" />
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-navy-950/60 p-3">
+            <div class="flex justify-between text-xs font-bold">
+              <span class="text-slate-300">声の高さ</span>
+              <span id="setting-pitch-val" class="text-amber-400">1.0</span>
+            </div>
+            <input id="setting-pitch" type="range" min="0.7" max="1.3" step="0.05" value="1.0" class="mt-2 w-full accent-amber-500" />
+          </div>
+        </div>
+
+        <!-- Test Voice Button -->
+        <button id="btn-test-voice" type="button" class="flex w-full items-center justify-center gap-2 rounded-xl border border-sky-500/40 bg-sky-500/15 py-2.5 text-xs font-bold text-sky-300 transition hover:bg-sky-500/25 active:scale-95">
+          <span>この設定でゲスト音声をテスト再生</span>
+        </button>
+
+        <!-- Extensible Custom Audio / ElevenLabs Section -->
+        <details class="rounded-xl border border-slate-700/80 bg-navy-950/70 p-3.5">
+          <summary class="cursor-pointer select-none text-xs font-bold text-amber-400">
+            拡張設定：カスタム音源 / ElevenLabs API（将来の訛り強化用）
+          </summary>
+          <div class="mt-3 space-y-3 text-xs text-slate-300">
+            <p class="leading-relaxed text-slate-400">
+              アフリカ系アメリカ人英語（AAVE）や地域特有のリアルな訛りを追加したい場合、シナリオ内に <code class="rounded bg-slate-800 px-1 text-amber-300">G_AUDIO: ./audio/line1.mp3</code> を書くだけで自動再生されます。または以下でElevenLabs APIを有効化できます（エラー時は自動で標準音声にフォールバック）。
+            </p>
+            <label class="flex cursor-pointer items-center gap-2.5 font-bold text-slate-200">
+              <input id="setting-el-enabled" type="checkbox" class="h-4 w-4 rounded accent-amber-500" />
+              <span>ElevenLabs TTSを有効にする</span>
+            </label>
+            <div>
+              <label class="mb-1 block text-[11px] font-semibold text-slate-400">ElevenLabs API Key（ブラウザ内のみ保存）</label>
+              <input id="setting-el-key" type="password" placeholder="sk_..." class="w-full rounded-lg border border-slate-700 bg-navy-900 px-3 py-2 text-xs text-white placeholder-slate-600 focus:border-amber-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="mb-1 block text-[11px] font-semibold text-slate-400">Voice ID（例: カスタム訛りボイスID）</label>
+              <input id="setting-el-voice" type="text" placeholder="例: 21m00Tcm4TlvDq8ikWAM" class="w-full rounded-lg border border-slate-700 bg-navy-900 px-3 py-2 text-xs text-white placeholder-slate-600 focus:border-amber-500 focus:outline-none" />
+            </div>
+          </div>
+        </details>
+
+        <button id="btn-save-settings" type="button" class="w-full rounded-xl bg-amber-500 py-3 text-sm font-bold text-navy-950 shadow-lg shadow-amber-500/20 hover:bg-amber-400 active:scale-95">
+          設定を保存して閉じる
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 2: SCENARIO TEXT EDITOR
+       ===================================================================== -->
+  <div id="modal-edit" class="fixed inset-0 z-50 hidden items-end justify-center bg-black/75 backdrop-blur-sm sm:items-center">
+    <div class="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-t-3xl border border-slate-700/80 bg-navy-900 p-5 shadow-2xl sm:rounded-3xl">
+      <div class="mb-3 flex items-center justify-between">
+        <h3 class="text-base font-bold text-white">シナリオ編集（テキスト形式）</h3>
+        <button id="btn-close-edit" type="button" class="rounded-xl bg-slate-800 p-2 text-slate-400 hover:text-white">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <textarea id="edit-textarea" rows="13" class="w-full rounded-xl border border-slate-700 bg-navy-950 p-3 font-mono text-xs leading-relaxed text-slate-100 focus:border-amber-500 focus:outline-none"></textarea>
+      <div class="mt-3 flex gap-2.5">
+        <button id="btn-save-edit" type="button" class="flex-1 rounded-xl bg-emerald-500 py-3 text-sm font-bold text-navy-950 hover:bg-emerald-400 active:scale-95">変更を保存</button>
+        <button id="btn-cancel-edit" type="button" class="rounded-xl border border-slate-700 bg-slate-800 px-5 py-3 text-sm font-bold text-slate-300 hover:bg-slate-700 active:scale-95">キャンセル</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 3: CUSTOM CONFIRMATION DIALOG (Replaces window.confirm)
+       ===================================================================== -->
+  <div id="modal-confirm" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 px-4 backdrop-blur-sm">
+    <div class="w-full max-w-sm rounded-2xl border border-slate-700 bg-navy-900 p-5 shadow-2xl">
+      <h3 id="confirm-title" class="text-base font-bold text-white">確認</h3>
+      <p id="confirm-message" class="mt-2 text-xs leading-relaxed text-slate-300"></p>
+      <div class="mt-5 flex justify-end gap-2.5">
+        <button id="btn-confirm-cancel" type="button" class="rounded-xl border border-slate-700 bg-slate-800 px-4 py-2.5 text-xs font-bold text-slate-300 hover:bg-slate-700">キャンセル</button>
+        <button id="btn-confirm-ok" type="button" class="rounded-xl bg-rose-500 px-4 py-2.5 text-xs font-bold text-white hover:bg-rose-400">実行する</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       TOAST NOTIFICATION CONTAINER (Replaces window.alert)
+       ===================================================================== -->
+  <div id="toast-container" class="pointer-events-none fixed left-1/2 top-16 z-50 flex w-[92%] max-w-md -translate-x-1/2 flex-col gap-2"></div>
+
+  <!-- =====================================================================
+       APPLICATION JAVASCRIPT
+       ===================================================================== -->
+  <script>
+    'use strict';
+
+    /* =====================================================================
+       1. INITIAL PRESET DATA (5 Night-Shift Hotel Scenarios)
+       ===================================================================== */
+    const PRESET_SCENARIOS_TEXT = `===
+TITLE: レイトチェックイン（フライト遅延・深夜到着）
+TAG: 夜勤, チェックイン
+ACCENT: en-US
+IDIOMS: made it in | run through | get you settled in | all set | wind down
+G: Sorry we're so late. Our flight was delayed three hours.
+G_JA: 遅くなってすみません。飛行機が3時間遅れてしまって。
+S: No worries at all—I'm just glad you made it in safely. Let me quickly run through the basics and get you settled in as fast as possible.
+S_JA: 全くお気になさらず。無事にご到着されて何よりです。基本事項だけ手短にご案内して、すぐにお部屋でおくつろぎいただけるようにしますね。
+G: Thank you so much.
+G_JA: 本当にありがとう。
+S: Here are your keys. You're all set. Hope you can wind down and get some rest tonight.
+S_JA: こちらが鍵です。お手続きは以上です。今夜はゆっくりお疲れを癒やしてください。
+===
+TITLE: 深夜の騒音クレーム（隣室・廊下からの物音）
+TAG: 夜勤, クレーム
+ACCENT: en-US
+IDIOMS: bringing this to my attention | head up | keep it down | sorted out
+G: Excuse me, the people next door are being really loud. I can't sleep.
+G_JA: すみません、隣の部屋がすごくうるさくて眠れません。
+S: I'm very sorry about that, and thank you for bringing this to my attention. I'll head up right now to check and ask them to keep it down.
+S_JA: 大変申し訳ございません、お知らせいただきありがとうございます。ただいま私が上へ確認に向かい、お静かにしていただくようお願いしてまいります。
+G: Please do. It's 2:00 AM.
+G_JA: お願いしますよ。もう深夜2時なんです。
+S: I completely understand. I'll get this sorted out immediately—please call me right back if it continues.
+S_JA: おっしゃる通りです。すぐに対処いたしますので、もし続くようでしたらまたすぐにお電話ください。
+===
+TITLE: 深夜の設備トラブル（空調・備品不具合）
+TAG: 夜勤, 設備トラブル
+ACCENT: en-US
+IDIOMS: out of our control | work around | pass this along | make it up to you
+G: My room is freezing, and the thermostat won't turn up!
+G_JA: 部屋が凍えるくらい寒いのに、温度が上がらないんだ！
+S: I'm truly sorry for the discomfort. Since the AC is centrally controlled, adjusting individual temperatures is out of our control right now.
+S_JA: ご不快な思いをさせ大変申し訳ございません。空調が全館一括管理のため、ただいま個別の温度調整ができかねる仕様となっております。
+G: So I just have to freeze all night?
+G_JA: じゃあ一晩中凍えてろってこと？
+S: Not at all. Let's work around this tonight—I'll bring up a space heater and extra blankets right away. I'll also pass this along to the morning shift so we can look into moving your room tomorrow and make it up to you.
+S_JA: とんでもございません。今夜の代替策として、すぐに小型ヒーターと追加の毛布をお持ちします。また、明日のお部屋移動と埋め合わせの件も朝のシフトへ確実に引き継いでおきます。
+===
+TITLE: 酔客対応・深夜のルール違反（未登録者の入室）
+TAG: 夜勤, 酔客対応
+ACCENT: en-US
+IDIOMS: keep our voices down | goes against our policy | hands are tied | call it a night
+G: Come on, man, my buddy's just coming up for one drink!
+G_JA: 頼むよ兄ちゃん、ダチがちょっと1杯だけ部屋に寄るだけだって！
+S: I hear you, sir, and let's keep our voices down just a bit since other guests are sleeping. I wish I could help, but allowing unregistered guests upstairs goes against our policy.
+S_JA: お気持ちは分かります。ただ他のお客様がお休みですので、少しだけ声のトーンを落としましょう。力になりたいのですが、ご宿泊者様以外の客室フロアへの立ち入りは規約違反となってしまうのです。
+G: Just for ten minutes, nobody will know!
+G_JA: 10分だけだって、誰にもバレないよ！
+S: I'm afraid my hands are tied for security reasons. You're welcome to chat quietly here in the lobby, or maybe it's a good time to call it a night.
+S_JA: セキュリティ上、私どもではどうにも判断できかねるのです。ロビーでお静かにお話しいただくか、今夜はこのあたりでお開きにしていただけますと幸いです。
+===
+TITLE: 深夜のロックアウト（鍵の締め出し）
+TAG: 夜勤, フロント対応
+ACCENT: en-US
+IDIOMS: locked out | pull up | bear with me | take care of
+G: Oh no, I stepped out to the vending machine and got locked out of room 504!
+G_JA: しまった、自販機に出たら504号室から締め出されちゃった！
+S: Don't worry, it happens all the time! Let me pull up your reservation to verify your name—please bear with me for just a second.
+S_JA: ご安心ください、よくあることですよ！お名前確認のためご予約情報を呼び出しますので、少々お待ちください。
+G: It's John Smith. My phone and ID are inside.
+G_JA: ジョン・スミスです。スマホも身分証も部屋の中なんです。
+S: Got it, Mr. Smith. I'll issue a spare key and take care of this right away so you can get back to bed.
+S_JA: 確認いたしました、スミス様。すぐにお休みいただけるよう、スペアキーを発行して対応いたしますね。
+===`;
+
+    const STORAGE_KEYS = {
+      SCENARIOS: 'fd_rp_scenarios_v1',
+      SETTINGS: 'fd_rp_settings_v1',
+      SCORES: 'fd_rp_best_scores_v1',
+    };
+
+    const DEFAULT_SETTINGS = {
+      randomAccent: false,
+      accentFilter: 'all',
+      voiceURI: '',
+      rate: 1.0,
+      pitch: 1.0,
+      elEnabled: false,
+      elApiKey: '',
+      elVoiceId: '',
+      showGuestEn: true,
+      showGuestJa: true,
+      staffLevel: 1,
+    };
+
+    /* =====================================================================
+       2. SAFE STORAGE & UTILITY HELPERS
+       ===================================================================== */
+    const SafeStorage = {
+      get(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (err) {
+          console.warn('localStorage read failed:', err);
+          return fallback;
+        }
+      },
+      set(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+          return true;
+        } catch (err) {
+          console.warn('localStorage write failed:', err);
+          showToast('端末の保存領域に書き込めませんでした', 'error');
+          return false;
+        }
+      },
+    };
+
+    function uid() {
+      return 'sc_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const colorClass =
+        type === 'success'
+          ? 'border-emerald-500/50 bg-emerald-950/95 text-emerald-200'
+          : type === 'error'
+          ? 'border-rose-500/50 bg-rose-950/95 text-rose-200'
+          : 'border-amber-500/50 bg-navy-900/95 text-amber-200';
+      el.className = `pointer-events-auto rounded-xl border px-4 py-2.5 text-center text-xs font-bold shadow-xl backdrop-blur-md transition-all duration-300 ${colorClass}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(-6px)';
+        setTimeout(() => el.remove(), 300);
+      }, 2600);
+    }
+
+    function copyTextToClipboard(text) {
+      // Prioritize execCommand for broad iframe / mobile compatibility, fallback to Clipboard API
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        ta.style.top = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) return Promise.resolve(true);
+      } catch (e) {
+        // Fallback below
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text).then(() => true).catch(() => false);
+      }
+      return Promise.resolve(false);
+    }
+
+    // Custom confirmation modal (never uses window.confirm)
+    let confirmCallback = null;
+    function showConfirmModal(title, message, onConfirm, okLabel = '実行する') {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-message').textContent = message;
+      document.getElementById('btn-confirm-ok').textContent = okLabel;
+      confirmCallback = onConfirm;
+      const modal = document.getElementById('modal-confirm');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeConfirmModal() {
+      const modal = document.getElementById('modal-confirm');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      confirmCallback = null;
+    }
+
+    /* =====================================================================
+       3. TEXT PARSER & SERIALIZER (=== Format)
+       ===================================================================== */
+    function parseScenariosText(rawText) {
+      const blocks = String(rawText || '')
+        .split(/^===\s*$/m)
+        .map((b) => b.trim())
+        .filter(Boolean);
+
+      const parsed = [];
+      for (const block of blocks) {
+        const lines = block.split(/\r?\n/);
+        let title = '';
+        let tags = [];
+        let accent = 'en-US';
+        let idioms = [];
+        const turns = [];
+        let currentTurn = null;
+
+        const pushTurnIfReady = () => {
+          if (currentTurn && (currentTurn.guest || currentTurn.staff)) {
+            turns.push(currentTurn);
+          }
+          currentTurn = null;
+        };
+
+        for (const rawLine of lines) {
+          const line = rawLine.trim();
+          if (!line || line.startsWith('#')) continue;
+
+          const match = line.match(/^([A-Z_]+)\s*:\s*(.*)$/);
+          if (!match) continue;
+          const key = match[1];
+          const val = match[2].trim();
+
+          if (key === 'TITLE') {
+            title = val;
+          } else if (key === 'TAG' || key === 'TAGS') {
+            tags = val
+              .split(/[,、]/)
+              .map((t) => t.trim())
+              .filter(Boolean);
+          } else if (key === 'ACCENT') {
+            accent = val || 'en-US';
+          } else if (key === 'IDIOMS') {
+            idioms = val
+              .split('|')
+              .map((i) => i.trim())
+              .filter(Boolean);
+          } else if (key === 'G') {
+            if (currentTurn && (currentTurn.guest || currentTurn.staff)) {
+              pushTurnIfReady();
+            }
+            if (!currentTurn) {
+              currentTurn = { guest: '', guestJa: '', guestAudio: '', staff: '', staffJa: '', staffAudio: '' };
+            }
+            currentTurn.guest = val;
+          } else if (key === 'G_JA') {
+            if (!currentTurn) {
+              currentTurn = { guest: '', guestJa: '', guestAudio: '', staff: '', staffJa: '', staffAudio: '' };
+            }
+            currentTurn.guestJa = val;
+          } else if (key === 'G_AUDIO') {
+            if (!currentTurn) {
+              currentTurn = { guest: '', guestJa: '', guestAudio: '', staff: '', staffJa: '', staffAudio: '' };
+            }
+            currentTurn.guestAudio = val;
+          } else if (key === 'S') {
+            if (!currentTurn) {
+              currentTurn = { guest: '', guestJa: '', guestAudio: '', staff: '', staffJa: '', staffAudio: '' };
+            }
+            currentTurn.staff = val;
+          } else if (key === 'S_JA') {
+            if (!currentTurn) {
+              currentTurn = { guest: '', guestJa: '', guestAudio: '', staff: '', staffJa: '', staffAudio: '' };
+            }
+            currentTurn.staffJa = val;
+          } else if (key === 'S_AUDIO') {
+            if (!currentTurn) {
+              currentTurn = { guest: '', guestJa: '', guestAudio: '', staff: '', staffJa: '', staffAudio: '' };
+            }
+            currentTurn.staffAudio = val;
+          }
+        }
+        pushTurnIfReady();
+
+        if (turns.length > 0) {
+          parsed.push({
+            id: uid(),
+            title: title || '無題のシナリオ',
+            tags,
+            accent,
+            idioms,
+            turns,
+          });
+        }
+      }
+      return parsed;
+    }
+
+    function serializeScenario(sc) {
+      const lines = ['==='];
+      lines.push(`TITLE: ${sc.title}`);
+      if (sc.tags && sc.tags.length > 0) {
+        lines.push(`TAG: ${sc.tags.join(', ')}`);
+      }
+      if (sc.accent) {
+        lines.push(`ACCENT: ${sc.accent}`);
+      }
+      if (sc.idioms && sc.idioms.length > 0) {
+        lines.push(`IDIOMS: ${sc.idioms.join(' | ')}`);
+      }
+      for (const t of sc.turns) {
+        if (t.guest) lines.push(`G: ${t.guest}`);
+        if (t.guestJa) lines.push(`G_JA: ${t.guestJa}`);
+        if (t.guestAudio) lines.push(`G_AUDIO: ${t.guestAudio}`);
+        if (t.staff) lines.push(`S: ${t.staff}`);
+        if (t.staffJa) lines.push(`S_JA: ${t.staffJa}`);
+        if (t.staffAudio) lines.push(`S_AUDIO: ${t.staffAudio}`);
+      }
+      lines.push('===');
+      return lines.join('\n');
+    }
+
+    function serializeAllScenarios(list) {
+      return list.map(serializeScenario).join('\n\n');
+    }
+
+    /* =====================================================================
+       4. MODULAR AUDIO ENGINE (Custom MP3 -> ElevenLabs -> Web Speech API)
+       ===================================================================== */
+    class AudioEngine {
+      constructor() {
+        this.voices = [];
+        this.isPlaying = false;
+        this.currentAudio = null;
+        this.currentAbort = null;
+        this.currentRole = null; // 'guest' | 'staff' | 'word'
+        this.onStateChange = null;
+        this.playToken = 0;
+
+        this._initVoices();
+      }
+
+      _initVoices() {
+        if (!('speechSynthesis' in window)) return;
+        const load = () => {
+          const all = window.speechSynthesis.getVoices() || [];
+          this.voices = all.filter((v) => /^en[-_]/i.test(v.lang));
+          if (typeof this.onVoicesLoaded === 'function') {
+            this.onVoicesLoaded(this.voices);
+          }
+        };
+        load();
+        if (window.speechSynthesis.onvoiceschanged !== undefined) {
+          window.speechSynthesis.onvoiceschanged = load;
+        }
+        // Android Chrome sometimes loads voices asynchronously without firing immediately
+        setTimeout(load, 400);
+        setTimeout(load, 1200);
+      }
+
+      getFilteredVoices(filter = 'all') {
+        if (filter === 'all') return this.voices;
+        if (filter === 'en-OTHER') {
+          return this.voices.filter(
+            (v) => !['en-US', 'en-GB', 'en-AU', 'en-IN'].some((l) => v.lang.replace('_', '-').toLowerCase().startsWith(l.toLowerCase()))
+          );
+        }
+        return this.voices.filter((v) => v.lang.replace('_', '-').toLowerCase().startsWith(filter.toLowerCase()));
+      }
+
+      pickVoice({ preferredURI, accentHint, randomMode, accentFilter }) {
+        if (this.voices.length === 0) return null;
+
+        if (randomMode) {
+          const pool = this.getFilteredVoices(accentFilter);
+          const candidates = pool.length > 0 ? pool : this.voices;
+          return candidates[Math.floor(Math.random() * candidates.length)];
+        }
+
+        if (preferredURI) {
+          const exact = this.voices.find((v) => v.voiceURI === preferredURI);
+          if (exact) return exact;
+        }
+
+        if (accentHint) {
+          const normHint = accentHint.replace('_', '-').toLowerCase();
+          const byAccent = this.voices.find((v) => v.lang.replace('_', '-').toLowerCase().startsWith(normHint));
+          if (byAccent) return byAccent;
+        }
+
+        const usGoogle = this.voices.find((v) => /en[-_]US/i.test(v.lang) && /google/i.test(v.name));
+        return usGoogle || this.voices.find((v) => /en[-_]US/i.test(v.lang)) || this.voices[0];
+      }
+
+      _setPlaying(playing, role = null) {
+        this.isPlaying = playing;
+        this.currentRole = playing ? role : null;
+        if (typeof this.onStateChange === 'function') {
+          this.onStateChange(this.isPlaying, this.currentRole);
+        }
+      }
+
+      stop() {
+        this.playToken++;
+        if (this.currentAbort) {
+          try {
+            this.currentAbort.abort();
+          } catch (e) {}
+          this.currentAbort = null;
+        }
+        if (this.currentAudio) {
+          try {
+            this.currentAudio.pause();
+            this.currentAudio.currentTime = 0;
+          } catch (e) {}
+          this.currentAudio = null;
+        }
+        if ('speechSynthesis' in window) {
+          try {
+            window.speechSynthesis.cancel();
+          } catch (e) {}
+        }
+        this._setPlaying(false, null);
+      }
+
+      async play(text, options = {}) {
+        const {
+          audioUrl = '',
+          role = 'guest',
+          voice = null,
+          accentHint = 'en-US',
+          rate = 1.0,
+          pitch = 1.0,
+          elEnabled = false,
+          elApiKey = '',
+          elVoiceId = '',
+          useElevenLabs = false,
+        } = options;
+
+        this.stop();
+        const token = this.playToken;
+
+        // Priority 1: Custom MP3 / WAV URL attached to turn (G_AUDIO / S_AUDIO)
+        if (audioUrl) {
+          try {
+            await this._playHtmlAudio(audioUrl, role, token);
+            return;
+          } catch (err) {
+            console.warn('Custom audio failed, falling back to TTS:', err);
+            if (token !== this.playToken) return;
+          }
+        }
+
+        // Priority 2: Optional ElevenLabs API (for guest lines when configured)
+        if (useElevenLabs && elEnabled && elApiKey && elVoiceId) {
+          try {
+            await this._playElevenLabs(text, elApiKey, elVoiceId, role, token);
+            return;
+          } catch (err) {
+            console.warn('ElevenLabs failed, falling back to Web Speech API:', err);
+            if (token !== this.playToken) return;
+            showToast('ElevenLabs再生に失敗したため標準音声で再生します', 'info');
+          }
+        }
+
+        // Priority 3: Browser standard Web Speech API
+        this._playBrowserTTS(text, { voice, accentHint, rate, pitch, role, token });
+      }
+
+      _playHtmlAudio(url, role, token) {
+        return new Promise((resolve, reject) => {
+          const audio = new Audio(url);
+          this.currentAudio = audio;
+          this._setPlaying(true, role);
+
+          audio.onended = () => {
+            if (token === this.playToken) {
+              this.currentAudio = null;
+              this._setPlaying(false, null);
+            }
+            resolve();
+          };
+          audio.onerror = (e) => {
+            if (token === this.playToken) {
+              this.currentAudio = null;
+              this._setPlaying(false, null);
+            }
+            reject(e);
+          };
+
+          const playPromise = audio.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch((err) => {
+              if (token === this.playToken) {
+                this.currentAudio = null;
+                this._setPlaying(false, null);
+              }
+              reject(err);
+            });
+          }
+        });
+      }
+
+      async _playElevenLabs(text, apiKey, voiceId, role, token) {
+        const controller = new AbortController();
+        this.currentAbort = controller;
+        this._setPlaying(true, role);
+
+        const res = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(voiceId)}`, {
+          method: 'POST',
+          headers: {
+            'xi-api-key': apiKey,
+            'Content-Type': 'application/json',
+            Accept: 'audio/mpeg',
+          },
+          body: JSON.stringify({
+            text,
+            model_id: 'eleven_multilingual_v2',
+          }),
+          signal: controller.signal,
+        });
+
+        if (!res.ok) throw new Error('ElevenLabs HTTP ' + res.status);
+        const blob = await res.blob();
+        if (token !== this.playToken) return;
+
+        const objectUrl = URL.createObjectURL(blob);
+        try {
+          await this._playHtmlAudio(objectUrl, role, token);
+        } finally {
+          URL.revokeObjectURL(objectUrl);
+        }
+      }
+
+      _playBrowserTTS(text, { voice, accentHint, rate, pitch, role, token }) {
+        if (!('speechSynthesis' in window)) {
+          showToast('このブラウザは音声読み上げに対応していません', 'error');
+          return;
+        }
+        const utter = new SpeechSynthesisUtterance(text);
+        if (voice) {
+          utter.voice = voice;
+          utter.lang = voice.lang;
+        } else {
+          utter.lang = accentHint || 'en-US';
+        }
+        utter.rate = rate;
+        utter.pitch = pitch;
+
+        utter.onstart = () => {
+          if (token === this.playToken) this._setPlaying(true, role);
+        };
+        utter.onend = () => {
+          if (token === this.playToken) this._setPlaying(false, null);
+        };
+        utter.onerror = () => {
+          if (token === this.playToken) this._setPlaying(false, null);
+        };
+
+        this._setPlaying(true, role);
+        window.speechSynthesis.speak(utter);
+      }
+    }
+
+    /* =====================================================================
+       5. SPEECH EVALUATION & PRONUNCIATION DIFF ENGINE
+       ===================================================================== */
+    const CONTRACTIONS = {
+      "i'm": 'i am',
+      "i'll": 'i will',
+      "i've": 'i have',
+      "i'd": 'i would',
+      "you're": 'you are',
+      "you'll": 'you will',
+      "you've": 'you have',
+      "you'd": 'you would',
+      "we're": 'we are',
+      "we'll": 'we will',
+      "we've": 'we have',
+      "they're": 'they are',
+      "they'll": 'they will',
+      "he's": 'he is',
+      "she's": 'she is',
+      "it's": 'it is',
+      "that's": 'that is',
+      "there's": 'there is',
+      "what's": 'what is',
+      "let's": 'let us',
+      "don't": 'do not',
+      "doesn't": 'does not',
+      "didn't": 'did not',
+      "won't": 'will not',
+      "can't": 'cannot',
+      "couldn't": 'could not',
+      "wouldn't": 'would not',
+      "shouldn't": 'should not',
+      "isn't": 'is not',
+      "aren't": 'are not',
+      "wasn't": 'was not',
+      "weren't": 'were not',
+      "haven't": 'have not',
+      "hasn't": 'has not',
+      "gonna": 'going to',
+      "wanna": 'want to',
+    };
+
+    function expandWordToTokens(rawWord) {
+      let cleaned = rawWord
+        .toLowerCase()
+        .replace(/[’‘`]/g, "'")
+        .replace(/^[^a-z0-9']+|[^a-z0-9']+$/g, '');
+      if (!cleaned) return [];
+      if (CONTRACTIONS[cleaned]) {
+        return CONTRACTIONS[cleaned].split(' ');
+      }
+      // Handle hyphenated words or remaining punctuation
+      return cleaned
+        .replace(/'/g, '')
+        .split(/[^a-z0-9]+/)
+        .filter(Boolean);
+    }
+
+    function normalizePhrase(text) {
+      const rawWords = String(text || '')
+        .replace(/[—–\-]/g, ' ')
+        .split(/\s+/)
+        .filter(Boolean);
+      const tokens = [];
+      for (const w of rawWords) {
+        tokens.push(...expandWordToTokens(w));
+      }
+      return tokens;
+    }
+
+    /**
+     * Compute LCS (Longest Common Subsequence) matched indices in modelTokens
+     */
+    function computeLcsMatchedIndices(modelTokens, spokenTokens) {
+      const m = modelTokens.length;
+      const n = spokenTokens.length;
+      const dp = Array.from({ length: m + 1 }, () => new Uint16Array(n + 1));
+
+      for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+          if (modelTokens[i - 1] === spokenTokens[j - 1]) {
+            dp[i][j] = dp[i - 1][j - 1] + 1;
+          } else {
+            dp[i][j] = dp[i - 1][j] >= dp[i][j - 1] ? dp[i - 1][j] : dp[i][j - 1];
+          }
+        }
+      }
+
+      const matched = new Set();
+      let i = m;
+      let j = n;
+      while (i > 0 && j > 0) {
+        if (modelTokens[i - 1] === spokenTokens[j - 1]) {
+          matched.add(i - 1);
+          i--;
+          j--;
+        } else if (dp[i - 1][j] >= dp[i][j - 1]) {
+          i--;
+        } else {
+          j--;
+        }
+      }
+      return matched;
+    }
+
+    function evaluateSpeech(modelText, spokenText, turnIdioms) {
+      // Split model text into displayable chunks while splitting em-dash cleanly
+      const displayWords = String(modelText || '')
+        .replace(/—/g, ' — ')
+        .split(/\s+/)
+        .filter(Boolean);
+
+      const modelTokens = [];
+      const wordMappings = [];
+
+      for (const dw of displayWords) {
+        const toks = expandWordToTokens(dw);
+        const startIdx = modelTokens.length;
+        for (const t of toks) modelTokens.push(t);
+        wordMappings.push({
+          display: dw,
+          tokens: toks,
+          startIdx,
+          endIdx: modelTokens.length, // exclusive
+        });
+      }
+
+      const spokenTokens = normalizePhrase(spokenText);
+      const matchedTokenIndices = computeLcsMatchedIndices(modelTokens, spokenTokens);
+
+      const wordResults = wordMappings.map((wm) => {
+        if (wm.tokens.length === 0) {
+          // Punctuation-only chunk (like em-dash)
+          return { display: wm.display, matched: null, speakText: '' };
+        }
+        let hitCount = 0;
+        for (let k = wm.startIdx; k < wm.endIdx; k++) {
+          if (matchedTokenIndices.has(k)) hitCount++;
+        }
+        const isMatched = hitCount === wm.tokens.length;
+        const cleanSpeak = wm.display.replace(/[^a-zA-Z0-9'-]/g, '');
+        return {
+          display: wm.display,
+          matched: isMatched,
+          speakText: cleanSpeak || wm.display,
+        };
+      });
+
+      const score = modelTokens.length > 0 ? Math.round((matchedTokenIndices.size / modelTokens.length) * 100) : 0;
+
+      // Idiom matching against normalized spoken string (works even when surrounding words are paraphrased)
+      const spokenNormJoined = ` ${spokenTokens.join(' ')} `;
+      const idiomResults = (turnIdioms || []).map((idiom) => {
+        const idiomTokens = normalizePhrase(idiom);
+        const needle = ` ${idiomTokens.join(' ')} `;
+        const cleared = idiomTokens.length > 0 && spokenNormJoined.includes(needle);
+        return { idiom, cleared };
+      });
+
+      const missedWords = wordResults
+        .filter((w) => w.matched === false && w.speakText)
+        .map((w) => w.speakText);
+
+      return {
+        score,
+        wordResults,
+        idiomResults,
+        missedWords,
+        spokenText: spokenText.trim(),
+      };
+    }
+
+    function getIdiomsForTurn(staffText, allIdioms) {
+      if (!allIdioms || allIdioms.length === 0) return [];
+      const normStaff = ` ${normalizePhrase(staffText).join(' ')} `;
+      return allIdioms.filter((idiom) => {
+        const normIdiom = ` ${normalizePhrase(idiom).join(' ')} `;
+        return normIdiom.trim().length > 0 && normStaff.includes(normIdiom);
+      });
+    }
+
+    function highlightIdiomsHtml(text, idioms) {
+      let safe = escapeHtml(text);
+      if (!idioms || idioms.length === 0) return safe;
+      // Sort longest first to avoid nested partial replacements
+      const sorted = [...idioms].sort((a, b) => b.length - a.length);
+      for (const idiom of sorted) {
+        const esc = escapeHtml(idiom).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        if (!esc) continue;
+        const regex = new RegExp(`(${esc})`, 'gi');
+        safe = safe.replace(
+          regex,
+          '<mark class="rounded bg-amber-500/25 px-1 py-0.5 font-semibold text-amber-200">$1</mark>'
+        );
+      }
+      return safe;
+    }
+
+    /* =====================================================================
+       6. APP STATE & SPEECH RECOGNITION CONTROLLER
+       ===================================================================== */
+    const audioEngine = new AudioEngine();
+
+    let state = {
+      view: 'home', // 'home' | 'roleplay' | 'import'
+      scenarios: [],
+      settings: { ...DEFAULT_SETTINGS },
+      bestScores: {},
+      selectedTag: 'すべて',
+      searchQuery: '',
+      editingScenarioId: null,
+      // Active roleplay session state
+      session: null,
+    };
+
+    let recognition = null;
+    let isListening = false;
+    let finalTranscriptBuffer = '';
+    let latestInterimBuffer = '';
+    let bargeInTimer = null;
+
+    function loadInitialData() {
+      state.settings = { ...DEFAULT_SETTINGS, ...SafeStorage.get(STORAGE_KEYS.SETTINGS, {}) };
+      state.bestScores = SafeStorage.get(STORAGE_KEYS.SCORES, {});
+      const savedScenarios = SafeStorage.get(STORAGE_KEYS.SCENARIOS, null);
+      if (Array.isArray(savedScenarios) && savedScenarios.length > 0) {
+        state.scenarios = savedScenarios;
+      } else {
+        state.scenarios = parseScenariosText(PRESET_SCENARIOS_TEXT);
+        SafeStorage.set(STORAGE_KEYS.SCENARIOS, state.scenarios);
+      }
+    }
+
+    function saveScenarios() {
+      SafeStorage.set(STORAGE_KEYS.SCENARIOS, state.scenarios);
+    }
+
+    function saveSettings() {
+      SafeStorage.set(STORAGE_KEYS.SETTINGS, state.settings);
+    }
+
+    function saveBestScore(scenarioId, avgScore) {
+      const prev = state.bestScores[scenarioId];
+      const isNewBest = prev === undefined || avgScore > prev;
+      if (isNewBest) {
+        state.bestScores[scenarioId] = avgScore;
+        SafeStorage.set(STORAGE_KEYS.SCORES, state.bestScores);
+      }
+      return isNewBest;
+    }
+
+    /* =====================================================================
+       7. VIEW NAVIGATION & HOME RENDERING
+       ===================================================================== */
+    function switchView(viewName) {
+      audioEngine.stop();
+      stopRecognition(false);
+      state.view = viewName;
+
+      document.getElementById('view-home').classList.toggle('hidden', viewName !== 'home');
+      document.getElementById('view-roleplay').classList.toggle('hidden', viewName !== 'roleplay');
+      document.getElementById('view-import').classList.toggle('hidden', viewName !== 'import');
+
+      const showNav = viewName !== 'roleplay';
+      document.getElementById('bottom-nav').classList.toggle('hidden', !showNav);
+      document.getElementById('bottom-nav').classList.toggle('flex', showNav);
+
+      document.getElementById('roleplay-bottom-bar').classList.toggle('hidden', viewName !== 'roleplay');
+
+      // Update active nav styling
+      const navHome = document.getElementById('nav-home');
+      const navImport = document.getElementById('nav-import');
+      navHome.className = `flex flex-1 flex-col items-center gap-1 rounded-xl py-1.5 text-xs font-bold transition ${
+        viewName === 'home' ? 'text-amber-400' : 'text-slate-400 hover:text-slate-200'
+      }`;
+      navImport.className = `flex flex-1 flex-col items-center gap-1 rounded-xl py-1.5 text-xs font-bold transition ${
+        viewName === 'import' ? 'text-amber-400' : 'text-slate-400 hover:text-slate-200'
+      }`;
+
+      if (viewName === 'home') {
+        renderHome();
+      }
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function updateVoiceSummaryText() {
+      const el = document.getElementById('home-voice-summary');
+      if (state.settings.elEnabled && state.settings.elApiKey && state.settings.elVoiceId) {
+        el.textContent = '音声: ElevenLabs API モード';
+        return;
+      }
+      if (state.settings.randomAccent) {
+        el.textContent = `音声: ランダム訛り (${state.settings.rate.toFixed(2)}x)`;
+        return;
+      }
+      const v = audioEngine.pickVoice({
+        preferredURI: state.settings.voiceURI,
+        accentHint: 'en-US',
+        randomMode: false,
+        accentFilter: state.settings.accentFilter,
+      });
+      if (v) {
+        el.textContent = `音声: ${v.name.slice(0, 24)} (${v.lang})`;
+      } else {
+        el.textContent = `音声: 標準英語 (${state.settings.rate.toFixed(2)}x)`;
+      }
+    }
+
+    function renderHome() {
+      updateVoiceSummaryText();
+      document.getElementById('home-scenario-count').textContent = `${state.scenarios.length} シナリオ`;
+
+      // Collect unique tags
+      const tagSet = new Set(['すべて']);
+      for (const sc of state.scenarios) {
+        (sc.tags || []).forEach((t) => tagSet.add(t));
+      }
+      if (!tagSet.has(state.selectedTag)) state.selectedTag = 'すべて';
+
+      const tagBar = document.getElementById('tag-filter-bar');
+      tagBar.innerHTML = '';
+      tagSet.forEach((tag) => {
+        const btn = document.createElement('button');
+        const active = tag === state.selectedTag;
+        btn.type = 'button';
+        btn.textContent = tag;
+        btn.className = `shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-bold transition active:scale-95 ${
+          active
+            ? 'border-amber-400 bg-amber-500/20 text-amber-300'
+            : 'border-slate-800 bg-navy-900 text-slate-400 hover:border-slate-700 hover:text-slate-200'
+        }`;
+        btn.addEventListener('click', () => {
+          state.selectedTag = tag;
+          renderHome();
+        });
+        tagBar.appendChild(btn);
+      });
+
+      // Filter scenarios
+      const q = state.searchQuery.trim().toLowerCase();
+      const filtered = state.scenarios.filter((sc) => {
+        const matchTag = state.selectedTag === 'すべて' || (sc.tags || []).includes(state.selectedTag);
+        if (!matchTag) return false;
+        if (!q) return true;
+        const hay = [
+          sc.title,
+          ...(sc.tags || []),
+          ...(sc.idioms || []),
+          ...sc.turns.map((t) => t.guest + ' ' + t.staff),
+        ]
+          .join(' ')
+          .toLowerCase();
+        return hay.includes(q);
+      });
+
+      const listEl = document.getElementById('scenario-list');
+      listEl.innerHTML = '';
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="rounded-2xl border border-dashed border-slate-800 bg-navy-900/50 p-8 text-center">
+            <p class="text-sm font-bold text-slate-300">該当するシナリオがありません</p>
+            <p class="mt-1 text-xs text-slate-500">検索条件を変えるか、「テキスト取込・AI作成」から追加してください。</p>
+          </div>
+        `;
+        return;
+      }
+
+      for (const sc of filtered) {
+        const best = state.bestScores[sc.id];
+        const card = document.createElement('article');
+        card.className =
+          'rounded-2xl border border-slate-800 bg-navy-900 p-4 shadow-md transition hover:border-slate-700';
+
+        const tagsHtml = (sc.tags || [])
+          .map(
+            (t) =>
+              `<span class="rounded-md bg-slate-800 px-2 py-0.5 text-[10px] font-semibold text-slate-300">${escapeHtml(
+                t
+              )}</span>`
+          )
+          .join('');
+
+        const bestHtml =
+          best !== undefined
+            ? `<span class="rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-extrabold text-emerald-300">Best ${best}%</span>`
+            : `<span class="rounded-full border border-slate-700 bg-slate-800/80 px-2.5 py-0.5 text-[10px] font-semibold text-slate-400">未挑戦</span>`;
+
+        const idiomsPreview = (sc.idioms || [])
+          .slice(0, 4)
+          .map(
+            (id) =>
+              `<span class="rounded-md border border-amber-500/20 bg-amber-500/10 px-1.5 py-0.5 text-[10px] font-medium text-amber-200/90">${escapeHtml(
+                id
+              )}</span>`
+          )
+          .join('');
+
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <h3 class="text-sm font-bold leading-snug text-white sm:text-base">${escapeHtml(sc.title)}</h3>
+            <div class="shrink-0">${bestHtml}</div>
+          </div>
+
+          <div class="mt-2 flex flex-wrap items-center gap-1.5">
+            ${tagsHtml}
+            <span class="rounded-md bg-navy-950 px-2 py-0.5 text-[10px] font-semibold text-sky-300">${sc.turns.length} ターン</span>
+            <span class="rounded-md bg-navy-950 px-2 py-0.5 text-[10px] font-semibold text-amber-300">${(sc.idioms || []).length} 表現</span>
+          </div>
+
+          ${idiomsPreview ? `<div class="mt-2.5 flex flex-wrap gap-1">${idiomsPreview}</div>` : ''}
+
+          <div class="mt-3.5 flex items-center gap-2">
+            <button type="button" data-action="start" class="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-amber-500 py-2.5 text-xs font-extrabold text-navy-950 shadow-md shadow-amber-500/20 transition hover:bg-amber-400 active:scale-95">
+              <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              <span>ロールプレイ開始</span>
+            </button>
+            <button type="button" data-action="edit" class="rounded-xl border border-slate-700 bg-slate-800 px-3 py-2.5 text-xs font-bold text-slate-200 transition hover:border-amber-500/50 hover:text-amber-300 active:scale-95">
+              編集
+            </button>
+            <button type="button" data-action="delete" class="rounded-xl border border-slate-800 bg-navy-950 px-3 py-2.5 text-xs font-bold text-rose-400 transition hover:border-rose-500/40 hover:bg-rose-500/10 active:scale-95">
+              削除
+            </button>
+          </div>
+        `;
+
+        card.querySelector('[data-action="start"]').addEventListener('click', () => startRoleplay(sc.id));
+        card.querySelector('[data-action="edit"]').addEventListener('click', () => openEditModal(sc.id));
+        card.querySelector('[data-action="delete"]').addEventListener('click', () => confirmDeleteScenario(sc.id));
+
+        listEl.appendChild(card);
+      }
+    }
+
+    /* =====================================================================
+       8. ROLEPLAY SESSION ENGINE
+       ===================================================================== */
+    function startRoleplay(scenarioId) {
+      const sc = state.scenarios.find((s) => s.id === scenarioId);
+      if (!sc || sc.turns.length === 0) {
+        showToast('このシナリオには会話データがありません', 'error');
+        return;
+      }
+
+      // Pick session voice (supports random accent mode)
+      const sessionVoice = audioEngine.pickVoice({
+        preferredURI: state.settings.voiceURI,
+        accentHint: sc.accent || 'en-US',
+        randomMode: state.settings.randomAccent,
+        accentFilter: state.settings.accentFilter,
+      });
+
+      state.session = {
+        scenario: sc,
+        turnIndex: 0,
+        sessionVoice,
+        peekRevealed: false,
+        turnRecords: sc.turns.map(() => ({
+          bestScore: null,
+          lastEval: null,
+          clearedIdioms: new Set(),
+          missedWords: new Set(),
+        })),
+      };
+
+      switchView('roleplay');
+      document.getElementById('rp-active-container').classList.remove('hidden');
+      document.getElementById('rp-summary-container').classList.add('hidden');
+      document.getElementById('roleplay-bottom-bar').classList.remove('hidden');
+
+      renderRoleplayTurn(true); // User click gesture unlocks auto-play immediately!
+    }
+
+    function renderRoleplayTurn(autoPlayGuest = false) {
+      const sess = state.session;
+      if (!sess) return;
+      const sc = sess.scenario;
+      const turn = sc.turns[sess.turnIndex];
+      const rec = sess.turnRecords[sess.turnIndex];
+
+      // Header & progress
+      document.getElementById('rp-title').textContent = sc.title;
+      document.getElementById('rp-progress-text').textContent = `Turn ${sess.turnIndex + 1} / ${sc.turns.length}`;
+      const pct = ((sess.turnIndex + 1) / sc.turns.length) * 100;
+      document.getElementById('rp-progress-bar').style.width = `${pct}%`;
+
+      const accentLabel = sess.sessionVoice ? sess.sessionVoice.lang : sc.accent || 'en-US';
+      document.getElementById('rp-accent-badge').textContent = accentLabel;
+
+      // Difficulty buttons
+      document.querySelectorAll('.rp-level-btn').forEach((btn) => {
+        const lvl = Number(btn.dataset.level);
+        const active = lvl === state.settings.staffLevel;
+        btn.className = `rp-level-btn rounded-lg py-2 text-xs font-bold transition ${
+          active
+            ? 'bg-amber-500 text-navy-950 shadow'
+            : 'text-slate-400 hover:bg-slate-800 hover:text-slate-200'
+        }`;
+      });
+
+      // Guest card subtitles
+      const showEn = state.settings.showGuestEn;
+      const showJa = state.settings.showGuestJa;
+      const enBtn = document.getElementById('btn-toggle-guest-en');
+      const jaBtn = document.getElementById('btn-toggle-guest-ja');
+      enBtn.className = `rounded-lg border px-2 py-1 text-[11px] font-semibold transition ${
+        showEn ? 'border-sky-500/50 bg-sky-500/20 text-sky-200' : 'border-slate-700 bg-slate-800 text-slate-400'
+      }`;
+      jaBtn.className = `rounded-lg border px-2 py-1 text-[11px] font-semibold transition ${
+        showJa ? 'border-sky-500/50 bg-sky-500/20 text-sky-200' : 'border-slate-700 bg-slate-800 text-slate-400'
+      }`;
+
+      const guestEnEl = document.getElementById('rp-guest-en');
+      const guestHiddenMsg = document.getElementById('rp-guest-en-hidden-msg');
+      const guestJaEl = document.getElementById('rp-guest-ja');
+
+      guestEnEl.textContent = turn.guest || '';
+      guestEnEl.classList.toggle('hidden', !showEn);
+      guestHiddenMsg.classList.toggle('hidden', showEn);
+
+      guestJaEl.textContent = turn.guestJa || '';
+      guestJaEl.classList.toggle('hidden', !showJa || !turn.guestJa);
+
+      // Staff prompt card according to Lv1 / Lv2 / Lv3
+      const turnIdioms = getIdiomsForTurn(turn.staff, sc.idioms);
+      const lvl = state.settings.staffLevel;
+      const peek = sess.peekRevealed;
+
+      const staffEnBox = document.getElementById('rp-staff-en-box');
+      const staffEnEl = document.getElementById('rp-staff-en');
+      const staffJaEl = document.getElementById('rp-staff-ja');
+      const idiomsWrap = document.getElementById('rp-turn-idioms-wrap');
+      const blindPh = document.getElementById('rp-blind-placeholder');
+      const peekBtn = document.getElementById('btn-peek-staff');
+
+      staffEnEl.innerHTML = highlightIdiomsHtml(turn.staff || '', turnIdioms);
+      staffJaEl.textContent = turn.staffJa || '';
+
+      idiomsWrap.innerHTML = '';
+      if (turnIdioms.length > 0) {
+        const label = document.createElement('span');
+        label.className = 'text-[10px] font-bold uppercase text-amber-400/90 mr-1';
+        label.textContent = '狙いの表現:';
+        idiomsWrap.appendChild(label);
+        turnIdioms.forEach((id) => {
+          const chip = document.createElement('span');
+          chip.className =
+            'rounded-lg border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[11px] font-bold text-amber-200';
+          chip.textContent = id;
+          idiomsWrap.appendChild(chip);
+        });
+      }
+
+      if (lvl === 1) {
+        peekBtn.classList.add('hidden');
+        staffEnBox.classList.remove('hidden');
+        idiomsWrap.classList.toggle('hidden', turnIdioms.length === 0);
+        staffJaEl.classList.toggle('hidden', !turn.staffJa);
+        blindPh.classList.add('hidden');
+      } else if (lvl === 2) {
+        peekBtn.classList.remove('hidden');
+        peekBtn.textContent = peek ? '英語を隠す' : '英語をチラ見';
+        staffEnBox.classList.toggle('hidden', !peek);
+        idiomsWrap.classList.toggle('hidden', turnIdioms.length === 0);
+        staffJaEl.classList.toggle('hidden', !turn.staffJa);
+        blindPh.classList.add('hidden');
+      } else {
+        peekBtn.classList.remove('hidden');
+        peekBtn.textContent = peek ? 'ヒントを隠す' : 'チラ見';
+        staffEnBox.classList.toggle('hidden', !peek);
+        idiomsWrap.classList.toggle('hidden', !peek || turnIdioms.length === 0);
+        staffJaEl.classList.toggle('hidden', !peek || !turn.staffJa);
+        blindPh.classList.toggle('hidden', peek);
+      }
+
+      // Next button label
+      const isLast = sess.turnIndex === sc.turns.length - 1;
+      document.getElementById('next-btn-label').textContent = isLast ? '結果を見る' : '完了して次へ';
+
+      // Clear manual input
+      document.getElementById('rp-manual-input').value = '';
+
+      // Restore previous evaluation if user already attempted this turn
+      renderEvaluationResult(rec.lastEval, rec.bestScore);
+
+      if (autoPlayGuest && turn.guest) {
+        playCurrentGuestLine();
+      }
+    }
+
+    function playCurrentGuestLine() {
+      const sess = state.session;
+      if (!sess) return;
+      const turn = sess.scenario.turns[sess.turnIndex];
+      if (!turn || !turn.guest) return;
+
+      stopRecognition(false);
+
+      audioEngine.play(turn.guest, {
+        audioUrl: turn.guestAudio || '',
+        role: 'guest',
+        voice: sess.sessionVoice,
+        accentHint: sess.scenario.accent || 'en-US',
+        rate: state.settings.rate,
+        pitch: state.settings.pitch,
+        elEnabled: state.settings.elEnabled,
+        elApiKey: state.settings.elApiKey,
+        elVoiceId: state.settings.elVoiceId,
+        useElevenLabs: true,
+      });
+    }
+
+    function playCurrentModelLine() {
+      const sess = state.session;
+      if (!sess) return;
+      const turn = sess.scenario.turns[sess.turnIndex];
+      if (!turn || !turn.staff) return;
+
+      stopRecognition(false);
+
+      const modelVoice = audioEngine.pickVoice({
+        preferredURI: state.settings.voiceURI,
+        accentHint: 'en-US',
+        randomMode: false,
+        accentFilter: 'en-US',
+      });
+
+      audioEngine.play(turn.staff, {
+        audioUrl: turn.staffAudio || '',
+        role: 'staff',
+        voice: modelVoice,
+        accentHint: 'en-US',
+        rate: state.settings.rate,
+        pitch: 1.0,
+        useElevenLabs: false,
+      });
+    }
+
+    function speakSingleWord(word) {
+      if (!word) return;
+      stopRecognition(false);
+      const v = audioEngine.pickVoice({
+        preferredURI: state.settings.voiceURI,
+        accentHint: 'en-US',
+        randomMode: false,
+        accentFilter: 'en-US',
+      });
+      audioEngine.play(word, {
+        role: 'word',
+        voice: v,
+        accentHint: 'en-US',
+        rate: Math.max(0.75, state.settings.rate - 0.1),
+        pitch: 1.0,
+        useElevenLabs: false,
+      });
+    }
+
+    // Update UI indicators whenever audio starts or stops (including Barge-In badge!)
+    audioEngine.onStateChange = (playing, role) => {
+      const wave = document.getElementById('guest-speaking-indicator');
+      const bargeBadge = document.getElementById('barge-in-badge');
+      const guestCard = document.getElementById('guest-card');
+
+      const guestSpeaking = playing && role === 'guest';
+      wave.classList.toggle('hidden', !guestSpeaking);
+      wave.classList.toggle('flex', guestSpeaking);
+
+      if (guestSpeaking && !isListening) {
+        bargeBadge.classList.remove('hidden');
+        guestCard.classList.add('border-amber-400/60');
+      } else {
+        bargeBadge.classList.add('hidden');
+        guestCard.classList.remove('border-amber-400/60');
+      }
+    };
+
+    /* =====================================================================
+       9. MICROPHONE RECOGNITION & FORCED INTERVENTION (BARGE-IN)
+       ===================================================================== */
+    function updateMicButtonUI() {
+      const btn = document.getElementById('btn-mic-action');
+      const label = document.getElementById('mic-btn-label');
+      const pulse = document.getElementById('mic-pulse-ring');
+      const status = document.getElementById('rp-mic-status');
+      const liveBox = document.getElementById('rp-live-box');
+      const bargeBadge = document.getElementById('barge-in-badge');
+
+      if (isListening) {
+        btn.className =
+          'relative flex flex-1 items-center justify-center gap-2.5 rounded-2xl bg-rose-500 px-4 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-rose-500/30 transition active:scale-[0.98]';
+        label.textContent = '録音中...（タップで確定）';
+        pulse.classList.remove('hidden');
+        bargeBadge.classList.add('hidden');
+        status.textContent = 'マイク録音中';
+        status.className = 'text-xs font-bold text-rose-400';
+        liveBox.classList.remove('hidden');
+      } else {
+        btn.className =
+          'relative flex flex-1 items-center justify-center gap-2.5 rounded-2xl bg-amber-500 px-4 py-3.5 text-sm font-extrabold text-navy-950 shadow-lg shadow-amber-500/25 transition hover:bg-amber-400 active:scale-[0.98]';
+        label.textContent = 'マイクで返答';
+        pulse.classList.add('hidden');
+        status.textContent = '待機中';
+        status.className = 'text-xs font-semibold text-slate-400';
+        liveBox.classList.add('hidden');
+      }
+    }
+
+    function handleMicButtonTap() {
+      if (isListening) {
+        stopRecognition(true);
+        return;
+      }
+
+      const SpeechRecognitionClass = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognitionClass) {
+        showToast('このブラウザはマイク音声認識に非対応です。下のテキスト入力をお使いください', 'error');
+        return;
+      }
+
+      // CRITICAL BARGE-IN LOGIC:
+      // If guest or model audio is playing, immediately cut audio and wait ~120ms
+      // so Android Chrome releases audio focus before opening the microphone.
+      const wasPlaying = audioEngine.isPlaying;
+      if (wasPlaying) {
+        audioEngine.stop();
+        if (bargeInTimer) clearTimeout(bargeInTimer);
+        bargeInTimer = setTimeout(() => {
+          bargeInTimer = null;
+          startRecognitionInstance(SpeechRecognitionClass);
+        }, 120);
+      } else {
+        startRecognitionInstance(SpeechRecognitionClass);
+      }
+    }
+
+    function startRecognitionInstance(SpeechRecognitionClass) {
+      try {
+        recognition = new SpeechRecognitionClass();
+        recognition.lang = 'en-US';
+        recognition.interimResults = true;
+        recognition.continuous = false;
+        recognition.maxAlternatives = 1;
+
+        finalTranscriptBuffer = '';
+        latestInterimBuffer = '';
+        document.getElementById('rp-live-transcript').textContent = 'お話しください...';
+
+        recognition.onstart = () => {
+          isListening = true;
+          updateMicButtonUI();
+        };
+
+        recognition.onresult = (event) => {
+          let interim = '';
+          let finalStr = '';
+          for (let i = 0; i < event.results.length; i++) {
+            const res = event.results[i];
+            if (res.isFinal) {
+              finalStr += res[0].transcript + ' ';
+            } else {
+              interim += res[0].transcript;
+            }
+          }
+          finalTranscriptBuffer = finalStr.trim();
+          latestInterimBuffer = interim.trim();
+          const display = (finalTranscriptBuffer + ' ' + latestInterimBuffer).trim();
+          document.getElementById('rp-live-transcript').textContent = display || '聞き取り中...';
+        };
+
+        recognition.onerror = (event) => {
+          console.warn('SpeechRecognition error:', event.error);
+          if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+            showToast('マイク権限が許可されていません（HTTPS環境・ブラウザ設定を確認してください）', 'error');
+          } else if (event.error === 'no-speech') {
+            showToast('音声が検出されませんでした。もう一度お試しください', 'info');
+          } else if (event.error !== 'aborted') {
+            showToast(`認識エラー: ${event.error}`, 'error');
+          }
+          isListening = false;
+          updateMicButtonUI();
+        };
+
+        recognition.onend = () => {
+          const wasActive = isListening;
+          isListening = false;
+          updateMicButtonUI();
+
+          const combined = (finalTranscriptBuffer + ' ' + latestInterimBuffer).trim();
+          if (wasActive && combined) {
+            processUserResponse(combined);
+          }
+        };
+
+        recognition.start();
+      } catch (err) {
+        console.error('Failed to start recognition:', err);
+        isListening = false;
+        updateMicButtonUI();
+        showToast('マイクの起動に失敗しました', 'error');
+      }
+    }
+
+    function stopRecognition(triggerScoring = true) {
+      if (bargeInTimer) {
+        clearTimeout(bargeInTimer);
+        bargeInTimer = null;
+      }
+      if (!recognition) {
+        isListening = false;
+        updateMicButtonUI();
+        return;
+      }
+      try {
+        if (triggerScoring) {
+          recognition.stop();
+        } else {
+          isListening = false;
+          recognition.abort();
+          updateMicButtonUI();
+        }
+      } catch (e) {
+        isListening = false;
+        updateMicButtonUI();
+      }
+    }
+
+    function processUserResponse(spokenText) {
+      const sess = state.session;
+      if (!sess) return;
+      const sc = sess.scenario;
+      const turn = sc.turns[sess.turnIndex];
+      const rec = sess.turnRecords[sess.turnIndex];
+
+      const turnIdioms = getIdiomsForTurn(turn.staff, sc.idioms);
+      const idiomsToCheck = turnIdioms.length > 0 ? turnIdioms : sc.idioms || [];
+      const result = evaluateSpeech(turn.staff, spokenText, idiomsToCheck);
+
+      rec.lastEval = result;
+      if (rec.bestScore === null || result.score > rec.bestScore) {
+        rec.bestScore = result.score;
+      }
+      result.idiomResults.forEach((ir) => {
+        if (ir.cleared) rec.clearedIdioms.add(ir.idiom);
+      });
+      result.missedWords.forEach((mw) => rec.missedWords.add(mw));
+
+      renderEvaluationResult(result, rec.bestScore);
+    }
+
+    function renderEvaluationResult(result, bestScore) {
+      const box = document.getElementById('rp-result-box');
+      if (!result) {
+        box.classList.add('hidden');
+        return;
+      }
+      box.classList.remove('hidden');
+
+      const scoreNum = document.getElementById('rp-score-num');
+      const scoreBar = document.getElementById('rp-score-bar');
+      const scoreComment = document.getElementById('rp-score-comment');
+      const bestEl = document.getElementById('rp-best-turn-score');
+
+      scoreNum.textContent = `${result.score}%`;
+      scoreBar.style.width = `${result.score}%`;
+
+      if (result.score >= 85) {
+        scoreNum.className = 'text-2xl font-extrabold text-emerald-400';
+        scoreBar.className = 'h-full rounded-full bg-emerald-400 transition-all duration-500';
+        scoreComment.textContent = 'Excellent! ネイティブに通じる精度です';
+      } else if (result.score >= 60) {
+        scoreNum.className = 'text-2xl font-extrabold text-amber-400';
+        scoreBar.className = 'h-full rounded-full bg-amber-400 transition-all duration-500';
+        scoreComment.textContent = 'Good! 赤い単語を修正すると完璧です';
+      } else {
+        scoreNum.className = 'text-2xl font-extrabold text-rose-400';
+        scoreBar.className = 'h-full rounded-full bg-rose-400 transition-all duration-500';
+        scoreComment.textContent = 'お手本を聞いてもう一度トライ！';
+      }
+
+      bestEl.textContent = bestScore !== null ? `(Best: ${bestScore}%)` : '';
+
+      // Word-by-word clickable pronunciation diff
+      const diffEl = document.getElementById('rp-word-diff');
+      diffEl.innerHTML = '';
+      result.wordResults.forEach((wr) => {
+        if (wr.matched === null) {
+          const sp = document.createElement('span');
+          sp.className = 'text-slate-500';
+          sp.textContent = wr.display;
+          diffEl.appendChild(sp);
+          return;
+        }
+        if (wr.matched) {
+          const sp = document.createElement('span');
+          sp.className = 'rounded-md bg-emerald-500/15 px-1.5 py-0.5 font-semibold text-emerald-300';
+          sp.textContent = wr.display;
+          diffEl.appendChild(sp);
+        } else {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.title = 'タップしてこの単語の発音を聞く';
+          btn.className =
+            'rounded-md border border-rose-500/40 bg-rose-500/15 px-1.5 py-0.5 font-bold text-rose-300 underline decoration-rose-400/60 decoration-dotted underline-offset-2 transition hover:bg-rose-500/30 active:scale-95';
+          btn.textContent = wr.display;
+          btn.addEventListener('click', () => speakSingleWord(wr.speakText));
+          diffEl.appendChild(btn);
+        }
+      });
+
+      // Idiom Check
+      const idiomSec = document.getElementById('rp-idiom-eval-section');
+      const idiomList = document.getElementById('rp-idiom-eval-list');
+      idiomList.innerHTML = '';
+      if (result.idiomResults && result.idiomResults.length > 0) {
+        idiomSec.classList.remove('hidden');
+        result.idiomResults.forEach((ir) => {
+          const chip = document.createElement('span');
+          chip.className = ir.cleared
+            ? 'inline-flex items-center gap-1 rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-1 text-xs font-bold text-emerald-300'
+            : 'inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800/80 px-2.5 py-1 text-xs font-semibold text-slate-400';
+          chip.innerHTML = ir.cleared
+            ? `<span>✓</span><span>${escapeHtml(ir.idiom)}</span>`
+            : `<span>○</span><span>${escapeHtml(ir.idiom)}</span>`;
+          idiomList.appendChild(chip);
+        });
+      } else {
+        idiomSec.classList.add('hidden');
+      }
+
+      document.getElementById('rp-you-said').textContent = result.spokenText || '(なし)';
+    }
+
+    function advanceTurnOrFinish() {
+      const sess = state.session;
+      if (!sess) return;
+      audioEngine.stop();
+      stopRecognition(false);
+
+      if (sess.turnIndex < sess.scenario.turns.length - 1) {
+        sess.turnIndex++;
+        sess.peekRevealed = false;
+        renderRoleplayTurn(true); // User tap triggers next guest line autoplay
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        showSessionSummary();
+      }
+    }
+
+    function showSessionSummary() {
+      const sess = state.session;
+      if (!sess) return;
+      const sc = sess.scenario;
+
+      document.getElementById('rp-active-container').classList.add('hidden');
+      document.getElementById('roleplay-bottom-bar').classList.add('hidden');
+      document.getElementById('rp-summary-container').classList.remove('hidden');
+
+      const scores = sess.turnRecords.map((r) => (r.bestScore !== null ? r.bestScore : 0));
+      const avg = scores.length > 0 ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : 0;
+      const isNewBest = saveBestScore(sc.id, avg);
+
+      document.getElementById('summary-title').textContent = sc.title;
+      const avgEl = document.getElementById('summary-avg-score');
+      avgEl.textContent = `${avg}%`;
+      avgEl.className =
+        avg >= 80
+          ? 'mt-1 text-4xl font-extrabold text-emerald-400'
+          : avg >= 50
+          ? 'mt-1 text-4xl font-extrabold text-amber-400'
+          : 'mt-1 text-4xl font-extrabold text-rose-400';
+      document.getElementById('summary-record-badge').classList.toggle('hidden', !isNewBest);
+
+      // Aggregate cleared idioms
+      const clearedAll = new Set();
+      const missedAll = new Set();
+      sess.turnRecords.forEach((r) => {
+        r.clearedIdioms.forEach((i) => clearedAll.add(i));
+        r.missedWords.forEach((w) => missedAll.add(w));
+      });
+
+      const sumIdioms = document.getElementById('summary-idioms');
+      sumIdioms.innerHTML = '';
+      if ((sc.idioms || []).length === 0) {
+        sumIdioms.innerHTML = '<span class="text-xs text-slate-500">登録された慣用表現はありません</span>';
+      } else {
+        sc.idioms.forEach((id) => {
+          const ok = clearedAll.has(id);
+          const chip = document.createElement('span');
+          chip.className = ok
+            ? 'rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-1 text-xs font-bold text-emerald-300'
+            : 'rounded-lg border border-rose-500/30 bg-rose-500/10 px-2.5 py-1 text-xs font-semibold text-rose-300';
+          chip.textContent = (ok ? '✓ ' : '✗ ') + id;
+          sumIdioms.appendChild(chip);
+        });
+      }
+
+      const sumMissed = document.getElementById('summary-missed-words');
+      sumMissed.innerHTML = '';
+      if (missedAll.size === 0) {
+        sumMissed.innerHTML =
+          '<span class="text-xs font-semibold text-emerald-400">引っかかった単語はありません。素晴らしい発音です！</span>';
+      } else {
+        missedAll.forEach((w) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className =
+            'rounded-lg border border-rose-500/40 bg-rose-500/15 px-2.5 py-1 text-xs font-bold text-rose-200 transition hover:bg-rose-500/30 active:scale-95';
+          btn.textContent = `🔊 ${w}`;
+          btn.addEventListener('click', () => speakSingleWord(w));
+          sumMissed.appendChild(btn);
+        });
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* =====================================================================
+       10. EDIT, DELETE, IMPORT, EXPORT & AI PROMPT
+       ===================================================================== */
+    function openEditModal(scenarioId) {
+      const sc = state.scenarios.find((s) => s.id === scenarioId);
+      if (!sc) return;
+      state.editingScenarioId = scenarioId;
+      document.getElementById('edit-textarea').value = serializeScenario(sc);
+      const modal = document.getElementById('modal-edit');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeEditModal() {
+      const modal = document.getElementById('modal-edit');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      state.editingScenarioId = null;
+    }
+
+    function saveEditedScenario() {
+      const text = document.getElementById('edit-textarea').value;
+      const parsed = parseScenariosText(text);
+      if (parsed.length === 0) {
+        showToast('有効な会話データ（G: / S:）が見つかりません', 'error');
+        return;
+      }
+      const idx = state.scenarios.findIndex((s) => s.id === state.editingScenarioId);
+      if (idx === -1) return;
+
+      const updated = parsed[0];
+      updated.id = state.editingScenarioId; // Preserve ID & best score
+      state.scenarios[idx] = updated;
+      saveScenarios();
+      closeEditModal();
+      renderHome();
+      showToast('シナリオを更新しました', 'success');
+    }
+
+    function confirmDeleteScenario(scenarioId) {
+      const sc = state.scenarios.find((s) => s.id === scenarioId);
+      if (!sc) return;
+      showConfirmModal(
+        'シナリオを削除しますか？',
+        `「${sc.title}」を削除します。この操作は元に戻せません。`,
+        () => {
+          state.scenarios = state.scenarios.filter((s) => s.id !== scenarioId);
+          delete state.bestScores[scenarioId];
+          saveScenarios();
+          SafeStorage.set(STORAGE_KEYS.SCORES, state.bestScores);
+          renderHome();
+          showToast('シナリオを削除しました', 'info');
+        },
+        '削除する'
+      );
+    }
+
+    function buildAiPrompt(themeText) {
+      const theme = themeText.trim() || '（ここに想定テーマを入力：例 チェックアウト時の会計トラブル、深夜のタクシー手配など）';
+      return `ホテルのフロント接客英語のロールプレイ教材を作成してください。
+
+【想定テーマ】
+${theme}
+
+【条件】
+・実践的で自然なネイティブの慣用表現・句動詞を各シナリオに3〜5個組み込んでください。
+・3〜5個のシチュエーションを作成し、各シナリオは2〜3往復（G→Sを2〜3セット）の短い会話にしてください。
+・アプリへそのまま貼り付けて取り込むため、余計な説明やマークダウン記号は入れず、必ず下記の厳密なフォーマット（===区切り）だけで出力してください。
+
+===
+TITLE: シナリオタイトル（日本語）
+TAG: タグ1, タグ2
+ACCENT: en-US
+IDIOMS: 慣用表現1 | 慣用表現2 | 慣用表現3
+G: Guest English line 1
+G_JA: ゲストの日本語訳1
+S: Staff English line 1
+S_JA: スタッフの日本語訳1
+G: Guest English line 2
+G_JA: ゲストの日本語訳2
+S: Staff English line 2
+S_JA: スタッフの日本語訳2
+===`;
+    }
+
+    /* =====================================================================
+       11. SETTINGS MODAL MANAGEMENT
+       ===================================================================== */
+    function populateVoiceDropdown() {
+      const select = document.getElementById('setting-voice-select');
+      const filter = document.getElementById('setting-accent-filter').value;
+      const voices = audioEngine.getFilteredVoices(filter);
+
+      select.innerHTML = '';
+      if (voices.length === 0) {
+        const opt = document.createElement('option');
+        opt.value = '';
+        opt.textContent = 'ブラウザのデフォルト英語音声を使用';
+        select.appendChild(opt);
+        return;
+      }
+
+      const autoOpt = document.createElement('option');
+      autoOpt.value = '';
+      autoOpt.textContent = '自動選択（シナリオのACCENT優先）';
+      select.appendChild(autoOpt);
+
+      voices.forEach((v) => {
+        const opt = document.createElement('option');
+        opt.value = v.voiceURI;
+        opt.textContent = `${v.name} (${v.lang})`;
+        if (v.voiceURI === state.settings.voiceURI) {
+          opt.selected = true;
+        }
+        select.appendChild(opt);
+      });
+    }
+
+    function openSettingsModal() {
+      document.getElementById('setting-random-accent').checked = !!state.settings.randomAccent;
+      document.getElementById('setting-accent-filter').value = state.settings.accentFilter || 'all';
+      populateVoiceDropdown();
+
+      document.getElementById('setting-rate').value = state.settings.rate;
+      document.getElementById('setting-rate-val').textContent = `${Number(state.settings.rate).toFixed(2)}x`;
+      document.getElementById('setting-pitch').value = state.settings.pitch;
+      document.getElementById('setting-pitch-val').textContent = Number(state.settings.pitch).toFixed(2);
+
+      document.getElementById('setting-el-enabled').checked = !!state.settings.elEnabled;
+      document.getElementById('setting-el-key').value = state.settings.elApiKey || '';
+      document.getElementById('setting-el-voice').value = state.settings.elVoiceId || '';
+
+      const modal = document.getElementById('modal-settings');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSettingsModal() {
+      audioEngine.stop();
+      const modal = document.getElementById('modal-settings');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function readSettingsFromModal() {
+      return {
+        ...state.settings,
+        randomAccent: document.getElementById('setting-random-accent').checked,
+        accentFilter: document.getElementById('setting-accent-filter').value,
+        voiceURI: document.getElementById('setting-voice-select').value,
+        rate: parseFloat(document.getElementById('setting-rate').value) || 1.0,
+        pitch: parseFloat(document.getElementById('setting-pitch').value) || 1.0,
+        elEnabled: document.getElementById('setting-el-enabled').checked,
+        elApiKey: document.getElementById('setting-el-key').value.trim(),
+        elVoiceId: document.getElementById('setting-el-voice').value.trim(),
+      };
+    }
+
+    /* =====================================================================
+       12. EVENT LISTENERS & INITIALIZATION
+       ===================================================================== */
+    function bindEvents() {
+      // Bottom Nav
+      document.getElementById('nav-home').addEventListener('click', () => switchView('home'));
+      document.getElementById('nav-import').addEventListener('click', () => switchView('import'));
+      document.getElementById('btn-quick-import').addEventListener('click', () => switchView('import'));
+
+      // Home Search
+      document.getElementById('search-input').addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        renderHome();
+      });
+
+      // Settings Modal
+      document.getElementById('btn-open-settings').addEventListener('click', openSettingsModal);
+      document.getElementById('btn-close-settings').addEventListener('click', closeSettingsModal);
+      document.getElementById('setting-accent-filter').addEventListener('change', populateVoiceDropdown);
+      document.getElementById('setting-rate').addEventListener('input', (e) => {
+        document.getElementById('setting-rate-val').textContent = `${Number(e.target.value).toFixed(2)}x`;
+      });
+      document.getElementById('setting-pitch').addEventListener('input', (e) => {
+        document.getElementById('setting-pitch-val').textContent = Number(e.target.value).toFixed(2);
+      });
+      document.getElementById('btn-test-voice').addEventListener('click', () => {
+        const draft = readSettingsFromModal();
+        const v = audioEngine.pickVoice({
+          preferredURI: draft.voiceURI,
+          accentHint: draft.accentFilter !== 'all' && draft.accentFilter !== 'en-OTHER' ? draft.accentFilter : 'en-US',
+          randomMode: draft.randomAccent,
+          accentFilter: draft.accentFilter,
+        });
+        audioEngine.play("Excuse me, I just arrived late and I'd like to check in.", {
+          role: 'guest',
+          voice: v,
+          accentHint: 'en-US',
+          rate: draft.rate,
+          pitch: draft.pitch,
+          elEnabled: draft.elEnabled,
+          elApiKey: draft.elApiKey,
+          elVoiceId: draft.elVoiceId,
+          useElevenLabs: true,
+        });
+      });
+      document.getElementById('btn-save-settings').addEventListener('click', () => {
+        state.settings = readSettingsFromModal();
+        saveSettings();
+        closeSettingsModal();
+        updateVoiceSummaryText();
+        showToast('音声設定を保存しました', 'success');
+      });
+
+      // Edit Modal
+      document.getElementById('btn-close-edit').addEventListener('click', closeEditModal);
+      document.getElementById('btn-cancel-edit').addEventListener('click', closeEditModal);
+      document.getElementById('btn-save-edit').addEventListener('click', saveEditedScenario);
+
+      // Confirm Modal
+      document.getElementById('btn-confirm-cancel').addEventListener('click', closeConfirmModal);
+      document.getElementById('btn-confirm-ok').addEventListener('click', () => {
+        if (typeof confirmCallback === 'function') confirmCallback();
+        closeConfirmModal();
+      });
+
+      // Roleplay Controls
+      document.getElementById('btn-exit-roleplay').addEventListener('click', () => switchView('home'));
+      document.querySelectorAll('.rp-level-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.settings.staffLevel = Number(btn.dataset.level);
+          if (state.session) state.session.peekRevealed = false;
+          saveSettings();
+          renderRoleplayTurn(false);
+        });
+      });
+      document.getElementById('btn-toggle-guest-en').addEventListener('click', () => {
+        state.settings.showGuestEn = !state.settings.showGuestEn;
+        saveSettings();
+        renderRoleplayTurn(false);
+      });
+      document.getElementById('btn-toggle-guest-ja').addEventListener('click', () => {
+        state.settings.showGuestJa = !state.settings.showGuestJa;
+        saveSettings();
+        renderRoleplayTurn(false);
+      });
+      document.getElementById('btn-replay-guest').addEventListener('click', playCurrentGuestLine);
+      document.getElementById('btn-play-model').addEventListener('click', playCurrentModelLine);
+      document.getElementById('btn-peek-staff').addEventListener('click', () => {
+        if (!state.session) return;
+        state.session.peekRevealed = !state.session.peekRevealed;
+        renderRoleplayTurn(false);
+      });
+
+      // Mic (Manual Start + Barge-In) & Next Turn
+      document.getElementById('btn-mic-action').addEventListener('click', handleMicButtonTap);
+      document.getElementById('btn-next-turn').addEventListener('click', advanceTurnOrFinish);
+
+      // Fallback Manual Text Evaluation
+      document.getElementById('btn-manual-eval').addEventListener('click', () => {
+        const val = document.getElementById('rp-manual-input').value.trim();
+        if (!val) {
+          showToast('英語のテキストを入力してください', 'info');
+          return;
+        }
+        processUserResponse(val);
+      });
+      document.getElementById('rp-manual-input').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          document.getElementById('btn-manual-eval').click();
+        }
+      });
+
+      // Summary Buttons
+      document.getElementById('btn-summary-repeat').addEventListener('click', () => {
+        if (state.session) startRoleplay(state.session.scenario.id);
+      });
+      document.getElementById('btn-summary-home').addEventListener('click', () => switchView('home'));
+
+      // Import / Export / AI Prompt View
+      document.getElementById('btn-copy-ai-prompt').addEventListener('click', async () => {
+        const theme = document.getElementById('ai-theme-input').value;
+        const prompt = buildAiPrompt(theme);
+        const ok = await copyTextToClipboard(prompt);
+        showToast(ok ? 'AI生成プロンプトをコピーしました！' : 'コピーに失敗しました', ok ? 'success' : 'error');
+      });
+
+      document.getElementById('btn-insert-sample-format').addEventListener('click', () => {
+        document.getElementById('import-textarea').value = `===
+TITLE: 深夜のタクシー手配
+TAG: 夜勤, 手配
+ACCENT: en-GB
+IDIOMS: sort out | bear with me | right away
+G: Could you call a cab for me? I have an early flight.
+G_JA: タクシーを呼んでいただけますか？早朝便なんです。
+S: Of course, let me sort that out for you right away. Please bear with me for a moment.
+S_JA: かしこまりました、すぐに手配いたします。少々お待ちくださいませ。
+===`;
+      });
+
+      document.getElementById('btn-run-import').addEventListener('click', () => {
+        const raw = document.getElementById('import-textarea').value;
+        const parsed = parseScenariosText(raw);
+        if (parsed.length === 0) {
+          showToast('取り込めるシナリオが見つかりませんでした（=== 形式を確認してください）', 'error');
+          return;
+        }
+        state.scenarios = [...parsed, ...state.scenarios];
+        saveScenarios();
+        document.getElementById('import-textarea').value = '';
+        showToast(`${parsed.length} 件のシナリオを追加しました！`, 'success');
+        switchView('home');
+      });
+
+      document.getElementById('btn-clear-import').addEventListener('click', () => {
+        document.getElementById('import-textarea').value = '';
+      });
+
+      document.getElementById('btn-export-all').addEventListener('click', async () => {
+        const text = serializeAllScenarios(state.scenarios);
+        const ok = await copyTextToClipboard(text);
+        showToast(
+          ok ? `全 ${state.scenarios.length} シナリオをクリップボードにコピーしました` : 'コピーに失敗しました',
+          ok ? 'success' : 'error'
+        );
+      });
+
+      document.getElementById('btn-reset-presets').addEventListener('click', () => {
+        showConfirmModal(
+          '初期データに戻しますか？',
+          '現在のシナリオ一覧を夜勤・深夜帯の初期5シナリオにリセットします（追加したデータはバックアップをおすすめします）。',
+          () => {
+            state.scenarios = parseScenariosText(PRESET_SCENARIOS_TEXT);
+            saveScenarios();
+            showToast('初期5シナリオに復元しました', 'success');
+            switchView('home');
+          },
+          '初期データに戻す'
+        );
+      });
+
+      audioEngine.onVoicesLoaded = () => {
+        updateVoiceSummaryText();
+        const settingsModal = document.getElementById('modal-settings');
+        if (!settingsModal.classList.contains('hidden')) {
+          populateVoiceDropdown();
+        }
+      };
+    }
+
+    // Boot App
+    document.addEventListener('DOMContentLoaded', () => {
+      loadInitialData();
+      bindEvents();
+      switchView('home');
+    });
+  </script>
+</body>
+</html>
