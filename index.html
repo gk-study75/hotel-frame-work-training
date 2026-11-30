@@ -4645,7 +4645,4952 @@ S_JA: もし室内に痕跡や強い臭いが残った場合、特殊清掃費�
       };
     }
 
+    document.addEventListener('```html
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>FrontDesk Roleplay Trainer | ネイティブ接客ロールプレイ</title>
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS & MOBILE-FIRST NATIVE SCROLL BASE
+       Zero external CDN dependencies. Pure inline CSS.
+       ========================================================================= */
+    :root {
+      --bg-base: #070c17;
+      --bg-surface: #0f172a;
+      --bg-elevated: #17233c;
+      --bg-input: #091020;
+      --border-subtle: #1e293b;
+      --border-strong: #334155;
+
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+
+      --gold-300: #fcd34d;
+      --gold-400: #fbbf24;
+      --gold-500: #f59e0b;
+      --gold-600: #d97706;
+
+      --emerald-300: #6ee7b7;
+      --emerald-400: #34d399;
+      --emerald-500: #10b981;
+
+      --sky-300: #7dd3fc;
+      --sky-400: #38bdf8;
+      --sky-500: #0ea5e9;
+
+      --rose-300: #fda4af;
+      --rose-400: #fb7185;
+      --rose-500: #f43f5e;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 20px;
+      --radius-full: 9999px;
+
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    /* CRITICAL MOBILE SCROLL RULE:
+       Never apply height: 100vh or overflow: hidden to html, body, or #app */
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: auto;
+      min-height: 100%;
+      overflow-x: clip;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    h1, h2, h3, h4, p {
+      margin: 0;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      touch-action: manipulation;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.85em;
+      background: rgba(30, 41, 59, 0.92);
+      padding: 2px 6px;
+      border-radius: 6px;
+      color: var(--gold-300);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =========================================================================
+       2. KEYFRAME ANIMATIONS
+       ========================================================================= */
+    @keyframes pulseRing {
+      0% { transform: scale(0.97); opacity: 0.9; }
+      75%, 100% { transform: scale(1.06); opacity: 0; }
+    }
+
+    @keyframes badgePop {
+      0% { transform: scale(0.55) translateY(8px); opacity: 0; }
+      65% { transform: scale(1.08) translateY(-2px); opacity: 1; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    @keyframes goldGlow {
+      0%, 100% { box-shadow: 0 0 12px rgba(251, 191, 36, 0.35); }
+      50% { box-shadow: 0 0 26px rgba(251, 191, 36, 0.82); }
+    }
+
+    @keyframes emeraldGlow {
+      0%, 100% { box-shadow: 0 0 10px rgba(52, 211, 153, 0.3); }
+      50% { box-shadow: 0 0 22px rgba(52, 211, 153, 0.65); }
+    }
+
+    @keyframes pingDot {
+      0% { transform: scale(1); opacity: 1; }
+      75%, 100% { transform: scale(2); opacity: 0; }
+    }
+
+    /* =========================================================================
+       3. APP SHELL & STICKY TOP HEADER + 3-TAB BAR
+       ========================================================================= */
+    #app {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      height: auto;
+      min-height: 100%;
+      background: var(--bg-base);
+    }
+
+    .sticky-top-chrome {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(15, 23, 42, 0.96);
+      border-bottom: 1px solid var(--border-subtle);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .brand-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px 8px;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold-300), var(--gold-600));
+      color: var(--bg-base);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.32);
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold-400);
+      line-height: 1.2;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-strong);
+      background: rgba(23, 35, 60, 0.92);
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald-400);
+      flex-shrink: 0;
+    }
+
+    .status-dot.off {
+      background: var(--text-dim);
+    }
+
+    .top-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 0 12px 10px;
+    }
+
+    .tab-btn {
+      padding: 9px 6px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-muted);
+      background: rgba(7, 12, 23, 0.55);
+      border: 1px solid transparent;
+      text-align: center;
+      white-space: nowrap;
+      transition: background-color 0.16s, color 0.16s, border-color 0.16s;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(217, 119, 6, 0.14));
+      border-color: rgba(251, 191, 36, 0.55);
+      color: var(--gold-300);
+    }
+
+    /* =========================================================================
+       4. VIEW WRAPPERS (Normal Document Flow + Safe Bottom Padding)
+       ========================================================================= */
+    .tab-view {
+      width: 100%;
+      padding: 14px 14px 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .roleplay-view {
+      width: 100%;
+      padding-bottom: 185px;
+    }
+
+    .roleplay-view.summary-mode {
+      padding-bottom: 72px;
+    }
+
+    .roleplay-inner {
+      padding: 14px 14px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    /* =========================================================================
+       5. CARDS, INPUTS, BUTTONS & CHIPS
+       ========================================================================= */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.24);
+    }
+
+    .card-elevated {
+      background: linear-gradient(180deg, var(--bg-elevated) 0%, var(--bg-surface) 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32);
+    }
+
+    .card-gold { border-color: rgba(245, 158, 11, 0.42); }
+    .card-sky { border-color: rgba(56, 189, 248, 0.42); }
+    .card-emerald { border-color: rgba(16, 185, 129, 0.42); }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.35;
+    }
+
+    .card-desc {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin-top: 5px;
+    }
+
+    .field-stack {
+      margin-top: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .field-hint {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      line-height: 1.45;
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      max-width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 11px 12px;
+      font-size: 14px;
+      color: var(--text-primary);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .input::placeholder, .textarea::placeholder {
+      color: var(--text-dim);
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      outline: none;
+      border-color: var(--gold-500);
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.22);
+    }
+
+    .textarea {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.55;
+      height: 240px;
+      resize: vertical;
+    }
+
+    .info-callout {
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: rgba(245, 158, 11, 0.11);
+      border: 1px solid rgba(251, 191, 36, 0.34);
+      font-size: 12px;
+      color: var(--gold-300);
+      line-height: 1.5;
+      word-break: break-word;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      font-size: 13.5px;
+      font-weight: 800;
+      text-align: center;
+      transition: filter 0.16s, background-color 0.16s, border-color 0.16s, transform 0.1s;
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 9px;
+    }
+
+    .btn-full { width: 100%; }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-400), var(--gold-500));
+      color: var(--bg-base);
+      box-shadow: 0 5px 16px rgba(245, 158, 11, 0.26);
+    }
+
+    .btn-emerald {
+      background: linear-gradient(135deg, var(--emerald-400), var(--emerald-500));
+      color: var(--bg-base);
+      box-shadow: 0 5px 16px rgba(16, 185, 129, 0.25);
+    }
+
+    .btn-ghost {
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+    }
+
+    .btn-sky-soft {
+      background: rgba(14, 165, 233, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.44);
+      color: var(--sky-300);
+    }
+
+    .btn-gold-soft {
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(251, 191, 36, 0.44);
+      color: var(--gold-300);
+    }
+
+    .btn-emerald-soft {
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.48);
+      color: var(--emerald-300);
+    }
+
+    .btn-rose-soft {
+      background: rgba(244, 63, 94, 0.15);
+      border: 1px solid rgba(251, 113, 133, 0.42);
+      color: var(--rose-300);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      max-width: 100%;
+    }
+
+    .chip-slate { background: var(--bg-elevated); color: var(--text-secondary); border: 1px solid var(--border-subtle); }
+    .chip-sky { background: rgba(14, 165, 233, 0.16); color: var(--sky-300); border: 1px solid rgba(56, 189, 248, 0.34); }
+    .chip-gold { background: rgba(245, 158, 11, 0.16); color: var(--gold-300); border: 1px solid rgba(251, 191, 36, 0.36); }
+    .chip-emerald { background: rgba(16, 185, 129, 0.18); color: var(--emerald-300); border: 1px solid rgba(52, 211, 153, 0.48); }
+    .chip-rose { background: rgba(244, 63, 94, 0.16); color: var(--rose-300); border: 1px solid rgba(251, 113, 133, 0.44); }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 400px) {
+      .grid-2-stack { grid-template-columns: 1fr; }
+    }
+
+    /* =========================================================================
+       6. BILINGUAL IDIOM CHIPS (TWO-LINE TACTILE PILLS)
+       ========================================================================= */
+    .idiom-card {
+      background: linear-gradient(180deg, rgba(23, 35, 60, 0.85) 0%, rgba(15, 23, 42, 0.96) 100%);
+      border: 1px solid rgba(251, 191, 36, 0.34);
+      border-radius: var(--radius-lg);
+      padding: 13px 14px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
+    }
+
+    .idiom-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .idiom-card-title-group {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .idiom-card-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--gold-300);
+    }
+
+    .idiom-hit-pill {
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+      font-size: 11px;
+      font-weight: 800;
+      background: rgba(30, 41, 59, 0.95);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+    }
+
+    .idiom-hit-pill.all-clear {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: rgba(52, 211, 153, 0.55);
+      color: var(--emerald-300);
+    }
+
+    .idiom-ja-toggle-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px 4px 10px;
+      border-radius: var(--radius-full);
+      background: rgba(7, 12, 23, 0.72);
+      border: 1px solid var(--border-strong);
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .switch-xs {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 34px;
+      height: 19px;
+      flex-shrink: 0;
+      border-radius: 999px;
+      background: var(--border-strong);
+      position: relative;
+      cursor: pointer;
+      transition: background 0.18s;
+      margin: 0;
+    }
+
+    .switch-xs::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #ffffff;
+      transition: transform 0.18s;
+    }
+
+    .switch-xs:checked {
+      background: var(--emerald-500);
+    }
+
+    .switch-xs:checked::after {
+      transform: translateX(15px);
+    }
+
+    .bilingual-idiom-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .idiom-pill-btn {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      gap: 2px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(251, 191, 36, 0.36);
+      max-width: 100%;
+      transition: background-color 0.18s, border-color 0.18s, transform 0.1s;
+    }
+
+    .idiom-pill-btn:hover {
+      border-color: rgba(251, 191, 36, 0.65);
+    }
+
+    .idiom-pill-btn.matched {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: rgba(52, 211, 153, 0.65);
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.16);
+    }
+
+    .idiom-pill-btn.missed {
+      background: rgba(244, 63, 94, 0.12);
+      border-color: rgba(251, 113, 133, 0.45);
+    }
+
+    .idiom-en-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--gold-300);
+      line-height: 1.25;
+      word-break: break-word;
+    }
+
+    .idiom-pill-btn.matched .idiom-en-line {
+      color: var(--emerald-300);
+    }
+
+    .idiom-pill-btn.missed .idiom-en-line {
+      color: var(--rose-300);
+    }
+
+    .idiom-ja-line {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      line-height: 1.3;
+      word-break: break-word;
+    }
+
+    .idiom-pill-btn.matched .idiom-ja-line {
+      color: rgba(167, 243, 208, 0.85);
+    }
+
+    .idiom-tap-hint {
+      margin-top: 8px;
+      font-size: 10.5px;
+      color: var(--text-dim);
+    }
+
+    /* =========================================================================
+       7. TAB 1: SCENARIO LIST
+       ========================================================================= */
+    .summary-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 11px 13px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .summary-voice-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .search-wrap svg {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-dim);
+      pointer-events: none;
+    }
+
+    .search-wrap .input {
+      padding-left: 34px;
+    }
+
+    .tag-filter-bar {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 8px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-x pan-y;
+      padding: 2px 0 6px;
+      scrollbar-width: none;
+    }
+
+    .tag-filter-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tag-pill {
+      flex-shrink: 0;
+      padding: 7px 13px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .tag-pill.active {
+      border-color: var(--gold-400);
+      background: rgba(245, 158, 11, 0.2);
+      color: var(--gold-300);
+    }
+
+    .scenario-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .scenario-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+    }
+
+    .scenario-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .scenario-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.4;
+      word-break: break-word;
+    }
+
+    .scenario-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    /* =========================================================================
+       8. ROLEPLAY SCREEN
+       ========================================================================= */
+    .rp-sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(15, 23, 42, 0.97);
+      border-bottom: 1px solid var(--border-subtle);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 10px 12px;
+    }
+
+    .rp-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .rp-top-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 36px;
+      padding: 6px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .rp-title-center {
+      flex: 1;
+      min-width: 0;
+      text-align: center;
+    }
+
+    .rp-title-text {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .rp-progress-meta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 2px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--gold-400);
+    }
+
+    .progress-track {
+      height: 5px;
+      width: 100%;
+      margin-top: 8px;
+      background: var(--bg-elevated);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold-500), var(--emerald-400));
+      transition: width 0.3s ease;
+    }
+
+    .speaker-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .speaker-id {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .avatar-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .avatar-guest { background: rgba(14, 165, 233, 0.22); color: var(--sky-300); }
+    .avatar-staff { background: rgba(245, 158, 11, 0.22); color: var(--gold-300); }
+
+    .guest-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: var(--radius-full);
+      font-size: 11px;
+      font-weight: 800;
+      background: rgba(14, 165, 233, 0.16);
+      color: var(--sky-300);
+    }
+
+    .guest-status-pill.playing {
+      background: rgba(245, 158, 11, 0.24);
+      color: var(--gold-300);
+    }
+
+    .guest-card-speaking {
+      border-color: rgba(251, 191, 36, 0.78) !important;
+      box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.28), 0 10px 26px rgba(0, 0, 0, 0.35);
+    }
+
+    .staff-card-speaking {
+      border-color: rgba(56, 189, 248, 0.78) !important;
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25), 0 10px 26px rgba(0, 0, 0, 0.35);
+    }
+
+    .mini-toggle {
+      min-height: 32px;
+      padding: 4px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .mini-toggle.on {
+      border-color: rgba(56, 189, 248, 0.58);
+      background: rgba(14, 165, 233, 0.22);
+      color: var(--sky-300);
+    }
+
+    .dialogue-en {
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.55;
+      color: #ffffff;
+      word-break: break-word;
+    }
+
+    .dialogue-ja {
+      margin-top: 8px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text-muted);
+      word-break: break-word;
+    }
+
+    .staff-script-box {
+      background: rgba(7, 12, 23, 0.78);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin-top: 8px;
+    }
+
+    .idiom-mark {
+      background: rgba(245, 158, 11, 0.26);
+      color: var(--gold-300);
+      border-radius: 5px;
+      padding: 1px 4px;
+      font-weight: 700;
+    }
+
+    .blind-box {
+      margin-top: 8px;
+      border: 1px dashed var(--border-strong);
+      background: rgba(7, 12, 23, 0.58);
+      border-radius: var(--radius-md);
+      padding: 15px 12px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Live listening & Evaluation */
+    .live-box {
+      margin-top: 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(244, 63, 94, 0.58);
+      background: rgba(244, 63, 94, 0.13);
+      padding: 11px 12px;
+    }
+
+    .live-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--rose-300);
+    }
+
+    .live-dot {
+      position: relative;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--rose-500);
+      flex-shrink: 0;
+    }
+
+    .live-dot::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: var(--rose-400);
+      animation: pingDot 1.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+
+    .eval-stack {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .celebration-box {
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      background: rgba(7, 12, 23, 0.85);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .celebration-box.perfect {
+      border-color: rgba(251, 191, 36, 0.68);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.2), rgba(7, 12, 23, 0.92));
+    }
+
+    .celebration-box.great {
+      border-color: rgba(52, 211, 153, 0.58);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.18), rgba(7, 12, 23, 0.92));
+    }
+
+    .celebration-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 16px;
+      border-radius: var(--radius-full);
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+    }
+
+    .badge-perfect {
+      background: linear-gradient(90deg, var(--gold-400), #fde047);
+      color: var(--bg-base);
+      animation: badgePop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards, goldGlow 2s ease-in-out infinite;
+    }
+
+    .badge-great {
+      background: linear-gradient(90deg, var(--emerald-400), #5eead4);
+      color: var(--bg-base);
+      animation: badgePop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards, emeraldGlow 2s ease-in-out infinite;
+    }
+
+    .badge-good {
+      background: rgba(245, 158, 11, 0.22);
+      border: 1px solid rgba(251, 191, 36, 0.52);
+      color: var(--gold-300);
+      animation: badgePop 0.35s ease forwards;
+    }
+
+    .badge-retry {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      animation: badgePop 0.35s ease forwards;
+    }
+
+    .score-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .score-value {
+      font-size: 34px;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .score-perfect { color: var(--gold-300); }
+    .score-great { color: var(--emerald-400); }
+    .score-good { color: var(--gold-400); }
+    .score-low { color: var(--rose-400); }
+
+    .score-bar-track {
+      height: 11px;
+      width: 100%;
+      background: var(--bg-elevated);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .score-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.45s ease;
+    }
+
+    .word-diff-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 11px;
+      border-radius: var(--radius-md);
+      background: rgba(7, 12, 23, 0.82);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .word-chip {
+      padding: 6px 9px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .word-chip.ok {
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.36);
+      color: var(--emerald-300);
+    }
+
+    .word-chip.miss {
+      background: rgba(244, 63, 94, 0.22);
+      border: 1px solid rgba(251, 113, 133, 0.6);
+      color: var(--rose-300);
+      text-decoration: underline dotted rgba(253, 164, 175, 0.85);
+      text-underline-offset: 3px;
+    }
+
+    .word-punct {
+      color: var(--text-dim);
+      padding: 5px 1px;
+      font-size: 14px;
+    }
+
+    .said-box {
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: rgba(7, 12, 23, 0.64);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .manual-details {
+      margin-top: 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: rgba(7, 12, 23, 0.45);
+      padding: 10px 12px;
+    }
+
+    .manual-details summary {
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      user-select: none;
+    }
+
+    /* =========================================================================
+       9. FIXED BOTTOM ACTION DOCK (ACTIVE ROLEPLAY ONLY)
+       ========================================================================= */
+    .roleplay-dock {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: rgba(11, 18, 34, 0.98);
+      border-top: 1px solid var(--border-strong);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding: 10px 12px calc(10px + var(--safe-bottom));
+      box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.6);
+    }
+
+    .dock-inner {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .dock-primary-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .mic-main-btn {
+      position: relative;
+      flex: 0 0 62%;
+      min-height: 56px;
+      padding: 8px 10px;
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-size: 14px;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--gold-400), var(--gold-500));
+      color: var(--bg-base);
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.3);
+    }
+
+    .mic-main-btn.barge-ready {
+      background: linear-gradient(135deg, #fde047, var(--gold-500));
+      box-shadow: 0 0 0 2px rgba(254, 240, 138, 0.6), 0 6px 22px rgba(245, 158, 11, 0.45);
+    }
+
+    .mic-main-btn.listening {
+      background: linear-gradient(135deg, var(--rose-400), var(--rose-500));
+      color: #ffffff;
+      box-shadow: 0 6px 22px rgba(244, 63, 94, 0.45);
+    }
+
+    .mic-pulse-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 15px;
+      border: 2px solid var(--rose-300);
+      pointer-events: none;
+      animation: pulseRing 1.35s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    }
+
+    .mic-label-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1.2;
+      text-align: center;
+    }
+
+    .barge-sub-pill {
+      margin-top: 2px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(7, 12, 23, 0.92);
+      color: var(--gold-300);
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .retry-side-btn {
+      flex: 1;
+      min-height: 56px;
+      padding: 8px 6px;
+      border-radius: 15px;
+      border: 1.5px solid rgba(56, 189, 248, 0.52);
+      background: rgba(14, 165, 233, 0.16);
+      color: var(--sky-300);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.15;
+      text-align: center;
+    }
+
+    .dock-secondary-row {
+      margin-top: 8px;
+      display: flex;
+      gap: 8px;
+    }
+
+    .dock-sub-btn {
+      flex: 1;
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+
+    @media (max-width: 390px) {
+      .mic-main-btn { font-size: 13px; }
+      .retry-side-btn { font-size: 11px; }
+      .dock-sub-btn { font-size: 11.5px; padding: 8px 6px; }
+    }
+
+    /* =========================================================================
+       10. SETTINGS CONTROLS
+       ========================================================================= */
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: rgba(7, 12, 23, 0.72);
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+    }
+
+    .toggle-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .toggle-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      line-height: 1.45;
+    }
+
+    .switch {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 46px;
+      height: 26px;
+      flex-shrink: 0;
+      border-radius: 999px;
+      background: var(--border-strong);
+      position: relative;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .switch::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #ffffff;
+      transition: transform 0.2s;
+    }
+
+    .switch:checked { background: var(--emerald-500); }
+    .switch.gold:checked { background: var(--gold-500); }
+    .switch:checked::after { transform: translateX(20px); }
+
+    .slider-card {
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: rgba(7, 12, 23, 0.68);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+
+    .range-input {
+      width: 100%;
+      accent-color: var(--gold-500);
+      margin-top: 8px;
+      height: 24px;
+    }
+
+    /* =========================================================================
+       11. CUSTOM CONFIRM MODAL & TOASTS (Zero alert()/confirm())
+       ========================================================================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+
+    .modal-scroll-wrap {
+      min-height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.68);
+    }
+
+    .toast-container {
+      position: fixed;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 92%;
+      max-width: 440px;
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      pointer-events: auto;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-align: center;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(10px);
+      transition: opacity 0.25s, transform 0.25s;
+      word-break: break-word;
+    }
+
+    .toast-success { background: rgba(6, 78, 59, 0.96); border: 1px solid rgba(52, 211, 153, 0.58); color: #a7f3d0; }
+    .toast-error { background: rgba(136, 19, 55, 0.96); border: 1px solid rgba(251, 113, 133, 0.58); color: #fecdd3; }
+    .toast-info { background: rgba(15, 23, 42, 0.96); border: 1px solid rgba(251, 191, 36, 0.55); color: var(--gold-300); }
+  </style>
+</head>
+<body>
+  <div id="app">
+
+    <!-- =======================================================================
+         STICKY TOP HEADER + 3-TAB BAR (Hidden during Roleplay view)
+         ======================================================================= -->
+    <header id="top-chrome" class="sticky-top-chrome">
+      <div class="brand-bar">
+        <div class="brand-left">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v2m-3 0h6M5 17h14a1 1 0 001-1c0-4.418-3.582-8-8-8s-8 3.582-8 8a1 1 0 001 1zm-2 3h18" />
+            </svg>
+          </div>
+          <div style="min-width:0;">
+            <h1 class="brand-title">FrontDesk Roleplay Trainer</h1>
+            <p class="brand-sub">ネイティブ接客ロールプレイ</p>
+          </div>
+        </div>
+
+        <button id="btn-header-settings" type="button" class="header-status-pill">
+          <span id="header-se-dot" class="status-dot"></span>
+          <span id="header-threshold-pill">80%達成音 ON</span>
+        </button>
+      </div>
+
+      <nav class="top-tabs" aria-label="メインナビゲーション">
+        <button id="tab-scenarios" type="button" class="tab-btn active">シナリオ</button>
+        <button id="tab-import" type="button" class="tab-btn">取込・AI作成</button>
+        <button id="tab-settings" type="button" class="tab-btn">設定</button>
+      </nav>
+    </header>
+
+    <!-- =======================================================================
+         TAB 1: シナリオ一覧 (SCENARIOS)
+         ======================================================================= -->
+    <section id="view-scenarios" class="tab-view">
+      <div class="summary-strip">
+        <div class="summary-voice-lines">
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span style="width:7px;height:7px;border-radius:50%;background:var(--sky-400);flex-shrink:0;"></span>
+            <span id="home-guest-voice-summary">ゲスト音声: 自動</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span style="width:7px;height:7px;border-radius:50%;background:var(--gold-400);flex-shrink:0;"></span>
+            <span id="home-staff-voice-summary">返答音声: 男性ボイス優先</span>
+          </div>
+        </div>
+        <span id="home-scenario-count" class="chip chip-gold">0 シナリオ</span>
+      </div>
+
+      <div class="search-row">
+        <div class="search-wrap">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+          </svg>
+          <input id="search-input" class="input" type="text" placeholder="タイトル・イディオム・日本語訳・タグで検索..." />
+        </div>
+        <button id="btn-quick-import" type="button" class="btn btn-gold" style="flex-shrink:0;padding:10px 14px;">
+          ＋ 追加
+        </button>
+      </div>
+
+      <div id="tag-filter-bar" class="tag-filter-bar"></div>
+      <div id="scenario-list" class="scenario-list"></div>
+    </section>
+
+    <!-- =======================================================================
+         TAB 2: 取込・AI作成 (IMPORT / EDIT / AI PROMPT / EXPORT)
+         ======================================================================= -->
+    <section id="view-import" class="tab-view hidden">
+      <!-- Section 1: Bulk Import / Edit -->
+      <div class="card card-emerald">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <h2 class="card-title">📥 テキスト取込・編集（===形式）</h2>
+          <button id="btn-insert-sample" type="button" class="btn btn-ghost btn-sm" style="color:var(--gold-300);">
+            サンプル挿入
+          </button>
+        </div>
+        <p class="card-desc">
+          <code>IDIOMS: 英語表現 = 日本語訳 | ...</code> 形式で日本語訳付きの狙い表現を取り込めます（<code>:</code> や <code>( )</code> 表記、日本語訳なしの旧形式も内蔵辞書で自動補完されます）。カスタム音源 <code>G_AUDIO:</code> / <code>S_AUDIO:</code> 対応。
+        </p>
+
+        <div id="edit-mode-banner" class="info-callout hidden" style="margin-top:10px;">
+          ✏️ シナリオ編集中：内容を書き換えて下の「取り込む（同タイトルは上書き更新）」を押すと保存されます。
+        </div>
+
+        <div class="field-stack">
+          <textarea id="import-textarea" class="textarea" placeholder="===&#10;TITLE: シナリオタイトル&#10;TAG: チェックイン, ポリシー&#10;IDIOMS: see what I can do = できる限り調整してみる | get you settled in = お部屋へ案内して落ち着いていただく | up front = 前払いで・事前に&#10;G: Hey, any chance I can check in early?&#10;G_JA: アーリーチェックインってできたりする？&#10;S: Let me see what I can do to get you settled in around noon, paid up front.&#10;S_JA: 正午前後にご案内できるよう調整いたします。前払いとなります。&#10;==="></textarea>
+
+          <div style="display:flex;gap:8px;">
+            <button id="btn-run-import" type="button" class="btn btn-emerald" style="flex:1;">
+              取り込む（同タイトルは上書き更新）
+            </button>
+            <button id="btn-clear-import" type="button" class="btn btn-ghost">
+              クリア
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 2: AI Prompt Generator -->
+      <div class="card card-gold">
+        <h2 class="card-title">⚡ AI教材生成プロンプト作成（日本語訳イディオム対応）</h2>
+        <p class="card-desc">
+          テーマを入れてプロンプトをコピーしAIへ貼るだけで、<code>IDIOMS: 英語 = 日本語訳 | ...</code> 付きの3ターン接客ロールプレイ教材をそのまま生成できます。
+        </p>
+
+        <div class="field-stack">
+          <div>
+            <label for="ai-theme-input" class="field-label">想定テーマ（任意）</label>
+            <input id="ai-theme-input" class="input" type="text" placeholder="例：喫煙違反15,000円請求、レイトチェックアウト交渉、宿泊税トラブル" />
+          </div>
+          <button id="btn-copy-ai-prompt" type="button" class="btn btn-gold btn-full">
+            📋 AI教材生成プロンプトをコピー
+          </button>
+        </div>
+      </div>
+
+      <!-- Section 3: Backup & Export -->
+      <div class="card">
+        <h2 class="card-title">💾 全シナリオ バックアップ・出力</h2>
+        <p class="card-desc">
+          登録済みの全シナリオを <code>IDIOMS: en = 日本語訳</code> 形式の <code>===</code> テキストでコピーまたは <code>.txt</code> ファイル保存できます。
+        </p>
+
+        <div class="grid-2 grid-2-stack" style="margin-top:12px;">
+          <button id="btn-export-copy" type="button" class="btn btn-ghost">
+            📋 全シナリオをコピー
+          </button>
+          <button id="btn-export-file" type="button" class="btn btn-sky-soft">
+            💾 .txt ファイルで保存
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         TAB 3: 設定 (SETTINGS)
+         ======================================================================= -->
+    <section id="view-settings" class="tab-view hidden">
+
+      <!-- 1. Staff Male Voice Priority -->
+      <div class="card-elevated card-gold">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <h2 class="card-title">🎙 返答側（スタッフ）音声設定（男性ボイス優先）</h2>
+          <span class="chip chip-gold">男性優先</span>
+        </div>
+        <p class="card-desc">
+          お手本音声・赤い単語タップ発音ドリル・イディオムチップ読み上げに使用します。Android Google TTSの男性IDや標準男性名を自動優先し、男性音声が無い端末では低めピッチ（0.82以下）へ自動補正します。
+        </p>
+
+        <div class="field-stack">
+          <div>
+            <label for="setting-staff-voice" class="field-label">返答ボイス選択（男性候補に [男性候補] 表示）</label>
+            <select id="setting-staff-voice" class="select"></select>
+          </div>
+
+          <div id="staff-voice-resolved-note" class="info-callout">
+            現在の選択: 読み込み中...
+          </div>
+
+          <div class="grid-2">
+            <div class="slider-card">
+              <div class="slider-head">
+                <span>速度 (Rate)</span>
+                <span id="setting-staff-rate-val" style="color:var(--gold-400);">0.95x</span>
+              </div>
+              <input id="setting-staff-rate" class="range-input" type="range" min="0.70" max="1.20" step="0.05" value="0.95" />
+            </div>
+
+            <div class="slider-card">
+              <div class="slider-head">
+                <span>声の高さ (Pitch)</span>
+                <span id="setting-staff-pitch-val" style="color:var(--gold-400);">0.92</span>
+              </div>
+              <input id="setting-staff-pitch" class="range-input" type="range" min="0.65" max="1.20" step="0.01" value="0.92" />
+            </div>
+          </div>
+
+          <button id="btn-test-staff-voice" type="button" class="btn btn-gold btn-full">
+            🔊 返答ボイス（男性）をテスト
+          </button>
+        </div>
+      </div>
+
+      <!-- 2. Guest Voice & Display Toggles -->
+      <div class="card card-sky">
+        <h2 class="card-title">🗣 ゲスト音声・表示設定</h2>
+        <div class="field-stack">
+          <div>
+            <label for="setting-guest-voice-mode" class="field-label">ゲスト音声・アクセント</label>
+            <select id="setting-guest-voice-mode" class="select"></select>
+          </div>
+
+          <div class="slider-card">
+            <div class="slider-head">
+              <span>ゲスト読み上げ速度</span>
+              <span id="setting-guest-rate-val" style="color:var(--sky-300);">1.00x</span>
+            </div>
+            <input id="setting-guest-rate" class="range-input" type="range" min="0.70" max="1.30" step="0.05" value="1.00" />
+          </div>
+
+          <label class="toggle-row">
+            <div>
+              <div class="toggle-title">ターン開始時にゲスト音声を自動再生</div>
+              <div class="toggle-sub">次のターンへ進んだ瞬間にゲスト発話を再生</div>
+            </div>
+            <input id="setting-turn-autoplay" type="checkbox" class="switch gold" />
+          </label>
+
+          <label class="toggle-row">
+            <div>
+              <div class="toggle-title">やり直し時にゲスト音声を自動再生</div>
+              <div class="toggle-sub">「↺ もう一度やり直す」タップ直後にゲスト発話を再生</div>
+            </div>
+            <input id="setting-retry-autoplay" type="checkbox" class="switch gold" />
+          </label>
+
+          <label class="toggle-row">
+            <div>
+              <div class="toggle-title">狙い表現（イディオム）の日本語訳（デフォルト表示）</div>
+              <div class="toggle-sub">ロールプレイ画面内の「日本語訳 ON/OFF」トグルと連動します</div>
+            </div>
+            <input id="setting-idiom-ja-default" type="checkbox" class="switch" />
+          </label>
+
+          <button id="btn-test-guest-voice" type="button" class="btn btn-sky-soft btn-full">
+            🔊 ゲスト音声をテスト再生
+          </button>
+        </div>
+      </div>
+
+      <!-- 3. Celebration Feedback SE & Voice -->
+      <div class="card-elevated card-emerald">
+        <h2 class="card-title">🎉 達成フィードバック音・褒め音声設定</h2>
+        <p class="card-desc">
+          達成ライン以上で3音上昇チャイム（C5-E5-G5）＋「Great!」、95%以上で4音ファンファーレ（C5-E5-G5-C6）＋「Perfect!」を再生します。
+        </p>
+
+        <div class="field-stack">
+          <label class="toggle-row">
+            <div>
+              <div class="toggle-title">チャイム効果音 (SE)</div>
+              <div class="toggle-sub">Web Audio APIによるオフライン即時鳴動</div>
+            </div>
+            <input id="setting-fb-se" type="checkbox" class="switch" />
+          </label>
+
+          <label class="toggle-row">
+            <div>
+              <div class="toggle-title">褒め音声（「Great!」「Perfect!」等）</div>
+              <div class="toggle-sub">チャイムの約0.22秒後にクリアな英語ボイスで再生</div>
+            </div>
+            <input id="setting-fb-voice" type="checkbox" class="switch" />
+          </label>
+
+          <div>
+            <label for="setting-fb-threshold" class="field-label">達成ライン（Great! 発動スコア）</label>
+            <select id="setting-fb-threshold" class="select">
+              <option value="70">70% 以上</option>
+              <option value="75">75% 以上</option>
+              <option value="80" selected>80% 以上（標準）</option>
+              <option value="85">85% 以上</option>
+              <option value="90">90% 以上</option>
+            </select>
+          </div>
+
+          <div class="grid-2 grid-2-stack">
+            <button id="btn-test-great" type="button" class="btn btn-emerald-soft">
+              <span id="label-test-great">🔊 80% (Great!) をテスト</span>
+            </button>
+            <button id="btn-test-perfect" type="button" class="btn btn-gold-soft">
+              🔊 95% (Perfect!) をテスト
+            </button>
+          </div>
+
+          <div>
+            <label for="setting-phrases-great" class="field-label">Great! 褒めフレーズ（| 区切り）</label>
+            <input id="setting-phrases-great" class="input" type="text" placeholder="Great! | Awesome! | Nice job!" />
+          </div>
+
+          <div>
+            <label for="setting-phrases-perfect" class="field-label">Perfect! (95%以上) 褒めフレーズ（| 区切り）</label>
+            <input id="setting-phrases-perfect" class="input" type="text" placeholder="Perfect! | Excellent! | Spot on!" />
+          </div>
+
+          <div class="grid-2 grid-2-stack">
+            <div>
+              <label for="setting-fb-custom-great" class="field-label">Great! カスタム音声URL（任意）</label>
+              <input id="setting-fb-custom-great" class="input" type="text" placeholder="./audio/great.mp3" />
+            </div>
+            <div>
+              <label for="setting-fb-custom-perfect" class="field-label">Perfect! カスタム音声URL（任意）</label>
+              <input id="setting-fb-custom-perfect" class="input" type="text" placeholder="./audio/perfect.mp3" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Optional ElevenLabs API -->
+      <div class="card">
+        <details>
+          <summary style="cursor:pointer;font-size:13.5px;font-weight:800;color:var(--gold-400);user-select:none;">
+            🔌 将来の拡張（ElevenLabs API 設定）
+          </summary>
+          <div class="field-stack">
+            <p class="card-desc" style="margin-top:0;">
+              シナリオ内の <code>G_AUDIO:</code> / <code>S_AUDIO:</code> が最優先です。ElevenLabsを有効にするとゲスト・スタッフ（男性）ごとに高品質な音声を生成します（失敗時は標準音声に自動フォールバック）。
+            </p>
+
+            <label class="toggle-row">
+              <div class="toggle-title">ElevenLabs API を有効にする</div>
+              <input id="setting-el-enabled" type="checkbox" class="switch gold" />
+            </label>
+
+            <div>
+              <label for="setting-el-key" class="field-label">ElevenLabs API Key（この端末内のみ保存）</label>
+              <input id="setting-el-key" class="input" type="password" placeholder="sk_..." />
+            </div>
+
+            <div>
+              <label for="setting-el-model" class="field-label">モデル選択</label>
+              <select id="setting-el-model" class="select">
+                <option value="eleven_multilingual_v2">eleven_multilingual_v2（高品質・多言語）</option>
+                <option value="eleven_turbo_v2_5">eleven_turbo_v2_5（低遅延・バランス）</option>
+                <option value="eleven_flash_v2_5">eleven_flash_v2_5（超低遅延）</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="setting-el-guest-voice" class="field-label">ゲスト用 Voice ID（Guest）</label>
+              <input id="setting-el-guest-voice" class="input" type="text" placeholder="例: 21m00Tcm4TlvDq8ikWAM" />
+            </div>
+
+            <div>
+              <label for="setting-el-staff-voice" class="field-label">スタッフ用 Voice ID（男性・任意）</label>
+              <input id="setting-el-staff-voice" class="input" type="text" placeholder="例: pNInz6obpgDQGcFmaJgB" />
+              <p class="field-hint">空欄の場合、返答側は端末標準の男性ボイスを使用します。</p>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- 5. Data Management -->
+      <div class="card">
+        <h2 class="card-title">🗂 データ管理</h2>
+        <p class="card-desc">
+          カスタム追加したシナリオを消さずに、不足している基本プリセット5件（日本語訳イディオム付き）を追加復元したり、全データを <code>.txt</code> 出力できます。
+        </p>
+        <div class="grid-2 grid-2-stack" style="margin-top:12px;">
+          <button id="btn-merge-presets" type="button" class="btn btn-gold-soft">
+            ↺ プリセット復元・追加
+          </button>
+          <button id="btn-settings-export-file" type="button" class="btn btn-sky-soft">
+            💾 全シナリオ .txt 保存
+          </button>
+        </div>
+      </div>
+
+      <button id="btn-save-settings" type="button" class="btn btn-gold btn-full" style="min-height:50px;font-size:15px;">
+        設定を保存する
+      </button>
+    </section>
+
+    <!-- =======================================================================
+         ROLEPLAY DEDICATED VIEW (Active Session + Summary)
+         ======================================================================= -->
+    <section id="view-roleplay" class="roleplay-view hidden">
+
+      <!-- Sticky Roleplay Header -->
+      <header id="rp-sticky-header" class="rp-sticky-header">
+        <div class="rp-top-bar">
+          <button id="btn-exit-roleplay" type="button" class="rp-top-btn">
+            ← 一覧
+          </button>
+          <div class="rp-title-center">
+            <div id="rp-title" class="rp-title-text"></div>
+            <div class="rp-progress-meta">
+              <span id="rp-progress-text">1 / 3</span>
+            </div>
+          </div>
+          <button id="btn-restart-scenario" type="button" class="rp-top-btn" title="1ターン目からやり直す">
+            ↺ 最初から
+          </button>
+        </div>
+        <div class="progress-track">
+          <div id="rp-progress-bar" class="progress-fill" style="width:33%;"></div>
+        </div>
+      </header>
+
+      <!-- Active Turn Content -->
+      <div id="rp-active-state" class="roleplay-inner hidden">
+
+        <!-- 1. Guest Card -->
+        <div id="guest-card" class="card-elevated">
+          <div class="speaker-head">
+            <div class="speaker-id">
+              <span class="avatar-badge avatar-guest">G</span>
+              <span id="guest-status-pill" class="guest-status-pill">ゲスト発話</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:5px;">
+              <button id="btn-toggle-guest-ja" type="button" class="mini-toggle on">和訳</button>
+              <button id="btn-replay-guest" type="button" class="btn btn-sky-soft btn-sm">
+                🔊 ゲスト再生
+              </button>
+            </div>
+          </div>
+
+          <p id="rp-guest-en" class="dialogue-en"></p>
+          <p id="rp-guest-ja" class="dialogue-ja"></p>
+        </div>
+
+        <!-- 2. Idioms Card (Bilingual Chips + Inline 日本語訳 ON/OFF Toggle + Hit Counter) -->
+        <div id="idioms-card" class="idiom-card">
+          <div class="idiom-card-header">
+            <div class="idiom-card-title-group">
+              <span class="idiom-card-title">🎯 狙い表現（イディオム）</span>
+              <span id="rp-idiom-hit-counter" class="idiom-hit-pill">0 / 0 達成</span>
+            </div>
+
+            <label class="idiom-ja-toggle-wrap" for="toggle-idiom-ja-inline">
+              <span>日本語訳</span>
+              <input id="toggle-idiom-ja-inline" type="checkbox" class="switch-xs" checked />
+            </label>
+          </div>
+
+          <div id="rp-bilingual-idioms" class="bilingual-idiom-grid"></div>
+          <p class="idiom-tap-hint">💡 チップをタップすると英語表現のみ男性ボイスで発音します</p>
+        </div>
+
+        <!-- 3. Staff Model Answer & Speech Evaluation Card -->
+        <div id="staff-card" class="card card-gold">
+          <div class="speaker-head" style="margin-bottom:6px;">
+            <div class="speaker-id">
+              <span class="avatar-badge avatar-staff">S</span>
+              <span style="font-size:12.5px;font-weight:800;color:var(--gold-300);">あなたの返答（Staff）</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <span id="rp-mic-status" style="font-size:11px;font-weight:800;color:var(--text-muted);">待機中</span>
+              <button id="btn-toggle-model" type="button" class="mini-toggle on">お手本を隠す</button>
+            </div>
+          </div>
+
+          <!-- Reference Model Answer -->
+          <div id="rp-model-wrap">
+            <div class="staff-script-box">
+              <p id="rp-staff-en" class="dialogue-en" style="font-size:15px;"></p>
+            </div>
+            <p id="rp-staff-ja" class="dialogue-ja"></p>
+          </div>
+
+          <div id="rp-model-hidden-box" class="blind-box hidden">
+            お手本を非表示中（自力で返答してみましょう。「お手本を見る」でいつでも確認できます）
+          </div>
+
+          <!-- Live Listening Transcript -->
+          <div id="rp-live-box" class="live-box hidden">
+            <div class="live-head">
+              <span class="live-dot"></span>
+              <span>聞き取り中...（話し終えるか「録音停止」で判定）</span>
+            </div>
+            <p id="rp-live-transcript" style="margin-top:6px;font-size:14.5px;font-weight:700;color:#fff;"></p>
+          </div>
+
+          <!-- Speech Evaluation Result -->
+          <div id="rp-result-box" class="eval-stack hidden">
+            <div id="rp-celebration-wrap" class="celebration-box">
+              <div id="rp-celebration-badge" class="celebration-badge"></div>
+
+              <div class="score-row">
+                <div>
+                  <div style="font-size:10.5px;font-weight:800;color:var(--text-muted);">一致率スコア</div>
+                  <div style="display:flex;align-items:baseline;gap:6px;margin-top:2px;">
+                    <span id="rp-score-num" class="score-value score-great">0%</span>
+                    <span id="rp-best-turn-score" style="font-size:11px;font-weight:800;color:var(--gold-400);"></span>
+                  </div>
+                </div>
+                <div style="flex:1;">
+                  <div class="score-bar-track">
+                    <div id="rp-score-bar" class="score-bar-fill" style="width:0%;background:var(--emerald-400);"></div>
+                  </div>
+                  <p id="rp-score-comment" style="margin-top:6px;text-align:right;font-size:11.5px;font-weight:700;color:var(--text-secondary);"></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="said-box">
+              <p style="font-size:10.5px;font-weight:800;text-transform:uppercase;color:var(--text-dim);">認識された英語（You said）</p>
+              <p id="rp-you-said" style="margin-top:4px;font-size:13.5px;color:var(--text-primary);"></p>
+            </div>
+
+            <!-- Word-by-word Diff (Tap any word for 1-word Male pronunciation drill) -->
+            <div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
+                <span style="font-size:11.5px;font-weight:700;color:var(--text-muted);">単語チェック（タップで男性ボイス1語発音）</span>
+                <span style="font-size:10.5px;font-weight:800;">
+                  <span style="color:var(--emerald-400);margin-right:8px;">● 一致</span>
+                  <span style="color:var(--rose-400);">● 要練習</span>
+                </span>
+              </div>
+              <div id="rp-word-diff" class="word-diff-wrap"></div>
+            </div>
+          </div>
+
+          <!-- Manual Text Input Test Fallback -->
+          <details class="manual-details">
+            <summary>テキスト入力で判定テスト（マイク不使用時）</summary>
+            <div style="display:flex;gap:8px;margin-top:10px;">
+              <input id="rp-manual-input" class="input" type="text" placeholder="英語の返答を入力して判定..." style="font-size:13.5px;padding:9px 11px;" />
+              <button id="btn-manual-eval" type="button" class="btn btn-gold btn-sm" style="flex-shrink:0;padding:0 16px;">判定</button>
+            </div>
+          </details>
+        </div>
+
+      </div>
+
+      <!-- Completion Summary Card -->
+      <div id="rp-summary-state" class="roleplay-inner hidden">
+        <div class="card-elevated card-gold" style="text-align:center;">
+          <p style="font-size:11px;font-weight:900;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold-400);">
+            Scenario Complete
+          </p>
+          <h2 id="summary-title" style="margin-top:6px;font-size:18px;font-weight:900;color:#fff;"></h2>
+
+          <div style="margin-top:16px;display:flex;flex-direction:column;align-items:center;gap:10px;">
+            <div id="summary-celebration-badge" class="celebration-badge"></div>
+            <div style="padding:16px 34px;border-radius:16px;background:rgba(7,12,23,0.86);border:1px solid var(--border-strong);display:inline-flex;flex-direction:column;align-items:center;">
+              <span style="font-size:11.5px;font-weight:700;color:var(--text-muted);">平均一致率スコア</span>
+              <span id="summary-avg-score" style="margin-top:4px;font-size:42px;font-weight:900;line-height:1;">0%</span>
+              <span id="summary-record-badge" class="chip chip-gold hidden" style="margin-top:8px;">🏆 NEW BEST!</span>
+            </div>
+          </div>
+
+          <div style="margin-top:20px;text-align:left;">
+            <p style="font-size:12.5px;font-weight:800;color:var(--text-secondary);margin-bottom:8px;">狙い表現（イディオム）達成状況（タップで男性発音）</p>
+            <div id="summary-idioms" class="bilingual-idiom-grid"></div>
+          </div>
+
+          <div style="margin-top:18px;text-align:left;">
+            <p style="font-size:12.5px;font-weight:800;color:var(--text-secondary);margin-bottom:8px;">引っかかった単語（タップで男性ボイス復習）</p>
+            <div id="summary-missed-words" class="chip-row"></div>
+          </div>
+
+          <div class="grid-2 grid-2-stack" style="margin-top:22px;">
+            <button id="btn-summary-repeat" type="button" class="btn btn-gold">
+              ↺ 同じシナリオをもう一度
+            </button>
+            <button id="btn-summary-home" type="button" class="btn btn-ghost">
+              一覧へ戻る
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <!-- =========================================================================
+       FIXED BOTTOM ACTION DOCK (Visible ONLY during active Roleplay turn)
+       ========================================================================= -->
+  <div id="roleplay-dock" class="roleplay-dock hidden">
+    <div class="dock-inner">
+      <div class="dock-primary-row">
+        <button id="btn-mic-action" type="button" class="mic-main-btn">
+          <span id="mic-pulse-ring" class="mic-pulse-ring hidden"></span>
+          <span id="mic-icon-emoji" style="font-size:18px;line-height:1;">🎤</span>
+          <span class="mic-label-stack">
+            <span id="mic-btn-label">マイクで返答</span>
+            <span id="barge-in-badge" class="barge-sub-pill hidden">割り込みOK</span>
+          </span>
+        </button>
+
+        <button id="btn-retry-turn" type="button" class="retry-side-btn">
+          <span style="font-size:15px;line-height:1;">↺</span>
+          <span>もう一度<br />やり直す</span>
+        </button>
+      </div>
+
+      <div class="dock-secondary-row">
+        <button id="btn-play-model" type="button" class="btn btn-gold-soft dock-sub-btn">
+          🔊 お手本を聞く（男性）
+        </button>
+        <button id="btn-next-turn" type="button" class="btn btn-emerald-soft dock-sub-btn">
+          <span id="next-btn-label">完了して次へ ▶</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       CUSTOM CONFIRM MODAL (Zero window.confirm)
+       ========================================================================= -->
+  <div id="modal-confirm" class="modal-overlay hidden">
+    <div class="modal-scroll-wrap">
+      <div class="modal-card">
+        <h3 id="confirm-title" class="card-title">確認</h3>
+        <p id="confirm-message" class="card-desc" style="color:var(--text-secondary);margin-top:8px;"></p>
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:18px;">
+          <button id="btn-confirm-cancel" type="button" class="btn btn-ghost btn-sm">キャンセル</button>
+          <button id="btn-confirm-ok" type="button" class="btn btn-sm" style="background:var(--rose-500);color:#fff;">削除する</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       TOAST CONTAINER (Zero window.alert)
+       ========================================================================= -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- =========================================================================
+       APPLICATION JAVASCRIPT
+       ========================================================================= -->
+  <script>
+    'use strict';
+
+    /* =========================================================================
+       1. BUILT-IN IDIOM JAPANESE DICTIONARY (87 Core Hotel Idioms)
+       Used to auto-fill Japanese translations for plain-English legacy idioms.
+       ========================================================================= */
+    const IDIOM_JA_DICT = {
+      "made it in": "無事に到着した",
+      "run through": "手短にざっと説明する",
+      "get you settled in": "お部屋へ案内して落ち着いていただく",
+      "bear in mind": "ご留意いただく",
+      "wind down": "リラックスする・疲れを癒やす",
+      "bringing this to my attention": "お知らせいただく・ご指摘いただく",
+      "head up": "上階へ向かう",
+      "keep it down": "静かにする・音量を落とす",
+      "sort this out": "しっかり解決する・対処する",
+      "reach out": "気軽に連絡する",
+      "out of our control": "仕様上やむを得ない・制御できない",
+      "work around": "別の方法でうまく対処する",
+      "hang tight": "そのまま少し待つ",
+      "pass this along": "申し送る・引き継ぐ",
+      "make it up to you": "埋め合わせをする",
+      "keep our voices down": "声のトーンを落とす",
+      "goes against our policy": "当館の規約に反する",
+      "hands are tied": "規則上どうしようもない",
+      "call it a night": "今夜はお開きにする",
+      "step outside": "外へ出る",
+      "locked out": "締め出される（インキー）",
+      "pull up": "予約情報などを呼び出す",
+      "bear with me": "少々お待ちいただく",
+      "take care of": "対応する・手配して片付ける",
+      "all set": "準備完了・手続き完了",
+      "see what i can do": "できる限り調整してみる",
+      "up front": "前払いで・事前に",
+      "hold on to": "お預かりする・大切に保管する",
+      "keep you posted": "進捗をお知らせする",
+      "walk you through": "順を追って丁寧に説明する",
+      "light up": "点灯・点滅する",
+      "pick up": "購入する・手に入れる",
+      "head back": "戻る",
+      "laid out": "分かりやすく記載されている",
+      "sign up for": "申し込む・登録する",
+      "get that wrapped up": "手続きを終わらせる",
+      "settle up": "精算を完了する",
+      "hang on to": "大切に保管する・持っておく",
+      "switch over to": "〜へ切り替える",
+      "factor in": "（日数などを）見込む・織り込む",
+      "double-check": "念のため再確認する",
+      "cutting it close": "時間がギリギリである",
+      "play it safe": "安全を期す・念には念を入れる",
+      "sort out": "手配して片付ける",
+      "sorted out": "きれいに手配・解決された状態",
+      "on your own": "ご自身で・各自で",
+      "cracking open": "（窓を）少し開ける",
+      "cool things down": "室温を下げる",
+      "bear with us": "何卒ご容赦・ご理解いただく",
+      "clear up": "はっきり説明する・誤解を解く",
+      "cover the cost": "費用を賄う・充当する",
+      "get out of hand": "事態がこじれる",
+      "keep in mind": "ご留意いただく・念頭に置く",
+      "clear off": "（ベッドの上を）片付ける",
+      "get caught up": "（シーツなどに）巻き込まれる",
+      "make sure": "確実に〜する・必ず気をつける",
+      "throw them away": "捨ててしまう・処分する",
+      "pass on": "（清掃を）パスする・見送る",
+      "swing by": "ふらっと立ち寄る",
+      "set off": "（警報を）鳴らす・作動させる",
+      "air out": "換気する",
+      "kicks on": "自動で動き出す",
+      "mess with": "いじる・操作する",
+      "shut it off": "電源を切る・止める",
+      "flip it back on": "スイッチを入れ直す",
+      "leave behind": "置いていく・放置する",
+      "step in": "制止する・介入して止める",
+      "make an exception": "例外・特例を認める",
+      "take these rules seriously": "規約を厳正に運用する",
+      "go along with": "（要請・規約に）応じる・従う",
+      "turn up": "（失くし物が）見つかる",
+      "turns up": "（失くし物が）見つかる",
+      "wipe out": "旧設定を完全にリセット・無効化する",
+      "swap out": "新しいものと交換する",
+      "on hand": "手元に（現金などが）ある",
+      "set up": "（新しい鍵を）設定・準備しておく",
+      "max out": "上限に達する・最大〜まで",
+      "look into": "確認する・調べる",
+      "work out": "結果的に〜になる（安くなる）",
+      "pick them up": "（荷物を）引き取る",
+      "pick it up": "（荷物を）引き取る",
+      "breaks down": "内訳・分類される",
+      "break down": "分けて内訳を説明する",
+      "safe travels": "お気をつけて（出発時の挨拶）",
+      "keep an eye on": "責任をもって預かる",
+      "track down": "探し出す・突き止める",
+      "keep your voices down": "声のボリュームを抑える",
+    };
+
+    /* =========================================================================
+       2. POLISHED 5 PRESET 3-TURN SCENARIOS (With en = ja Idioms)
+       ========================================================================= */
+    const PRESET_SCENARIOS_TEXT = `===
+TITLE: アーリーチェックイン交渉（16時基準・1時間1000円前払い）
+TAG: チェックイン, 料金, ポリシー
+ACCENT: en-US
+IDIOMS: see what I can do = できる限り調整してみる | get you settled in = お部屋へ案内して落ち着いていただく | up front = 前払いで・事前に | hold on to = お預かりする・大切に保管する | keep you posted = 進捗をお知らせする
+G: Hey, I just got off a brutal red-eye flight and I'm completely wiped out. Any chance you can hook me up with an early check-in right now? I know it's barely past 10, but I really just need a bed.
+G_JA: いやー深夜便の過酷なフライト上がりで完全に死んでるんだよね。今すぐアーリーチェックインって融通きいたりしない？まだ10時過ぎなのは分かってるけど、マジでベッドに倒れ込みたくてさ。
+S: I totally hear you after a brutal flight, and let me see what I can do for you. Our standard check-in and room access start at 4:00 PM, and early access depends on last night's occupancy and housekeeping today, so the earliest we can usually get you settled in is around noon.
+S_JA: 長時間のフライトでお疲れのお気持ち、よく分かります。できる限り調整してみますね。通常のチェックインおよびご入室は16時からで、早めのご案内は前日の稼働や当日の清掃状況次第となるため、早くとも正午前後からのお部屋ご案内をお願いしております。
+G: Noon works totally fine for me—I can kill a couple hours at a cafe nearby. Wait, before I get my hopes up, is there a catch or any extra fee for checking in early?
+G_JA: 正午なら全然オッケーだよ、近くのカフェで2時間くらい潰せるし。あ、期待しすぎる前に確認しとくけど、アーリーチェックインって何か条件とか追加料金ある？
+S: Good thing you asked—early check-in isn't complimentary, I'm afraid. It's 1,000 yen per hour counted back from our standard 4:00 PM check-in time, paid up front, so checking in at noon would come to 4,000 yen.
+S_JA: ご確認いただきありがとうございます。恐れ入りますがアーリーチェックインは有料となっております。通常のチェックイン時間である16時を基準に1時間につき1,000円の前払い料金がかかりますので、正午からのご入室ですと4,000円となります。
+G: Four thousand yen to crash four hours early? Honestly, totally worth it right now. Can I just ditch my suitcase here while I grab some coffee and swing back around noon?
+G_JA: 4時間早く寝られるなら4,000円？正直今の状態だと全然アリだわ。じゃあコーヒー飲みに行ってる間スーツケースここに預けて、正午ごろ戻ってきてもいい？
+S: Absolutely—I'd be happy to hold on to your luggage right here at the desk while you unwind. I'll check in with housekeeping as soon as your room clears and keep you posted when you get back around noon.
+S_JA: もちろんです、ゆっくりされている間お荷物はフロントでしっかりお預かりいたします。お部屋の清掃が完了し次第ハウスキーピングに確認しておき、正午ごろお戻りになった際にすぐご案内できるようお知らせいたしますね。
+===
+TITLE: グループ宿泊のエレベーター仕様＆鍵交換（上限2枚）
+TAG: エレベーター, セキュリティ, グループ
+ACCENT: en-US
+IDIOMS: walk you through = 順を追って丁寧に説明する | light up = 点灯・点滅する | hands are tied = 規則上どうしようもない | work around = 別の方法でうまく対処する | reach out = 気軽に連絡する
+G: Yo, I think your elevator's totally trippin'. My buddies are staying up on the 7th floor, and no matter how many times I smash the button, it literally won't let me go up there.
+G_JA: おい、ここのエレベーター完全にバグってるよ。ダチが7階に泊まってるのに、何度ボタン連打してもマジで上に行けないんだけど。
+S: Sorry for the confusion there—let me walk you through how our elevators work. Once you tap your key card on the panel inside, only your own floor will light up automatically for security reasons, so the elevator won't stop on any other guest floors.
+S_JA: 分かりづらく申し訳ございません、エレベーターの仕組みをご案内しますね。庫内のパネルにルームキーをタッチすると、セキュリティ上ご自身の階だけが自動で点滅して押せる仕様になっており、他の客室階には止まらないようになっております。
+G: Wait, for real? That's wild—I've never seen a setup like that before. So can you just hook us up with one extra key for each room so we can bounce back and forth without a hassle?
+G_JA: え、マジで？すげえ仕様だな、そんなの初めて見たわ。じゃあお互い気楽に行き来できるように、それぞれの部屋にもう1枚ずつ追加で鍵くれない？
+S: I wish I could help you out with that, but my hands are tied since we can only issue up to two keys per room. The easiest way to work around it is either meeting down here in the lobby or swapping one key card with your friends so you can each access the other floor.
+S_JA: そうして差し上げたいところなのですが、1室につき最大2枚までの発行と決まっておりまして。一番スムーズな対処法は、こちらロビーで待ち合わせていただくか、お互いのルームキーを1枚ずつ交換していただく形になります。
+G: Oh, swapping one key card actually makes a ton of sense—didn't even think of that. We won't get locked out of the main entrance late at night if we swap, right?
+G_JA: あー、鍵を1枚交換するの普通に賢いな、全然思いつかなかったわ。ちなみに交換しても深夜に本館の玄関から締め出されたりとかはしないよね？
+S: Not at all—any active room key will unlock the main entrance during our overnight auto-lock hours from 1:00 AM to 6:00 AM using the panel on the left wall outside. If you guys run into any trouble at all, just reach out by dialing 08 from your room.
+S_JA: ご安心ください、有効なルームキーであれば深夜1時から朝6時のオートロック時間帯でも、玄関左手の壁パネルで問題なく解錠できます。何かお困りのことがあれば、いつでもお部屋から内線08までご連絡くださいね。
+===
+TITLE: 別館案内ラッシュ（無料水なし・24hオートロック・Wi-Fi・内線*08）
+TAG: 別館, 館内案内, Wi-Fi
+ACCENT: en-US
+IDIOMS: pick up = 購入する・手に入れる | bear in mind = ご留意いただく | head back = 戻る | laid out = 分かりやすく記載されている | reach out = 気軽に連絡する
+G: Hey, quick question before I head over to the annex—do you guys stock any free bottled water in the rooms? I've been walking all afternoon and I'm seriously parched.
+G_JA: ねえ、別館に向かう前に1つだけ聞いていい？部屋に無料のペットボトルの水って置いてある？午後ずっと歩き回ってマジで喉カラカラでさ。
+S: We actually don't provide complimentary bottled water in the rooms, I'm afraid. You can pick up a cold drink from the vending machine right here in the first-floor lobby, or grab whatever you need at the convenience stores and supermarket nearby.
+S_JA: 恐れ入りますが、客室に無料のペットボトル水のご用意はございません。こちら1階ロビーの自動販売機でお求めいただくか、近隣のコンビニやスーパーをご利用いただけます。
+G: Cool, I'll definitely hit up the vending machine on my way out. Oh, and how do I even get into the annex? My buddy said there's no front desk or staff over there, so I don't wanna get stuck outside.
+G_JA: オッケー、出る時に自販機寄ってくわ。あ、あと別館ってどうやって入るの？ダチが向こうはフロントもスタッフもいないって言ってたから、外で締め出されたくなくてさ。
+S: Good catch—since the annex has no front desk or on-site staff, the entrance stays auto-locked 24 hours a day. Exiting is always automatic, but please bear in mind that you'll need to tap your key card on the panel to the right of the door every time you head back in.
+S_JA: いい点にお気づきですね。別館はフロントも常駐スタッフもいないため、玄関は24時間オートロックとなっております。中から出る時はいつでも自動で開きますが、外からお戻りの際は毎回玄関右手のパネルにカードキーをタッチしていただく点だけご留意ください。
+G: Right-hand panel, got it. One last thing—for the Wi-Fi over there, I just scan that QR code in the room, right? And if I need the front desk later, do I still just dial 08?
+G_JA: 右手のパネルね、了解。最後にもう1つだけ、向こうのWi-Fiって部屋のQRコード読み込めばいいんだよね？あと後でフロントに用ができたら普通に08で繋がる？
+S: Actually, the in-room QR code is for the main building only, so for the annex you'll find a separate Wi-Fi guide laid out on the table in your room. And if anything comes up at all, please feel free to reach out to us anytime by dialing star 08 from your annex phone.
+S_JA: 実は室内のQRコードは本館のみとなっておりまして、別館のWi-Fi情報はお部屋のテーブル上に別途案内をご用意しております。また、何かございましたら別館のお電話から「＊08」をダイヤルして、いつでもお気軽にご連絡ください。
+===
+TITLE: 荷物配送①（佐川NGの民泊→ヤマト代替・前日正午＆概算デポジット）
+TAG: 荷物配送, ヤマト, ポリシー
+ACCENT: en-US
+IDIOMS: sign up for = 申し込む・登録する | work around = 別の方法でうまく対処する | get that wrapped up = 手続きを終わらせる | up front = 前払いで・事前に | settle up = 精算を完了する | hang on to = 大切に保管する・持っておく
+G: Hey, I really don't wanna haul this monster suitcase on the train to Kyoto tomorrow—it's gonna be a total nightmare during rush hour. I booked a cool Airbnb over there with no front desk, just a lockbox. Any chance I can ship my bag from here?
+G_JA: なあ、明日京都行きの電車でこのクソ重いスーツケース引きずりたくないんだよ、ラッシュアワーだとマジで地獄じゃん。向こうはフロントなしでキーボックスだけのオシャレな民泊予約したんだけど、ここから荷物送れる？
+S: We actually have two shipping options, though with an Airbnb we'll need to work around a few rules. Normally guests sign up for Sagawa's hands-free service themselves, but Sagawa can't deliver to unstaffed places like Airbnbs, airports, or non-participating hotels—so as a backup, we can ship it through Yamato Transport right here at the front desk instead.
+S_JA: 配送オプションは2つございますが、民泊ですと少し条件を回避する形になります。通常はお客様ご自身で佐川の手ぶらサービスをお申し込みいただくのですが、スタッフ不在の民泊や空港、非対応ホテルには送れないため、代替案としてこちらフロントでヤマト運輸の発送を承れます。
+G: Oh, sweet—handling it right here sounds way easier anyway. Wait, what's the catch though? I'm guessing the cutoff time and payment rules with Yamato are a little different from Sagawa, right?
+G_JA: おっ最高じゃん、ここで手続きできるならむしろそっちの方が楽だし。あ、でもちょっと待って、何か条件あるの？ヤマトの締切時間とか支払いのルール、佐川とはちょっと違う感じだよね？
+S: Good catch—there are two things to keep in mind with Yamato. First, you'll need to get that wrapped up by noon the day before your check-out date. Second, since the exact fee is confirmed later, we collect a slightly higher estimate up front as a small deposit.
+S_JA: よくお気づきですね、ヤマトの場合は2点ほど条件が異なります。まず、手続きは必ずチェックアウト予定日の前日正午までに完了していただく必要がございます。また、正確な送料が後から確定するため、概算で少し多めの金額を少額のデポジットとして事前にお預かりしております。
+G: Hold up, so I'm paying extra at first? Just wanna make sure I'm not getting ripped off—when do I actually get the leftover cash back, and what do I need to do next?
+G_JA: ちょっと待って、最初は多めに払うってこと？ぼったくられないか一応確認しときたいんだけど、余ったお金っていつ戻ってくるの？あと次は何すればいい？
+S: Nothing to worry about—once the final shipping charge is confirmed, we'll refund the difference and settle up with you before check-out. Just hang on to your receipt, and bring your packed bag down before noon tomorrow so we can take care of everything.
+S_JA: ご安心ください、実際の送料が確定次第、チェックアウトまでに差額をご返金して精算を完了いたします。お渡しする控えだけ大切に保管いただき、荷造りが済みましたら明日の正午までにフロントへお持ちいただければすべて手配いたします。
+===
+TITLE: 空調クレーム（本館一括管理・窓＆電源調整 vs 別館個別制御）
+TAG: 空調, クレーム, 本館・別館
+ACCENT: en-US
+IDIOMS: out of our control = 仕様上やむを得ない・制御できない | on your own = ご自身で・各自で | cracking open = （窓を）少し開ける | cool things down = 室温を下げる | bear with us = 何卒ご容赦・ご理解いただく | reach out = 気軽に連絡する
+G: Dude, I'm literally baking up in my room right now—it feels like a sauna. I've been messing around with the wall thermostat for twenty minutes and it refuses to switch over to A/C. Is the unit busted, or what gives?
+G_JA: ちょっと、部屋がマジで蒸し風呂状態なんだけど、サウナかよ。20分も壁のリモコンいじり倒してるのに全く冷房に切り替わらないんだよね。故障してるの？どういうこと？
+S: I'm really sorry about how warm it feels in there—I know how uncomfortable that can be. The unit isn't broken, though; our main building runs on a centrally managed system that switches seasonally depending on the weather, so toggling between heating and cooling individually is out of our control.
+S_JA: お部屋が暑く大変ご不快な思いをさせ申し訳ございません。故障ではないのですが、当ホテルの本館は全館一括管理となっており、季節やその日の気温に応じて一括で切り替えておりますため、お客様側で自由に冷暖房を切り替えることができない仕様となっております。
+G: Wait, are you serious right now? My buddy's staying over in the annex and he just texted me that he's blasting his A/C with zero issues. So what, am I just supposed to sit up there and sweat it out all night?
+G_JA: え、それマジで言ってんの？別館に泊まってるダチからさっきメッセージ来て、普通にクーラーガンガンにかけて快適だって言ってたぞ。じゃあ俺は一晩中あの部屋で汗だくになって耐えろってこと？
+S: Good catch, and I totally see why that's frustrating—our annex rooms do have individual units so guests can adjust the settings on their own, whereas the main building shares one central system. For now, turning the unit off and cracking open the window is the quickest way to cool things down, and you can always close it or turn the unit back on if it gets chilly.
+S_JA: よくご存じですね、ご不満に思われるお気持ちもよく分かります。別館のお部屋は個別空調のため自由に調整していただけますが、本館は全館共通の一括システムとなっております。ひとまず空調を切って窓を少し開けていただくのが一番早く室温を下げられますし、寒くなったら閉めたり電源を入れ直したりしてご調整いただけます。
+G: Alright, I guess I'll head back up and give the window a shot. Kinda wish I'd known about the main building versus annex thing before I booked, though.
+G_JA: 分かったよ、とりあえず部屋戻って窓開けて試してみるわ。まあ予約する前に本館と別館の違い知っときたかったけどね。
+S: I completely understand your frustration, and we really appreciate you taking it in stride. Please bear with us tonight, and if you're still uncomfortable or need anything else at all, don't hesitate to reach out by dialing 08 anytime.
+S_JA: ご不満のお気持ちはもっともです、快くご対応いただきありがとうございます。今夜は何卒ご容赦いただき、それでも過ごしづらい場合やほかに必要なものがございましたら、いつでも内線08までお気軽にご連絡ください。
+===`;
+
+    const STORAGE_KEYS = {
+      SCENARIOS: 'fdrp_scenarios_v1',
+      SETTINGS: 'fdrp_settings_v1',
+      SCORES: 'fdrp_scores_v1',
+    };
+
+    const LEGACY_KEYS = {
+      SCENARIOS: 'fd_rp_scenarios_v1',
+      SETTINGS: 'fd_rp_settings_v1',
+      SCORES: 'fd_rp_best_scores_v1',
+    };
+
+    const DEFAULT_SETTINGS = {
+      // Guest voice & playback behavior
+      guestVoiceMode: 'auto', // 'auto' | 'en-US' | 'en-GB' | 'en-AU' | 'en-IN' | 'random' | 'voice:<URI>'
+      guestRate: 1.0,
+      autoPlayGuestOnTurn: true,
+      retryAutoPlayGuest: true,
+
+      // Idiom Japanese translation default (synced with Roleplay inline toggle)
+      showIdiomJa: true,
+
+      // Staff Male voice settings
+      staffVoiceURI: 'auto_male',
+      staffRate: 0.95,
+      staffPitch: 0.92,
+
+      // Celebration feedback SE & praise voice
+      feedbackSeEnabled: true,
+      feedbackVoiceEnabled: true,
+      feedbackThreshold: 80,
+      greatPhrases: 'Great! | Awesome! | Nice job!',
+      perfectPhrases: 'Perfect! | Excellent! | Spot on!',
+      greatUrl: '',
+      perfectUrl: '',
+
+      // Optional ElevenLabs API
+      elEnabled: false,
+      elApiKey: '',
+      elModelId: 'eleven_multilingual_v2',
+      elGuestVoiceId: '',
+      elStaffVoiceId: '',
+    };
+
+    /* =========================================================================
+       3. STORAGE, TOAST, CLIPBOARD & CONFIRM HELPERS
+       ========================================================================= */
+    const SafeStorage = {
+      get(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (err) {
+          console.warn('localStorage read failed:', err);
+          return fallback;
+        }
+      },
+      set(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+          return true;
+        } catch (err) {
+          console.warn('localStorage write failed:', err);
+          showToast('端末ストレージへの保存に失敗しました', 'error');
+          return false;
+        }
+      },
+    };
+
+    function uid() {
+      return 'sc_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const cls = type === 'success' ? 'toast-success' : type === 'error' ? 'toast-error' : 'toast-info';
+      el.className = `toast ${cls}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(-6px)';
+        setTimeout(() => el.remove(), 260);
+      }, 2800);
+    }
+
+    /**
+     * Copies text using document.execCommand('copy') first for iFrame/Android Chrome reliability,
+     * with navigator.clipboard.writeText as fallback.
+     */
+    function copyTextToClipboard(text) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        ta.style.top = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) return Promise.resolve(true);
+      } catch (e) {}
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text).then(() => true).catch(() => false);
+      }
+      return Promise.resolve(false);
+    }
+
+    let confirmCallback = null;
+    function showConfirmModal(title, message, onConfirm, okLabel = '削除する') {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-message').textContent = message;
+      document.getElementById('btn-confirm-ok').textContent = okLabel;
+      confirmCallback = onConfirm;
+      document.getElementById('modal-confirm').classList.remove('hidden');
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('modal-confirm').classList.add('hidden');
+      confirmCallback = null;
+    }
+
+    /* =========================================================================
+       4. IDIOM BILINGUAL PARSER, DICTIONARY LOOKUP & NORMALIZER
+       Supports:
+         - English = 日本語訳
+         - English: 日本語訳 / English：日本語訳
+         - English (日本語訳) / English（日本語訳）
+         - Plain English (auto-looked up in IDIOM_JA_DICT)
+       ========================================================================= */
+    function lookupIdiomJa(enPhrase) {
+      if (!enPhrase) return '';
+      const key = String(enPhrase)
+        .trim()
+        .toLowerCase()
+        .replace(/[’‘`]/g, "'")
+        .replace(/\s+/g, ' ');
+      if (IDIOM_JA_DICT[key]) return IDIOM_JA_DICT[key];
+      const stripped = key.replace(/^[.,!?;:"']+|[.,!?;:"']+$/g, '');
+      return IDIOM_JA_DICT[stripped] || '';
+    }
+
+    function normalizeIdiomItem(item) {
+      if (!item) return null;
+
+      // Already an object { en, ja }
+      if (typeof item === 'object') {
+        const en = String(item.en || '').trim();
+        if (!en) return null;
+        const ja = String(item.ja || '').trim() || lookupIdiomJa(en);
+        return { en, ja };
+      }
+
+      // Raw string from text import or legacy localStorage array
+      const raw = String(item).trim();
+      if (!raw) return null;
+
+      let en = raw;
+      let ja = '';
+
+      // 1. Check '=' or '＝'
+      const eqMatch = raw.match(/^([^=＝]+?)\s*[=＝]\s*(.+)$/);
+      if (eqMatch) {
+        en = eqMatch[1].trim();
+        ja = eqMatch[2].trim();
+      } else {
+        // 2. Check ':' or '：'
+        const colonMatch = raw.match(/^([^:：]+?)\s*[:：]\s*(.+)$/);
+        if (colonMatch) {
+          en = colonMatch[1].trim();
+          ja = colonMatch[2].trim();
+        } else {
+          // 3. Check trailing '(...)' or '（...）'
+          const parenMatch = raw.match(/^(.+?)\s*[（(]([^()（）]+)[）)]\s*$/);
+          if (parenMatch) {
+            en = parenMatch[1].trim();
+            ja = parenMatch[2].trim();
+          }
+        }
+      }
+
+      if (!en) return null;
+      if (!ja) ja = lookupIdiomJa(en);
+      return { en, ja };
+    }
+
+    function normalizeScenarioObject(sc) {
+      if (!sc || typeof sc !== 'object') return null;
+      const turns = Array.isArray(sc.turns)
+        ? sc.turns
+            .filter((t) => t && (t.guest || t.staff))
+            .map((t) => ({
+              guest: String(t.guest || '').trim(),
+              guestJa: String(t.guestJa || '').trim(),
+              guestAudio: String(t.guestAudio || '').trim(),
+              staff: String(t.staff || '').trim(),
+              staffJa: String(t.staffJa || '').trim(),
+              staffAudio: String(t.staffAudio || '').trim(),
+            }))
+        : [];
+
+      if (turns.length === 0) return null;
+
+      const seenEn = new Set();
+      const idioms = [];
+      for (const rawItem of Array.isArray(sc.idioms) ? sc.idioms : []) {
+        const norm = normalizeIdiomItem(rawItem);
+        if (!norm) continue;
+        const dedupeKey = norm.en.toLowerCase();
+        if (seenEn.has(dedupeKey)) continue;
+        seenEn.add(dedupeKey);
+        idioms.push(norm);
+      }
+
+      const tags = Array.isArray(sc.tags)
+        ? sc.tags.map((t) => String(t).trim()).filter(Boolean)
+        : [];
+
+      return {
+        id: sc.id || uid(),
+        title: String(sc.title || '無題のシナリオ').trim(),
+        tags,
+        accent: String(sc.accent || 'en-US').trim() || 'en-US',
+        idioms,
+        turns,
+      };
+    }
+
+    function parseScenariosText(rawText) {
+      const blocks = String(rawText || '')
+        .split(/^===\s*$/m)
+        .map((b) => b.trim())
+        .filter(Boolean);
+
+      const parsed = [];
+      for (const block of blocks) {
+        const lines = block.split(/\r?\n/);
+        let title = '';
+        let tags = [];
+        let accent = 'en-US';
+        let idioms = [];
+        const turns = [];
+        let currentTurn = null;
+
+        const createTurn = () => ({
+          guest: '',
+          guestJa: '',
+          guestAudio: '',
+          staff: '',
+          staffJa: '',
+          staffAudio: '',
+        });
+
+        const flushTurn = () => {
+          if (currentTurn && (currentTurn.guest || currentTurn.staff)) {
+            turns.push(currentTurn);
+          }
+          currentTurn = null;
+        };
+
+        for (const rawLine of lines) {
+          const line = rawLine.trim();
+          if (!line || line.startsWith('#')) continue;
+          const m = line.match(/^([A-Z_]+)\s*:\s*(.*)$/);
+          if (!m) continue;
+          const key = m[1];
+          const val = m[2].trim();
+
+          if (key === 'TITLE') {
+            title = val;
+          } else if (key === 'TAG' || key === 'TAGS') {
+            tags = val.split(/[,、]/).map((t) => t.trim()).filter(Boolean);
+          } else if (key === 'ACCENT') {
+            accent = val || 'en-US';
+          } else if (key === 'IDIOMS') {
+            const parts = val.split('|').map((s) => s.trim()).filter(Boolean);
+            for (const part of parts) {
+              const norm = normalizeIdiomItem(part);
+              if (norm) idioms.push(norm);
+            }
+          } else if (key === 'G') {
+            if (currentTurn && (currentTurn.guest || currentTurn.staff)) flushTurn();
+            if (!currentTurn) currentTurn = createTurn();
+            currentTurn.guest = val;
+          } else if (key === 'G_JA') {
+            if (!currentTurn) currentTurn = createTurn();
+            currentTurn.guestJa = val;
+          } else if (key === 'G_AUDIO') {
+            if (!currentTurn) currentTurn = createTurn();
+            currentTurn.guestAudio = val;
+          } else if (key === 'S') {
+            if (!currentTurn) currentTurn = createTurn();
+            currentTurn.staff = val;
+          } else if (key === 'S_JA') {
+            if (!currentTurn) currentTurn = createTurn();
+            currentTurn.staffJa = val;
+          } else if (key === 'S_AUDIO') {
+            if (!currentTurn) currentTurn = createTurn();
+            currentTurn.staffAudio = val;
+          }
+        }
+        flushTurn();
+
+        const normalized = normalizeScenarioObject({
+          id: uid(),
+          title: title || '無題のシナリオ',
+          tags,
+          accent,
+          idioms,
+          turns,
+        });
+        if (normalized) parsed.push(normalized);
+      }
+      return parsed;
+    }
+
+    function serializeScenario(sc) {
+      const norm = normalizeScenarioObject(sc);
+      if (!norm) return '';
+      const lines = ['==='];
+      lines.push(`TITLE: ${norm.title}`);
+      if (norm.tags.length > 0) lines.push(`TAG: ${norm.tags.join(', ')}`);
+      if (norm.accent) lines.push(`ACCENT: ${norm.accent}`);
+      if (norm.idioms.length > 0) {
+        const idiomParts = norm.idioms.map((id) => (id.ja ? `${id.en} = ${id.ja}` : id.en));
+        lines.push(`IDIOMS: ${idiomParts.join(' | ')}`);
+      }
+      for (const t of norm.turns) {
+        if (t.guest) lines.push(`G: ${t.guest}`);
+        if (t.guestJa) lines.push(`G_JA: ${t.guestJa}`);
+        if (t.guestAudio) lines.push(`G_AUDIO: ${t.guestAudio}`);
+        if (t.staff) lines.push(`S: ${t.staff}`);
+        if (t.staffJa) lines.push(`S_JA: ${t.staffJa}`);
+        if (t.staffAudio) lines.push(`S_AUDIO: ${t.staffAudio}`);
+      }
+      lines.push('===');
+      return lines.join('\n');
+    }
+
+    function serializeAllScenarios(list) {
+      return list.map(serializeScenario).filter(Boolean).join('\n\n');
+    }
+
+    /* =========================================================================
+       5. WEB AUDIO API CELEBRATION SE SYNTHESIZER (100% Offline)
+       ========================================================================= */
+    class ChimeSynth {
+      constructor() {
+        this.ctx = null;
+        this.activeNodes = [];
+      }
+
+      unlock() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return null;
+          if (!this.ctx) this.ctx = new AudioCtx();
+          if (this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+          return this.ctx;
+        } catch (err) {
+          console.warn('AudioContext unlock failed:', err);
+          return null;
+        }
+      }
+
+      stopAll() {
+        for (const node of this.activeNodes) {
+          try { node.stop(); } catch (e) {}
+          try { node.disconnect(); } catch (e) {}
+        }
+        this.activeNodes = [];
+      }
+
+      _playBellNote(ctx, freq, startTime, duration, volume = 0.22, shimmer = true) {
+        const gain = ctx.createGain();
+        gain.connect(ctx.destination);
+        gain.gain.setValueAtTime(0.0001, startTime);
+        gain.gain.linearRampToValueAtTime(volume, startTime + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+        const osc1 = ctx.createOscillator();
+        osc1.type = 'triangle';
+        osc1.frequency.setValueAtTime(freq, startTime);
+        osc1.connect(gain);
+        osc1.start(startTime);
+        osc1.stop(startTime + duration + 0.02);
+        this.activeNodes.push(osc1);
+
+        if (shimmer) {
+          const hGain = ctx.createGain();
+          hGain.connect(ctx.destination);
+          hGain.gain.setValueAtTime(0.0001, startTime);
+          hGain.gain.linearRampToValueAtTime(volume * 0.34, startTime + 0.012);
+          hGain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration * 0.72);
+
+          const osc2 = ctx.createOscillator();
+          osc2.type = 'sine';
+          osc2.frequency.setValueAtTime(freq * 2, startTime);
+          osc2.connect(hGain);
+          osc2.start(startTime);
+          osc2.stop(startTime + duration + 0.02);
+          this.activeNodes.push(osc2);
+        }
+      }
+
+      // 95%+ 4-note fanfare (C5 -> E5 -> G5 -> C6)
+      playPerfectFanfare() {
+        const ctx = this.unlock();
+        if (!ctx) return;
+        this.stopAll();
+        const now = ctx.currentTime + 0.015;
+        const notes = [
+          { freq: 523.25, off: 0.0, dur: 0.24, vol: 0.2 },
+          { freq: 659.25, off: 0.075, dur: 0.24, vol: 0.22 },
+          { freq: 783.99, off: 0.15, dur: 0.26, vol: 0.23 },
+          { freq: 1046.5, off: 0.225, dur: 0.56, vol: 0.26 },
+        ];
+        notes.forEach((n) => this._playBellNote(ctx, n.freq, now + n.off, n.dur, n.vol, true));
+        this._playBellNote(ctx, 783.99, now + 0.225, 0.48, 0.1, false);
+      }
+
+      // Threshold..94% 3-note ascending chime (C5 -> E5 -> G5)
+      playGreatChime() {
+        const ctx = this.unlock();
+        if (!ctx) return;
+        this.stopAll();
+        const now = ctx.currentTime + 0.015;
+        const notes = [
+          { freq: 523.25, off: 0.0, dur: 0.22, vol: 0.2 },
+          { freq: 659.25, off: 0.085, dur: 0.24, vol: 0.22 },
+          { freq: 783.99, off: 0.17, dur: 0.44, vol: 0.24 },
+        ];
+        notes.forEach((n) => this._playBellNote(ctx, n.freq, now + n.off, n.dur, n.vol, true));
+      }
+
+      playNeutralTone() {
+        const ctx = this.unlock();
+        if (!ctx) return;
+        this.stopAll();
+        const now = ctx.currentTime + 0.015;
+        this._playBellNote(ctx, 392.0, now, 0.14, 0.06, false);
+        this._playBellNote(ctx, 349.23, now + 0.09, 0.18, 0.05, false);
+      }
+
+      playSummaryVictory(isPerfect) {
+        const ctx = this.unlock();
+        if (!ctx) return;
+        this.stopAll();
+        const now = ctx.currentTime + 0.015;
+        const seq = isPerfect
+          ? [523.25, 659.25, 783.99, 987.77, 1046.5]
+          : [523.25, 659.25, 783.99, 1046.5];
+        seq.forEach((freq, idx) => {
+          const isLast = idx === seq.length - 1;
+          this._playBellNote(ctx, freq, now + idx * 0.08, isLast ? 0.65 : 0.24, isLast ? 0.26 : 0.2, true);
+        });
+      }
+    }
+
+    /* =========================================================================
+       6. SMART MALE VOICE PRIORITY & MODULAR AUDIO ENGINE
+       ========================================================================= */
+    const ANDROID_MALE_VOICE_IDS = [
+      'en-us-x-iom', 'en-us-x-iol', 'en-us-x-tpd', 'en-us-x-tpc',
+      'en-gb-x-rjs', 'en-gb-x-gbd', 'en-gb-x-gbb',
+      'en-au-x-aub', 'en-au-x-aud',
+      'en-in-x-end', 'en-in-x-ene',
+    ];
+
+    const MALE_NAME_REGEX = /\b(male|man|david|guy|matthew|alex|daniel|mark|andrew|brian|aaron|fred|arthur|george|james|christopher|eric|ryan|liam|william|roger|steffan|oliver|thomas|gordon|joey|justin|russell)\b/i;
+
+    const FEMALE_EXCLUDE_REGEX = /(\b(female|woman|samantha|victoria|zira|aria|jenny|karen|moira|tessa|sara|michelle|emma|amy|joanna|kendra|kimberly|salli|ivy)\b|en-[a-z]{2}-x-(sfg|tpf|gba|gbc)|\b(sfg|tpf)\b)/i;
+
+    class AudioEngine {
+      constructor() {
+        this.voices = [];
+        this.isPlaying = false;
+        this.currentAudio = null;
+        this.currentAbort = null;
+        this.currentRole = null; // 'guest' | 'staff' | 'word' | 'feedback'
+        this.onStateChange = null;
+        this.onVoicesLoaded = null;
+        this.playToken = 0;
+        this.feedbackTimer = null;
+
+        this._initVoices();
+      }
+
+      _initVoices() {
+        if (!('speechSynthesis' in window)) return;
+        const load = () => {
+          const all = window.speechSynthesis.getVoices() || [];
+          this.voices = all.filter((v) => /^en[-_]/i.test(v.lang));
+          if (typeof this.onVoicesLoaded === 'function') {
+            this.onVoicesLoaded(this.voices);
+          }
+        };
+        load();
+        if (window.speechSynthesis.onvoiceschanged !== undefined) {
+          window.speechSynthesis.onvoiceschanged = load;
+        }
+        setTimeout(load, 350);
+        setTimeout(load, 1100);
+        setTimeout(load, 2200);
+      }
+
+      _voiceKey(voice) {
+        return `${voice.name || ''} ${voice.voiceURI || ''}`.toLowerCase();
+      }
+
+      isFemaleVoice(voice) {
+        if (!voice) return false;
+        return FEMALE_EXCLUDE_REGEX.test(this._voiceKey(voice));
+      }
+
+      isMaleVoice(voice) {
+        if (!voice) return false;
+        const hay = this._voiceKey(voice);
+        if (FEMALE_EXCLUDE_REGEX.test(hay)) return false;
+        for (const id of ANDROID_MALE_VOICE_IDS) {
+          if (hay.includes(id)) return true;
+        }
+        return MALE_NAME_REGEX.test(hay);
+      }
+
+      pickGuestVoice(mode = 'auto', accentHint = 'en-US') {
+        if (this.voices.length === 0) return null;
+
+        if (mode && mode.startsWith('voice:')) {
+          const uri = mode.slice(6);
+          const exact = this.voices.find((v) => v.voiceURI === uri);
+          if (exact) return exact;
+        }
+
+        if (mode === 'random') {
+          return this.voices[Math.floor(Math.random() * this.voices.length)];
+        }
+
+        const targetLang = mode && mode !== 'auto' ? mode : accentHint || 'en-US';
+        const normTarget = targetLang.replace('_', '-').toLowerCase();
+        const langPool = this.voices.filter((v) => v.lang.replace('_', '-').toLowerCase().startsWith(normTarget));
+        if (langPool.length > 0) {
+          const google = langPool.find((v) => /google/i.test(v.name));
+          return google || langPool[0];
+        }
+
+        const usGoogle = this.voices.find((v) => /en[-_]US/i.test(v.lang) && /google/i.test(v.name));
+        return usGoogle || this.voices.find((v) => /en[-_]US/i.test(v.lang)) || this.voices[0];
+      }
+
+      /**
+       * Prioritizes Male English voice for Staff model, 1-word drill, and Idiom chip playback.
+       * Automatically lowers pitch to <= 0.82 if no male voice is exposed on device.
+       */
+      resolveStaffMaleVoice(cfg = state.settings) {
+        const staffURI = cfg.staffVoiceURI || 'auto_male';
+        const configuredPitch = parseFloat(cfg.staffPitch) || 0.92;
+
+        if (staffURI && staffURI !== 'auto_male') {
+          const exact = this.voices.find((v) => v.voiceURI === staffURI);
+          if (exact) {
+            const isMale = this.isMaleVoice(exact);
+            return {
+              voice: exact,
+              pitch: configuredPitch,
+              isDetectedMale: isMale,
+              usedPitchFallback: false,
+              label: `${exact.name} (${exact.lang})${isMale ? ' [男性候補]' : ''}`,
+            };
+          }
+        }
+
+        const maleVoices = this.voices.filter((v) => this.isMaleVoice(v));
+        if (maleVoices.length > 0) {
+          const usMales = maleVoices.filter((v) => /en[-_]US/i.test(v.lang));
+          const pool = usMales.length > 0 ? usMales : maleVoices;
+          const preferred =
+            pool.find((v) => /iom|iol|tpd|tpc|rjs|gbd|aub|aud|natural|google|david|guy|matthew|alex|daniel|mark|andrew|brian|aaron|fred/i.test(this._voiceKey(v))) ||
+            pool[0];
+
+          return {
+            voice: preferred,
+            pitch: configuredPitch,
+            isDetectedMale: true,
+            usedPitchFallback: false,
+            label: `${preferred.name} (${preferred.lang}) [男性候補]`,
+          };
+        }
+
+        const nonFemaleUs = this.voices.find((v) => /en[-_]US/i.test(v.lang) && !this.isFemaleVoice(v));
+        const nonFemaleAny = this.voices.find((v) => !this.isFemaleVoice(v));
+        const fallbackVoice =
+          nonFemaleUs ||
+          nonFemaleAny ||
+          this.voices.find((v) => /en[-_]US/i.test(v.lang)) ||
+          this.voices[0] ||
+          null;
+
+        const masculinePitch = Math.min(configuredPitch, 0.82);
+
+        return {
+          voice: fallbackVoice,
+          pitch: masculinePitch,
+          isDetectedMale: false,
+          usedPitchFallback: true,
+          label: fallbackVoice
+            ? `${fallbackVoice.name} (${fallbackVoice.lang}) [低めピッチ自動補正]`
+            : '標準英語ボイス [低めピッチ自動補正]',
+        };
+      }
+
+      pickClearPraiseVoice() {
+        if (this.voices.length === 0) return null;
+        return (
+          this.voices.find((v) => /en[-_]US/i.test(v.lang) && /google/i.test(v.name)) ||
+          this.voices.find((v) => /en[-_]US/i.test(v.lang)) ||
+          this.voices[0]
+        );
+      }
+
+      _setPlaying(playing, role = null) {
+        this.isPlaying = playing;
+        this.currentRole = playing ? role : null;
+        if (typeof this.onStateChange === 'function') {
+          this.onStateChange(this.isPlaying, this.currentRole);
+        }
+      }
+
+      clearFeedbackTimer() {
+        if (this.feedbackTimer) {
+          clearTimeout(this.feedbackTimer);
+          this.feedbackTimer = null;
+        }
+      }
+
+      stop() {
+        this.playToken++;
+        this.clearFeedbackTimer();
+        chimeSynth.stopAll();
+
+        if (this.currentAbort) {
+          try { this.currentAbort.abort(); } catch (e) {}
+          this.currentAbort = null;
+        }
+        if (this.currentAudio) {
+          try {
+            this.currentAudio.pause();
+            this.currentAudio.currentTime = 0;
+          } catch (e) {}
+          this.currentAudio = null;
+        }
+        if ('speechSynthesis' in window) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+        this._setPlaying(false, null);
+      }
+
+      async play(text, options = {}) {
+        const {
+          audioUrl = '',
+          role = 'guest',
+          voice = null,
+          accentHint = 'en-US',
+          rate = 1.0,
+          pitch = 1.0,
+          elEnabled = false,
+          elApiKey = '',
+          elVoiceId = '',
+          elModelId = 'eleven_multilingual_v2',
+          useElevenLabs = false,
+          keepChime = false,
+        } = options;
+
+        this.playToken++;
+        this.clearFeedbackTimer();
+        if (!keepChime) chimeSynth.stopAll();
+
+        if (this.currentAbort) {
+          try { this.currentAbort.abort(); } catch (e) {}
+          this.currentAbort = null;
+        }
+        if (this.currentAudio) {
+          try { this.currentAudio.pause(); this.currentAudio.currentTime = 0; } catch (e) {}
+          this.currentAudio = null;
+        }
+        if ('speechSynthesis' in window) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+
+        const token = this.playToken;
+
+        // 1. Custom URL (G_AUDIO / S_AUDIO / Custom Feedback MP3)
+        if (audioUrl) {
+          try {
+            await this._playHtmlAudio(audioUrl, role, token);
+            return;
+          } catch (err) {
+            console.warn('Custom audio failed, falling back:', err);
+            if (token !== this.playToken) return;
+          }
+        }
+
+        // 2. Optional ElevenLabs API
+        if (useElevenLabs && elEnabled && elApiKey && elVoiceId) {
+          try {
+            await this._playElevenLabs(text, elApiKey, elVoiceId, elModelId, role, token);
+            return;
+          } catch (err) {
+            console.warn('ElevenLabs failed, falling back to browser TTS:', err);
+            if (token !== this.playToken) return;
+            showToast('ElevenLabs再生失敗のため標準音声へ切り替えました', 'info');
+          }
+        }
+
+        // 3. Browser Web Speech API
+        this._playBrowserTTS(text, { voice, accentHint, rate, pitch, role, token });
+      }
+
+      _playHtmlAudio(url, role, token) {
+        return new Promise((resolve, reject) => {
+          const audio = new Audio(url);
+          this.currentAudio = audio;
+          this._setPlaying(true, role);
+
+          audio.onended = () => {
+            if (token === this.playToken) {
+              this.currentAudio = null;
+              this._setPlaying(false, null);
+            }
+            resolve();
+          };
+          audio.onerror = (e) => {
+            if (token === this.playToken) {
+              this.currentAudio = null;
+              this._setPlaying(false, null);
+            }
+            reject(e);
+          };
+
+          const p = audio.play();
+          if (p && typeof p.catch === 'function') {
+            p.catch((err) => {
+              if (token === this.playToken) {
+                this.currentAudio = null;
+                this._setPlaying(false, null);
+              }
+              reject(err);
+            });
+          }
+        });
+      }
+
+      async _playElevenLabs(text, apiKey, voiceId, modelId, role, token) {
+        const controller = new AbortController();
+        this.currentAbort = controller;
+        this._setPlaying(true, role);
+
+        const res = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(voiceId)}`, {
+          method: 'POST',
+          headers: {
+            'xi-api-key': apiKey,
+            'Content-Type': 'application/json',
+            Accept: 'audio/mpeg',
+          },
+          body: JSON.stringify({
+            text,
+            model_id: modelId || 'eleven_multilingual_v2',
+          }),
+          signal: controller.signal,
+        });
+
+        if (!res.ok) throw new Error('ElevenLabs HTTP ' + res.status);
+        const blob = await res.blob();
+        if (token !== this.playToken) return;
+
+        const objectUrl = URL.createObjectURL(blob);
+        try {
+          await this._playHtmlAudio(objectUrl, role, token);
+        } finally {
+          URL.revokeObjectURL(objectUrl);
+        }
+      }
+
+      _playBrowserTTS(text, { voice, accentHint, rate, pitch, role, token }) {
+        if (!('speechSynthesis' in window)) {
+          showToast('このブラウザは音声読み上げに非対応です', 'error');
+          return;
+        }
+        const utter = new SpeechSynthesisUtterance(text);
+        if (voice) {
+          utter.voice = voice;
+          utter.lang = voice.lang;
+        } else {
+          utter.lang = accentHint || 'en-US';
+        }
+        utter.rate = rate;
+        utter.pitch = pitch;
+
+        utter.onstart = () => {
+          if (token === this.playToken) this._setPlaying(true, role);
+        };
+        utter.onend = () => {
+          if (token === this.playToken) this._setPlaying(false, null);
+        };
+        utter.onerror = () => {
+          if (token === this.playToken) this._setPlaying(false, null);
+        };
+
+        this._setPlaying(true, role);
+        window.speechSynthesis.speak(utter);
+      }
+    }
+
+    const chimeSynth = new ChimeSynth();
+    const audioEngine = new AudioEngine();
+
+    /* =========================================================================
+       7. FEEDBACK CELEBRATION AUDIO CONTROLLER
+       ========================================================================= */
+    function parsePhraseList(str, fallbackList) {
+      const list = String(str || '')
+        .split(/[|,、\n]/)
+        .map((s) => s.trim())
+        .filter(Boolean);
+      return list.length > 0 ? list : fallbackList;
+    }
+
+    function pickRandomItem(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function triggerTurnFeedbackAudio(score, overrideSettings = null) {
+      const cfg = overrideSettings || state.settings;
+      const threshold = Number(cfg.feedbackThreshold) || 80;
+      const seOn = !!cfg.feedbackSeEnabled;
+      const voiceOn = !!cfg.feedbackVoiceEnabled;
+
+      const customGreatUrl = (cfg.greatUrl || '').trim();
+      const customPerfectUrl = (cfg.perfectUrl || '').trim();
+
+      audioEngine.stop();
+      const myToken = audioEngine.playToken;
+
+      const isPerfect = score >= 95;
+      const isGreat = score >= threshold;
+
+      if (isPerfect) {
+        if (seOn) chimeSynth.playPerfectFanfare();
+        if (voiceOn) {
+          const phrases = parsePhraseList(cfg.perfectPhrases, ['Perfect!', 'Excellent!', 'Spot on!']);
+          const chosen = pickRandomItem(phrases);
+          audioEngine.feedbackTimer = setTimeout(() => {
+            if (myToken !== audioEngine.playToken) return;
+            audioEngine.play(chosen, {
+              audioUrl: customPerfectUrl,
+              role: 'feedback',
+              voice: audioEngine.pickClearPraiseVoice(),
+              accentHint: 'en-US',
+              rate: 1.05,
+              pitch: 1.1,
+              keepChime: true,
+            });
+          }, seOn ? 220 : 20);
+        }
+      } else if (isGreat) {
+        if (seOn) chimeSynth.playGreatChime();
+        if (voiceOn) {
+          const phrases = parsePhraseList(cfg.greatPhrases, ['Great!', 'Awesome!', 'Nice job!']);
+          const chosen = pickRandomItem(phrases);
+          audioEngine.feedbackTimer = setTimeout(() => {
+            if (myToken !== audioEngine.playToken) return;
+            audioEngine.play(chosen, {
+              audioUrl: customGreatUrl,
+              role: 'feedback',
+              voice: audioEngine.pickClearPraiseVoice(),
+              accentHint: 'en-US',
+              rate: 1.02,
+              pitch: 1.06,
+              keepChime: true,
+            });
+          }, seOn ? 220 : 20);
+        }
+      } else if (seOn) {
+        chimeSynth.playNeutralTone();
+      }
+    }
+
+    function triggerSummaryCelebrationAudio(avgScore) {
+      const cfg = state.settings;
+      const threshold = Number(cfg.feedbackThreshold) || 80;
+      if (avgScore < threshold) return;
+
+      const isPerfect = avgScore >= 95;
+      const seOn = !!cfg.feedbackSeEnabled;
+      const voiceOn = !!cfg.feedbackVoiceEnabled;
+
+      audioEngine.stop();
+      const myToken = audioEngine.playToken;
+
+      if (seOn) chimeSynth.playSummaryVictory(isPerfect);
+      if (voiceOn) {
+        const line = isPerfect ? 'Perfect! Outstanding work!' : 'Great job! Scenario complete!';
+        audioEngine.feedbackTimer = setTimeout(() => {
+          if (myToken !== audioEngine.playToken) return;
+          audioEngine.play(line, {
+            role: 'feedback',
+            voice: audioEngine.pickClearPraiseVoice(),
+            accentHint: 'en-US',
+            rate: 1.02,
+            pitch: 1.08,
+            keepChime: true,
+          });
+        }, seOn ? 220 : 20);
+      }
+    }
+
+    /* =========================================================================
+       8. SPEECH EVALUATION & ENGLISH-ONLY IDIOM MATCHING ENGINE
+       ========================================================================= */
+    const CONTRACTIONS = {
+      "i'm": 'i am', "i'll": 'i will', "i've": 'i have', "i'd": 'i would',
+      "you're": 'you are', "you'll": 'you will', "you've": 'you have', "you'd": 'you would',
+      "we're": 'we are', "we'll": 'we will', "we've": 'we have', "we'd": 'we would',
+      "they're": 'they are', "they'll": 'they will', "they've": 'they have', "they'd": 'they would',
+      "he's": 'he is', "she's": 'she is', "it's": 'it is', "that's": 'that is',
+      "there's": 'there is', "here's": 'here is', "what's": 'what is', "let's": 'let us',
+      "don't": 'do not', "doesn't": 'does not', "didn't": 'did not', "won't": 'will not',
+      "can't": 'can not', "cannot": 'can not', "couldn't": 'could not', "wouldn't": 'would not',
+      "shouldn't": 'should not', "isn't": 'is not', "aren't": 'are not', "wasn't": 'was not',
+      "weren't": 'were not', "haven't": 'have not', "hasn't": 'has not', "hadn't": 'had not',
+      "gonna": 'going to', "wanna": 'want to', "gotta": 'got to',
+      "mr": 'mister', "mrs": 'missus', "ms": 'miss',
+    };
+
+    const NUMBER_WORD_MAP = {
+      '0': '0', 'zero': '0', 'oh': '0',
+      '1': '1', 'one': '1', '2': '2', 'two': '2',
+      '3': '3', 'three': '3', '4': '4', 'four': '4',
+      '5': '5', 'five': '5', '6': '6', 'six': '6',
+      '7': '7', 'seven': '7', '8': '8', 'eight': '8',
+      '9': '9', 'nine': '9', '10': '10', 'ten': '10',
+      '08': '08',
+    };
+
+    function preNormalizeEnglish(text) {
+      return String(text || '')
+        .replace(/[’‘`]/g, "'")
+        .replace(/\b(\d{1,2}):00\b/g, '$1')
+        .replace(/(\d),(\d{3})\b/g, '$1$2')
+        .replace(/\bp\.m\.?\b/gi, 'pm')
+        .replace(/\ba\.m\.?\b/gi, 'am')
+        .replace(/\*0?8/g, 'star 08')
+        .replace(/\b24\/7\b/g, '24 7')
+        .replace(/\bwi-fi\b/gi, 'wifi')
+        .replace(/\bheads-up\b/gi, 'heads up')
+        .replace(/\bcheck-in\b/gi, 'check in')
+        .replace(/\bcheck-out\b/gi, 'check out')
+        .replace(/\bright-hand\b/gi, 'right hand')
+        .replace(/\bfirst-floor\b/gi, 'first floor');
+    }
+
+    function expandWordToTokens(rawWord) {
+      const pre = preNormalizeEnglish(rawWord);
+      const cleaned = pre.toLowerCase().replace(/^[^a-z0-9']+|[^a-z0-9']+$/g, '');
+      if (!cleaned) return [];
+      if (CONTRACTIONS[cleaned]) return CONTRACTIONS[cleaned].split(' ');
+      const noApos = cleaned.replace(/'/g, '');
+      if (CONTRACTIONS[noApos]) return CONTRACTIONS[noApos].split(' ');
+      return noApos
+        .split(/[^a-z0-9]+/)
+        .filter(Boolean)
+        .map((tok) => (NUMBER_WORD_MAP[tok] ? NUMBER_WORD_MAP[tok] : tok));
+    }
+
+    function normalizeEnglishTokens(text) {
+      const rawWords = preNormalizeEnglish(text)
+        .replace(/[—–\-/]/g, ' ')
+        .split(/\s+/)
+        .filter(Boolean);
+      const tokens = [];
+      for (const w of rawWords) {
+        tokens.push(...expandWordToTokens(w));
+      }
+      return tokens;
+    }
+
+    function computeLcsMatchedIndices(modelTokens, spokenTokens) {
+      const m = modelTokens.length;
+      const n = spokenTokens.length;
+      const dp = Array.from({ length: m + 1 }, () => new Uint16Array(n + 1));
+
+      for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+          if (modelTokens[i - 1] === spokenTokens[j - 1]) {
+            dp[i][j] = dp[i - 1][j - 1] + 1;
+          } else {
+            dp[i][j] = dp[i - 1][j] >= dp[i][j - 1] ? dp[i - 1][j] : dp[i][j - 1];
+          }
+        }
+      }
+
+      const matched = new Set();
+      let i = m;
+      let j = n;
+      while (i > 0 && j > 0) {
+        if (modelTokens[i - 1] === spokenTokens[j - 1]) {
+          matched.add(i - 1);
+          i--;
+          j--;
+        } else if (dp[i - 1][j] >= dp[i][j - 1]) {
+          i--;
+        } else {
+          j--;
+        }
+      }
+      return matched;
+    }
+
+    /**
+     * Evaluates spoken English against modelText and turnIdioms.
+     * STRICT RULE: Idiom matching uses ONLY idiom.en (normalized English), NEVER idiom.ja.
+     */
+    function evaluateSpeech(modelText, spokenText, turnIdioms) {
+      const displayWords = String(modelText || '')
+        .replace(/—/g, ' — ')
+        .split(/\s+/)
+        .filter(Boolean);
+
+      const modelTokens = [];
+      const wordMappings = [];
+
+      for (const dw of displayWords) {
+        const toks = expandWordToTokens(dw);
+        const startIdx = modelTokens.length;
+        for (const t of toks) modelTokens.push(t);
+        wordMappings.push({
+          display: dw,
+          tokens: toks,
+          startIdx,
+          endIdx: modelTokens.length,
+        });
+      }
+
+      const spokenTokens = normalizeEnglishTokens(spokenText);
+      const matchedIndices = computeLcsMatchedIndices(modelTokens, spokenTokens);
+
+      const wordResults = wordMappings.map((wm) => {
+        if (wm.tokens.length === 0) {
+          return { display: wm.display, matched: null, speakText: '' };
+        }
+        let hit = 0;
+        for (let k = wm.startIdx; k < wm.endIdx; k++) {
+          if (matchedIndices.has(k)) hit++;
+        }
+        const isMatched = hit === wm.tokens.length;
+        const cleanSpeak = wm.display.replace(/[^a-zA-Z0-9'-]/g, '');
+        return {
+          display: wm.display,
+          matched: isMatched,
+          speakText: cleanSpeak || wm.display,
+        };
+      });
+
+      const score = modelTokens.length > 0
+        ? Math.round((matchedIndices.size / modelTokens.length) * 100)
+        : 0;
+
+      // Match ONLY idiom.en normalized against spoken English tokens
+      const spokenJoined = ` ${spokenTokens.join(' ')} `;
+      const idiomResults = (turnIdioms || []).map((idiomObj) => {
+        const enText = typeof idiomObj === 'string' ? idiomObj : idiomObj.en;
+        const toks = normalizeEnglishTokens(enText);
+        const needle = ` ${toks.join(' ')} `;
+        return {
+          en: enText,
+          cleared: toks.length > 0 && spokenJoined.includes(needle),
+        };
+      });
+
+      const missedWords = wordResults
+        .filter((w) => w.matched === false && w.speakText)
+        .map((w) => w.speakText);
+
+      return {
+        score,
+        wordResults,
+        idiomResults,
+        missedWords,
+        spokenText: spokenText.trim(),
+      };
+    }
+
+    /**
+     * Picks the idioms relevant to the current turn's staff English line.
+     * Falls back to all scenario idioms if none explicitly match this turn.
+     */
+    function getIdiomsForTurn(staffText, allIdioms) {
+      const normalizedList = (allIdioms || []).map(normalizeIdiomItem).filter(Boolean);
+      if (normalizedList.length === 0) return [];
+      const normStaff = ` ${normalizeEnglishTokens(staffText).join(' ')} `;
+      const matched = normalizedList.filter((item) => {
+        const toks = normalizeEnglishTokens(item.en);
+        return toks.length > 0 && normStaff.includes(` ${toks.join(' ')} `);
+      });
+      return matched.length > 0 ? matched : normalizedList;
+    }
+
+    function highlightIdiomsHtml(text, idiomObjects) {
+      let safe = escapeHtml(text);
+      if (!idiomObjects || idiomObjects.length === 0) return safe;
+      const enStrings = idiomObjects
+        .map((it) => (typeof it === 'string' ? it : it.en))
+        .filter(Boolean)
+        .sort((a, b) => b.length - a.length);
+
+      for (const en of enStrings) {
+        const esc = escapeHtml(en).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        if (!esc) continue;
+        const regex = new RegExp(`(${esc})`, 'gi');
+        safe = safe.replace(regex, '<mark class="idiom-mark">$1</mark>');
+      }
+      return safe;
+    }
+
+    /* =========================================================================
+       9. APP STATE & AUTO-MIGRATION (Inherits prior localStorage scenarios!)
+       ========================================================================= */
+    const state = {
+      view: 'scenarios', // 'scenarios' | 'import' | 'settings' | 'roleplay'
+      scenarios: [],
+      settings: { ...DEFAULT_SETTINGS },
+      bestScores: {},
+      selectedTag: 'すべて',
+      searchQuery: '',
+      session: null,
+    };
+
+    let recognition = null;
+    let isListening = false;
+    let ignoreNextRecognitionEnd = false;
+    let finalTranscriptBuffer = '';
+    let latestInterimBuffer = '';
+    let bargeInTimer = null;
+
+    function scanLegacyScenariosInLocalStorage() {
+      // 1. Check known prior app key first
+      const known = SafeStorage.get(LEGACY_KEYS.SCENARIOS, null);
+      if (Array.isArray(known) && known.length > 0) {
+        const valid = known.map(normalizeScenarioObject).filter(Boolean);
+        if (valid.length > 0) return valid;
+      }
+
+      // 2. Scan all localStorage keys for any previously saved scenario array
+      let bestCandidate = [];
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const key = localStorage.key(i);
+          if (!key || key === STORAGE_KEYS.SCENARIOS) continue;
+          const raw = localStorage.getItem(key);
+          if (!raw || raw[0] !== '[') continue;
+          try {
+            const parsed = JSON.parse(raw);
+            if (!Array.isArray(parsed) || parsed.length === 0) continue;
+            const looksLikeScenarios = parsed.every(
+              (item) => item && typeof item.title === 'string' && Array.isArray(item.turns)
+            );
+            if (looksLikeScenarios) {
+              const valid = parsed.map(normalizeScenarioObject).filter(Boolean);
+              if (valid.length > bestCandidate.length) {
+                bestCandidate = valid;
+              }
+            }
+          } catch (e) {}
+        }
+      } catch (err) {
+        console.warn('Legacy localStorage scan skipped:', err);
+      }
+      return bestCandidate;
+    }
+
+    function loadInitialData() {
+      // Settings load + graceful legacy migration
+      let storedSettings = SafeStorage.get(STORAGE_KEYS.SETTINGS, null);
+      if (!storedSettings) {
+        const legacySet = SafeStorage.get(LEGACY_KEYS.SETTINGS, null);
+        if (legacySet && typeof legacySet === 'object') {
+          storedSettings = {
+            ...legacySet,
+            greatUrl: legacySet.greatUrl || legacySet.feedbackCustomGreatUrl || '',
+            perfectUrl: legacySet.perfectUrl || legacySet.feedbackCustomPerfectUrl || '',
+          };
+          SafeStorage.set(STORAGE_KEYS.SETTINGS, { ...DEFAULT_SETTINGS, ...storedSettings });
+        }
+      }
+      state.settings = { ...DEFAULT_SETTINGS, ...(storedSettings || {}) };
+
+      // Scores load + legacy migration
+      let storedScores = SafeStorage.get(STORAGE_KEYS.SCORES, null);
+      if (!storedScores) {
+        const legacyScores = SafeStorage.get(LEGACY_KEYS.SCORES, null);
+        if (legacyScores && typeof legacyScores === 'object') {
+          storedScores = legacyScores;
+          SafeStorage.set(STORAGE_KEYS.SCORES, storedScores);
+        }
+      }
+      state.bestScores = storedScores || {};
+
+      // Scenarios load + auto-migration + normalization of legacy string idioms
+      const saved = SafeStorage.get(STORAGE_KEYS.SCENARIOS, null);
+      if (Array.isArray(saved) && saved.length > 0) {
+        state.scenarios = saved.map(normalizeScenarioObject).filter(Boolean);
+        SafeStorage.set(STORAGE_KEYS.SCENARIOS, state.scenarios);
+      } else {
+        const migrated = scanLegacyScenariosInLocalStorage();
+        if (migrated.length > 0) {
+          state.scenarios = migrated;
+          SafeStorage.set(STORAGE_KEYS.SCENARIOS, state.scenarios);
+          setTimeout(() => {
+            showToast(`保存済みの ${migrated.length} シナリオを引き継ぎ、日本語訳イディオムを自動補完しました`, 'success');
+          }, 350);
+        } else {
+          state.scenarios = parseScenariosText(PRESET_SCENARIOS_TEXT);
+          SafeStorage.set(STORAGE_KEYS.SCENARIOS, state.scenarios);
+        }
+      }
+    }
+
+    function saveScenarios() {
+      SafeStorage.set(STORAGE_KEYS.SCENARIOS, state.scenarios);
+    }
+
+    function saveSettings() {
+      SafeStorage.set(STORAGE_KEYS.SETTINGS, state.settings);
+      updateHeaderStatusPill();
+    }
+
+    function saveBestScore(scenarioId, avgScore) {
+      const prev = state.bestScores[scenarioId];
+      const isNewBest = prev === undefined || avgScore > prev;
+      if (isNewBest) {
+        state.bestScores[scenarioId] = avgScore;
+        SafeStorage.set(STORAGE_KEYS.SCORES, state.bestScores);
+      }
+      return isNewBest;
+    }
+
+    /* =========================================================================
+       10. NAVIGATION & HEADER STATUS
+       ========================================================================= */
+    function updateHeaderStatusPill() {
+      const dot = document.getElementById('header-se-dot');
+      const pill = document.getElementById('header-threshold-pill');
+      const th = Number(state.settings.feedbackThreshold) || 80;
+      const anyOn = state.settings.feedbackSeEnabled || state.settings.feedbackVoiceEnabled;
+      dot.classList.toggle('off', !anyOn);
+      pill.textContent = anyOn ? `${th}%達成音 ON` : '達成音 OFF';
+    }
+
+    function switchView(viewName) {
+      audioEngine.stop();
+      stopRecognition(false);
+      state.view = viewName;
+
+      const isRoleplay = viewName === 'roleplay';
+      const isActiveRoleplay = isRoleplay && state.session && state.session.phase === 'active';
+
+      document.getElementById('top-chrome').classList.toggle('hidden', isRoleplay);
+      document.getElementById('view-scenarios').classList.toggle('hidden', viewName !== 'scenarios');
+      document.getElementById('view-import').classList.toggle('hidden', viewName !== 'import');
+      document.getElementById('view-settings').classList.toggle('hidden', viewName !== 'settings');
+      document.getElementById('view-roleplay').classList.toggle('hidden', !isRoleplay);
+
+      // Fixed bottom dock ONLY during active roleplay
+      document.getElementById('roleplay-dock').classList.toggle('hidden', !isActiveRoleplay);
+      document.getElementById('view-roleplay').classList.toggle('summary-mode', isRoleplay && !isActiveRoleplay);
+
+      ['scenarios', 'import', 'settings'].forEach((key) => {
+        document.getElementById(`tab-${key}`).classList.toggle('active', key === viewName);
+      });
+
+      if (viewName !== 'import') {
+        document.getElementById('edit-mode-banner').classList.add('hidden');
+      }
+
+      if (viewName === 'scenarios') renderScenariosList();
+      if (viewName === 'settings') syncSettingsForm();
+
+      window.scrollTo(0, 0);
+    }
+
+    /* =========================================================================
+       11. TAB 1: SCENARIO LIST RENDERING
+       ========================================================================= */
+    function getGuestModeLabel(mode) {
+      if (mode === 'auto') return '自動';
+      if (mode === 'random') return 'ランダム訛り';
+      if (mode === 'en-US') return '米国 (en-US)';
+      if (mode === 'en-GB') return '英国 (en-GB)';
+      if (mode === 'en-AU') return '豪州 (en-AU)';
+      if (mode === 'en-IN') return 'インド (en-IN)';
+      if (mode && mode.startsWith('voice:')) {
+        const uri = mode.slice(6);
+        const found = audioEngine.voices.find((v) => v.voiceURI === uri);
+        return found ? `${found.name.slice(0, 18)} (${found.lang})` : '指定ボイス';
+      }
+      return '自動';
+    }
+
+    function updateVoiceSummaryText() {
+      const guestEl = document.getElementById('home-guest-voice-summary');
+      const staffEl = document.getElementById('home-staff-voice-summary');
+
+      if (state.settings.elEnabled && state.settings.elApiKey && state.settings.elGuestVoiceId) {
+        guestEl.textContent = `ゲスト: ElevenLabs (${state.settings.elModelId || 'v2'})`;
+      } else {
+        guestEl.textContent = `ゲスト: ${getGuestModeLabel(state.settings.guestVoiceMode)} (${Number(state.settings.guestRate).toFixed(2)}x)`;
+      }
+
+      if (state.settings.elEnabled && state.settings.elApiKey && state.settings.elStaffVoiceId) {
+        staffEl.textContent = '返答(男性): ElevenLabs カスタムボイス';
+      } else {
+        const resolved = audioEngine.resolveStaffMaleVoice(state.settings);
+        staffEl.textContent = resolved.voice
+          ? `返答(男性): ${resolved.voice.name.slice(0, 18)}${resolved.usedPitchFallback ? ' (低め補正)' : ''}`
+          : '返答(男性): 男性ボイス優先';
+      }
+    }
+
+    function renderScenariosList() {
+      updateVoiceSummaryText();
+      document.getElementById('home-scenario-count').textContent = `${state.scenarios.length} シナリオ`;
+
+      const tagSet = new Set(['すべて']);
+      for (const sc of state.scenarios) {
+        (sc.tags || []).forEach((t) => tagSet.add(t));
+      }
+      if (!tagSet.has(state.selectedTag)) state.selectedTag = 'すべて';
+
+      const tagBar = document.getElementById('tag-filter-bar');
+      tagBar.innerHTML = '';
+      tagSet.forEach((tag) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = tag;
+        btn.className = `tag-pill ${tag === state.selectedTag ? 'active' : ''}`;
+        btn.addEventListener('click', () => {
+          state.selectedTag = tag;
+          renderScenariosList();
+        });
+        tagBar.appendChild(btn);
+      });
+
+      const q = state.searchQuery.trim().toLowerCase();
+      const filtered = state.scenarios.filter((sc) => {
+        const matchTag = state.selectedTag === 'すべて' || (sc.tags || []).includes(state.selectedTag);
+        if (!matchTag) return false;
+        if (!q) return true;
+        const idiomText = (sc.idioms || []).map((id) => `${id.en} ${id.ja || ''}`).join(' ');
+        const hay = [
+          sc.title,
+          ...(sc.tags || []),
+          idiomText,
+          ...sc.turns.map((t) => `${t.guest} ${t.staff}`),
+        ]
+          .join(' ')
+          .toLowerCase();
+        return hay.includes(q);
+      });
+
+      const listEl = document.getElementById('scenario-list');
+      listEl.innerHTML = '';
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="card" style="text-align:center;border-style:dashed;padding:28px 16px;">
+            <p class="card-title">該当するシナリオがありません</p>
+            <p class="card-desc">検索キーワードを変えるか、「取込・AI作成」タブから追加してください。</p>
+          </div>
+        `;
+        return;
+      }
+
+      const th = Number(state.settings.feedbackThreshold) || 80;
+      for (const sc of filtered) {
+        const best = state.bestScores[sc.id];
+        const card = document.createElement('article');
+        card.className = 'scenario-card';
+
+        let bestBadge = '<span class="chip chip-slate">未挑戦</span>';
+        if (best !== undefined) {
+          if (best >= 95) bestBadge = `<span class="chip chip-gold">🏆 Best ${best}%</span>`;
+          else if (best >= th) bestBadge = `<span class="chip chip-emerald">✨ Best ${best}%</span>`;
+          else bestBadge = `<span class="chip chip-slate">Best ${best}%</span>`;
+        }
+
+        const tagsHtml = (sc.tags || [])
+          .map((t) => `<span class="chip chip-slate">${escapeHtml(t)}</span>`)
+          .join('');
+
+        const idiomPreviewHtml = (sc.idioms || [])
+          .slice(0, 4)
+          .map((id) => `<span class="chip chip-gold" style="font-weight:600;">${escapeHtml(id.en)}</span>`)
+          .join('');
+        const extraIdioms = (sc.idioms || []).length > 4
+          ? `<span class="chip chip-slate">+${sc.idioms.length - 4}</span>`
+          : '';
+
+        card.innerHTML = `
+          <div class="scenario-card-top">
+            <h3 class="scenario-title">${escapeHtml(sc.title)}</h3>
+            <div style="flex-shrink:0;">${bestBadge}</div>
+          </div>
+
+          <div class="chip-row">
+            ${tagsHtml}
+            <span class="chip chip-sky">${sc.turns.length} ターン</span>
+            <span class="chip chip-gold">${(sc.idioms || []).length} イディオム</span>
+          </div>
+
+          ${idiomPreviewHtml ? `<div class="chip-row">${idiomPreviewHtml}${extraIdioms}</div>` : ''}
+
+          <div class="scenario-actions">
+            <button type="button" data-action="start" class="btn btn-gold" style="flex:1;">▶ 開始</button>
+            <button type="button" data-action="edit" class="btn btn-ghost" style="padding:10px 13px;">編集</button>
+            <button type="button" data-action="delete" class="btn btn-rose-soft" style="padding:10px 13px;">削除</button>
+          </div>
+        `;
+
+        card.querySelector('[data-action="start"]').addEventListener('click', () => {
+          chimeSynth.unlock();
+          startScenarioRoleplay(sc.id);
+        });
+        card.querySelector('[data-action="edit"]').addEventListener('click', () => openScenarioInEditor(sc.id));
+        card.querySelector('[data-action="delete"]').addEventListener('click', () => confirmDeleteScenario(sc.id));
+        listEl.appendChild(card);
+      }
+    }
+
+    function openScenarioInEditor(scenarioId) {
+      const sc = state.scenarios.find((s) => s.id === scenarioId);
+      if (!sc) return;
+      document.getElementById('import-textarea').value = serializeScenario(sc);
+      document.getElementById('edit-mode-banner').classList.remove('hidden');
+      switchView('import');
+      showToast('編集用にテキスト欄へ読み込みました', 'info');
+    }
+
+    /* =========================================================================
+       12. ROLEPLAY SESSION ENGINE
+       ========================================================================= */
+    function createEmptyTurnRecords(turnsCount) {
+      return Array.from({ length: turnsCount }, () => ({
+        bestScore: null,
+        lastEval: null,
+        clearedIdioms: new Set(), // stores lowercase idiom.en keys
+        missedWords: new Set(),
+      }));
+    }
+
+    function startScenarioRoleplay(scenarioId) {
+      const sc = state.scenarios.find((s) => s.id === scenarioId);
+      if (!sc || sc.turns.length === 0) {
+        showToast('このシナリオには会話データがありません', 'error');
+        return;
+      }
+
+      // Ensure idioms are normalized with dictionary lookup
+      sc.idioms = (sc.idioms || []).map(normalizeIdiomItem).filter(Boolean);
+      chimeSynth.unlock();
+
+      const sessionVoice = audioEngine.pickGuestVoice(
+        state.settings.guestVoiceMode || 'auto',
+        sc.accent || 'en-US'
+      );
+
+      state.session = {
+        scenario: sc,
+        phase: 'active',
+        turnIndex: 0,
+        sessionVoice,
+        showGuestJa: true,
+        showModelAnswer: true,
+        turnRecords: createEmptyTurnRecords(sc.turns.length),
+      };
+
+      document.getElementById('rp-active-state').classList.remove('hidden');
+      document.getElementById('rp-summary-state').classList.add('hidden');
+      switchView('roleplay');
+      renderRoleplayTurn(state.settings.autoPlayGuestOnTurn !== false);
+    }
+
+    function restartScenarioFromBeginning() {
+      if (!state.session) return;
+      chimeSynth.unlock();
+      audioEngine.stop();
+      stopRecognition(false);
+
+      state.session.phase = 'active';
+      state.session.turnIndex = 0;
+      state.session.turnRecords = createEmptyTurnRecords(state.session.scenario.turns.length);
+
+      document.getElementById('rp-active-state').classList.remove('hidden');
+      document.getElementById('rp-summary-state').classList.add('hidden');
+      document.getElementById('roleplay-dock').classList.remove('hidden');
+      document.getElementById('view-roleplay').classList.remove('summary-mode');
+
+      renderRoleplayTurn(state.settings.autoPlayGuestOnTurn !== false);
+      showToast('1ターン目からやり直します', 'info');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function retryCurrentTurn() {
+      const sess = state.session;
+      if (!sess || sess.phase !== 'active') return;
+
+      chimeSynth.unlock();
+      stopRecognition(false);
+      audioEngine.stop();
+
+      sess.turnRecords[sess.turnIndex] = {
+        bestScore: null,
+        lastEval: null,
+        clearedIdioms: new Set(),
+        missedWords: new Set(),
+      };
+
+      document.getElementById('rp-manual-input').value = '';
+      document.getElementById('rp-live-transcript').textContent = '';
+      document.getElementById('rp-live-box').classList.add('hidden');
+      document.getElementById('rp-result-box').classList.add('hidden');
+
+      renderRoleplayTurn(false);
+
+      const statusEl = document.getElementById('rp-mic-status');
+      statusEl.textContent = state.settings.retryAutoPlayGuest ? 'ゲスト再再生中' : 'リセット済み';
+      statusEl.style.color = 'var(--sky-300)';
+
+      if (state.settings.retryAutoPlayGuest) {
+        playCurrentGuestLine();
+      } else {
+        showToast('このターンをリセットしました', 'info');
+      }
+    }
+
+    /**
+     * Renders tactile bilingual idiom chips (English bold top + Japanese muted bottom).
+     * Tapping any chip speaks ONLY idiom.en using Staff Male Voice.
+     */
+    function renderBilingualIdiomsCard(turnIdioms, clearedSet) {
+      const card = document.getElementById('idioms-card');
+      const container = document.getElementById('rp-bilingual-idioms');
+      const counterEl = document.getElementById('rp-idiom-hit-counter');
+      const toggleEl = document.getElementById('toggle-idiom-ja-inline');
+
+      toggleEl.checked = state.settings.showIdiomJa !== false;
+
+      if (!turnIdioms || turnIdioms.length === 0) {
+        card.classList.add('hidden');
+        return;
+      }
+      card.classList.remove('hidden');
+
+      let hitCount = 0;
+      container.innerHTML = '';
+
+      for (const item of turnIdioms) {
+        const isHit = clearedSet && clearedSet.has(item.en.toLowerCase());
+        if (isHit) hitCount++;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `idiom-pill-btn${isHit ? ' matched' : ''}`;
+        btn.title = 'タップして英語表現を男性ボイスで再生';
+
+        const enSpan = document.createElement('span');
+        enSpan.className = 'idiom-en-line';
+        enSpan.textContent = `${isHit ? '✓ ' : ''}${item.en}`;
+        btn.appendChild(enSpan);
+
+        if (state.settings.showIdiomJa !== false && item.ja) {
+          const jaSpan = document.createElement('span');
+          jaSpan.className = 'idiom-ja-line';
+          jaSpan.textContent = item.ja;
+          btn.appendChild(jaSpan);
+        }
+
+        btn.addEventListener('click', () => {
+          chimeSynth.unlock();
+          playStaffMaleSpeech(item.en, {
+            audioUrl: '',
+            role: 'word',
+            rateOffset: -0.05,
+            cfg: state.settings,
+          });
+        });
+
+        container.appendChild(btn);
+      }
+
+      counterEl.textContent = `${hitCount} / ${turnIdioms.length} 達成`;
+      counterEl.classList.toggle('all-clear', hitCount === turnIdioms.length && turnIdioms.length > 0);
+    }
+
+    function renderRoleplayTurn(autoPlayGuest = false) {
+      const sess = state.session;
+      if (!sess || sess.phase !== 'active') return;
+      const sc = sess.scenario;
+      const turn = sc.turns[sess.turnIndex];
+      const rec = sess.turnRecords[sess.turnIndex];
+
+      document.getElementById('rp-title').textContent = sc.title;
+      document.getElementById('rp-progress-text').textContent = `${sess.turnIndex + 1} / ${sc.turns.length}`;
+      document.getElementById('rp-progress-bar').style.width = `${((sess.turnIndex + 1) / sc.turns.length) * 100}%`;
+
+      // Guest dialogue
+      document.getElementById('btn-toggle-guest-ja').classList.toggle('on', sess.showGuestJa);
+      document.getElementById('rp-guest-en').textContent = turn.guest || '';
+      const guestJaEl = document.getElementById('rp-guest-ja');
+      guestJaEl.textContent = turn.guestJa || '';
+      guestJaEl.classList.toggle('hidden', !sess.showGuestJa || !turn.guestJa);
+
+      // Idioms card
+      const turnIdioms = getIdiomsForTurn(turn.staff, sc.idioms);
+      renderBilingualIdiomsCard(turnIdioms, rec.clearedIdioms);
+
+      // Staff model answer card
+      const modelWrap = document.getElementById('rp-model-wrap');
+      const hiddenBox = document.getElementById('rp-model-hidden-box');
+      const toggleModelBtn = document.getElementById('btn-toggle-model');
+
+      document.getElementById('rp-staff-en').innerHTML = highlightIdiomsHtml(turn.staff || '', turnIdioms);
+      const staffJaEl = document.getElementById('rp-staff-ja');
+      staffJaEl.textContent = turn.staffJa || '';
+      staffJaEl.classList.toggle('hidden', !turn.staffJa);
+
+      modelWrap.classList.toggle('hidden', !sess.showModelAnswer);
+      hiddenBox.classList.toggle('hidden', sess.showModelAnswer);
+      toggleModelBtn.classList.toggle('on', sess.showModelAnswer);
+      toggleModelBtn.textContent = sess.showModelAnswer ? 'お手本を隠す' : 'お手本を見る';
+
+      const isLast = sess.turnIndex === sc.turns.length - 1;
+      document.getElementById('next-btn-label').textContent = isLast ? '結果を見る ▶' : '完了して次へ ▶';
+
+      renderEvaluationResult(rec.lastEval, rec.bestScore, false);
+      updateMicButtonUI();
+
+      if (autoPlayGuest && turn.guest) {
+        playCurrentGuestLine();
+      }
+    }
+
+    function playCurrentGuestLine() {
+      const sess = state.session;
+      if (!sess || sess.phase !== 'active') return;
+      const turn = sess.scenario.turns[sess.turnIndex];
+      if (!turn || !turn.guest) return;
+
+      stopRecognition(false);
+
+      audioEngine.play(turn.guest, {
+        audioUrl: turn.guestAudio || '',
+        role: 'guest',
+        voice: sess.sessionVoice,
+        accentHint: sess.scenario.accent || 'en-US',
+        rate: Number(state.settings.guestRate) || 1.0,
+        pitch: 1.0,
+        elEnabled: state.settings.elEnabled,
+        elApiKey: state.settings.elApiKey,
+        elVoiceId: state.settings.elGuestVoiceId,
+        elModelId: state.settings.elModelId,
+        useElevenLabs: true,
+      });
+    }
+
+    function playStaffMaleSpeech(text, { audioUrl = '', role = 'staff', rateOffset = 0, cfg = state.settings } = {}) {
+      if (!text) return null;
+      stopRecognition(false);
+
+      const resolved = audioEngine.resolveStaffMaleVoice(cfg);
+      const staffRate = Math.max(0.65, Math.min(1.25, (parseFloat(cfg.staffRate) || 0.95) + rateOffset));
+      const useElStaff = role === 'staff' && !!cfg.elEnabled && !!cfg.elApiKey && !!(cfg.elStaffVoiceId || '').trim();
+
+      audioEngine.play(text, {
+        audioUrl,
+        role,
+        voice: resolved.voice,
+        accentHint: 'en-US',
+        rate: staffRate,
+        pitch: resolved.pitch,
+        elEnabled: cfg.elEnabled,
+        elApiKey: cfg.elApiKey,
+        elVoiceId: (cfg.elStaffVoiceId || '').trim(),
+        elModelId: cfg.elModelId,
+        useElevenLabs: useElStaff,
+      });
+
+      return useElStaff
+        ? `ElevenLabs Staff Male (${cfg.elStaffVoiceId.trim().slice(0, 12)}...)`
+        : `${resolved.label} / Pitch ${resolved.pitch.toFixed(2)}`;
+    }
+
+    function playCurrentModelLine() {
+      const sess = state.session;
+      if (!sess || sess.phase !== 'active') return;
+      const turn = sess.scenario.turns[sess.turnIndex];
+      if (!turn || !turn.staff) return;
+
+      chimeSynth.unlock();
+      playStaffMaleSpeech(turn.staff, {
+        audioUrl: turn.staffAudio || '',
+        role: 'staff',
+        rateOffset: 0,
+        cfg: state.settings,
+      });
+    }
+
+    function speakSingleWord(word) {
+      if (!word) return;
+      chimeSynth.unlock();
+      playStaffMaleSpeech(word, {
+        audioUrl: '',
+        role: 'word',
+        rateOffset: -0.1,
+        cfg: state.settings,
+      });
+    }
+
+    audioEngine.onStateChange = (playing, role) => {
+      const guestPill = document.getElementById('guest-status-pill');
+      const guestCard = document.getElementById('guest-card');
+      const staffCard = document.getElementById('staff-card');
+
+      const guestSpeaking = playing && role === 'guest';
+      const staffSpeaking = playing && (role === 'staff' || role === 'word');
+
+      if (guestSpeaking) {
+        guestPill.className = 'guest-status-pill playing';
+        guestPill.textContent = '🔊 再生中...';
+      } else {
+        guestPill.className = 'guest-status-pill';
+        guestPill.textContent = 'ゲスト発話';
+      }
+
+      guestCard.classList.toggle('guest-card-speaking', guestSpeaking);
+      staffCard.classList.toggle('staff-card-speaking', staffSpeaking);
+
+      if (!isListening) {
+        const statusEl = document.getElementById('rp-mic-status');
+        if (guestSpeaking) {
+          statusEl.textContent = '再生中（割り込み可）';
+          statusEl.style.color = 'var(--gold-400)';
+        } else if (staffSpeaking) {
+          statusEl.textContent = '男性音声再生中';
+          statusEl.style.color = 'var(--sky-300)';
+        } else {
+          statusEl.textContent = '待機中';
+          statusEl.style.color = 'var(--text-muted)';
+        }
+      }
+      updateMicButtonUI();
+    };
+
+    /* =========================================================================
+       13. MANUAL MIC + FORCED BARGE-IN (120ms Android Audio Focus Release)
+       ========================================================================= */
+    function updateMicButtonUI() {
+      const btn = document.getElementById('btn-mic-action');
+      const icon = document.getElementById('mic-icon-emoji');
+      const label = document.getElementById('mic-btn-label');
+      const pulse = document.getElementById('mic-pulse-ring');
+      const bargeBadge = document.getElementById('barge-in-badge');
+      const liveBox = document.getElementById('rp-live-box');
+      const statusEl = document.getElementById('rp-mic-status');
+
+      const guestSpeaking = audioEngine.isPlaying && audioEngine.currentRole === 'guest';
+      btn.classList.remove('listening', 'barge-ready');
+
+      if (isListening) {
+        btn.classList.add('listening');
+        icon.textContent = '⏹';
+        label.textContent = '録音停止';
+        pulse.classList.remove('hidden');
+        bargeBadge.classList.add('hidden');
+        liveBox.classList.remove('hidden');
+        statusEl.textContent = '録音中...';
+        statusEl.style.color = 'var(--rose-400)';
+      } else if (guestSpeaking) {
+        btn.classList.add('barge-ready');
+        icon.textContent = '🎤';
+        label.textContent = '割り込んで返答';
+        pulse.classList.add('hidden');
+        bargeBadge.classList.remove('hidden');
+        liveBox.classList.add('hidden');
+      } else {
+        icon.textContent = '🎤';
+        label.textContent = 'マイクで返答';
+        pulse.classList.add('hidden');
+        bargeBadge.classList.add('hidden');
+        liveBox.classList.add('hidden');
+      }
+    }
+
+    function handleMicButtonTap() {
+      chimeSynth.unlock();
+
+      if (isListening) {
+        stopRecognition(true);
+        return;
+      }
+
+      const SpeechRecognitionClass = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognitionClass) {
+        showToast('このブラウザは音声認識に非対応です。下のテキスト入力をご利用ください', 'error');
+        return;
+      }
+
+      const needsAudioReleaseWait = audioEngine.isPlaying || audioEngine.feedbackTimer !== null;
+      audioEngine.stop();
+
+      if (needsAudioReleaseWait) {
+        if (bargeInTimer) clearTimeout(bargeInTimer);
+        // 120ms wait for Android Chrome audio focus release
+        bargeInTimer = setTimeout(() => {
+          bargeInTimer = null;
+          startRecognitionInstance(SpeechRecognitionClass);
+        }, 120);
+      } else {
+        startRecognitionInstance(SpeechRecognitionClass);
+      }
+    }
+
+    function startRecognitionInstance(SpeechRecognitionClass) {
+      try {
+        recognition = new SpeechRecognitionClass();
+        recognition.lang = 'en-US';
+        recognition.interimResults = true;
+        recognition.continuous = false;
+        recognition.maxAlternatives = 1;
+
+        ignoreNextRecognitionEnd = false;
+        finalTranscriptBuffer = '';
+        latestInterimBuffer = '';
+        document.getElementById('rp-live-transcript').textContent = 'お話しください...';
+
+        recognition.onstart = () => {
+          isListening = true;
+          updateMicButtonUI();
+        };
+
+        recognition.onresult = (event) => {
+          let interim = '';
+          let finalStr = '';
+          for (let i = 0; i < event.results.length; i++) {
+            const res = event.results[i];
+            if (res.isFinal) {
+              finalStr += res[0].transcript + ' ';
+            } else {
+              interim += res[0].transcript;
+            }
+          }
+          finalTranscriptBuffer = finalStr.trim();
+          latestInterimBuffer = interim.trim();
+          const combined = (finalTranscriptBuffer + ' ' + latestInterimBuffer).trim();
+          document.getElementById('rp-live-transcript').textContent = combined || '聞き取り中...';
+        };
+
+        recognition.onerror = (event) => {
+          console.warn('SpeechRecognition error:', event.error);
+          if (!ignoreNextRecognitionEnd) {
+            if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+              showToast('マイク権限が拒否されています。Chromeのサイト設定でマイクを許可してください', 'error');
+            } else if (event.error === 'no-speech') {
+              showToast('音声が聞き取れませんでした。もう一度お試しください', 'info');
+            } else if (event.error !== 'aborted') {
+              showToast(`音声認識エラー: ${event.error}`, 'error');
+            }
+          }
+          isListening = false;
+          updateMicButtonUI();
+        };
+
+        recognition.onend = () => {
+          const shouldIgnore = ignoreNextRecognitionEnd;
+          ignoreNextRecognitionEnd = false;
+          const wasActive = isListening;
+          isListening = false;
+          updateMicButtonUI();
+
+          const statusEl = document.getElementById('rp-mic-status');
+          if (!audioEngine.isPlaying) {
+            statusEl.textContent = '待機中';
+            statusEl.style.color = 'var(--text-muted)';
+          }
+
+          if (shouldIgnore) return;
+
+          const combined = (finalTranscriptBuffer + ' ' + latestInterimBuffer).trim();
+          if (wasActive && combined) {
+            processUserResponse(combined);
+          }
+        };
+
+        recognition.start();
+      } catch (err) {
+        console.error('SpeechRecognition start failed:', err);
+        isListening = false;
+        updateMicButtonUI();
+        showToast('マイクの起動に失敗しました', 'error');
+      }
+    }
+
+    function stopRecognition(triggerScoring = true) {
+      if (bargeInTimer) {
+        clearTimeout(bargeInTimer);
+        bargeInTimer = null;
+      }
+
+      if (!recognition) {
+        isListening = false;
+        updateMicButtonUI();
+        return;
+      }
+
+      try {
+        if (triggerScoring) {
+          ignoreNextRecognitionEnd = false;
+          recognition.stop();
+        } else {
+          ignoreNextRecognitionEnd = true;
+          isListening = false;
+          finalTranscriptBuffer = '';
+          latestInterimBuffer = '';
+          recognition.abort();
+          updateMicButtonUI();
+        }
+      } catch (e) {
+        isListening = false;
+        updateMicButtonUI();
+      }
+    }
+
+    function processUserResponse(spokenText) {
+      const sess = state.session;
+      if (!sess || sess.phase !== 'active') return;
+      const sc = sess.scenario;
+      const turn = sc.turns[sess.turnIndex];
+      const rec = sess.turnRecords[sess.turnIndex];
+
+      const turnIdioms = getIdiomsForTurn(turn.staff, sc.idioms);
+      const result = evaluateSpeech(turn.staff, spokenText, turnIdioms);
+
+      rec.lastEval = result;
+      if (rec.bestScore === null || result.score > rec.bestScore) {
+        rec.bestScore = result.score;
+      }
+      result.idiomResults.forEach((ir) => {
+        if (ir.cleared) rec.clearedIdioms.add(ir.en.toLowerCase());
+      });
+      result.missedWords.forEach((mw) => rec.missedWords.add(mw));
+
+      renderBilingualIdiomsCard(turnIdioms, rec.clearedIdioms);
+      renderEvaluationResult(result, rec.bestScore, true);
+      triggerTurnFeedbackAudio(result.score);
+    }
+
+    function getBadgeSpec(score) {
+      const th = Number(state.settings.feedbackThreshold) || 80;
+      if (score >= 95) {
+        return {
+          text: '🏆 PERFECT!',
+          badgeCls: 'celebration-badge badge-perfect',
+          wrapCls: 'celebration-box perfect',
+          scoreCls: 'score-value score-perfect',
+          barColor: 'linear-gradient(90deg, #fbbf24, #fde047)',
+          comment: '完璧な発音と表現力です！',
+        };
+      }
+      if (score >= th) {
+        return {
+          text: '🎉 GREAT!',
+          badgeCls: 'celebration-badge badge-great',
+          wrapCls: 'celebration-box great',
+          scoreCls: 'score-value score-great',
+          barColor: 'linear-gradient(90deg, #10b981, #5eead4)',
+          comment: '素晴らしい！ネイティブにしっかり通じます',
+        };
+      }
+      if (score >= 60) {
+        return {
+          text: '👍 GOOD - Almost!',
+          badgeCls: 'celebration-badge badge-good',
+          wrapCls: 'celebration-box',
+          scoreCls: 'score-value score-good',
+          barColor: '#fbbf24',
+          comment: `あと少しで達成（${th}%）！赤い単語をタップして発音確認`,
+        };
+      }
+      return {
+        text: '💪 TRY AGAIN',
+        badgeCls: 'celebration-badge badge-retry',
+        wrapCls: 'celebration-box',
+        scoreCls: 'score-value score-low',
+        barColor: '#fb7185',
+        comment: '「もう一度やり直す」や「お手本を聞く（男性）」でリトライ！',
+      };
+    }
+
+    function renderEvaluationResult(result, bestScore, animate = false) {
+      const box = document.getElementById('rp-result-box');
+      if (!result) {
+        box.classList.add('hidden');
+        return;
+      }
+      box.classList.remove('hidden');
+
+      const spec = getBadgeSpec(result.score);
+      const badgeEl = document.getElementById('rp-celebration-badge');
+      const wrapEl = document.getElementById('rp-celebration-wrap');
+      const scoreNum = document.getElementById('rp-score-num');
+      const scoreBar = document.getElementById('rp-score-bar');
+      const commentEl = document.getElementById('rp-score-comment');
+      const bestEl = document.getElementById('rp-best-turn-score');
+
+      if (animate) {
+        badgeEl.className = 'celebration-badge';
+        void badgeEl.offsetWidth;
+      }
+
+      badgeEl.textContent = spec.text;
+      badgeEl.className = spec.badgeCls;
+      wrapEl.className = spec.wrapCls;
+      scoreNum.textContent = `${result.score}%`;
+      scoreNum.className = spec.scoreCls;
+      scoreBar.style.width = `${result.score}%`;
+      scoreBar.style.background = spec.barColor;
+      commentEl.textContent = spec.comment;
+      bestEl.textContent = bestScore !== null ? `(Best: ${bestScore}%)` : '';
+
+      document.getElementById('rp-you-said').textContent = result.spokenText || '(認識テキストなし)';
+
+      const diffEl = document.getElementById('rp-word-diff');
+      diffEl.innerHTML = '';
+      result.wordResults.forEach((wr) => {
+        if (wr.matched === null) {
+          const sp = document.createElement('span');
+          sp.className = 'word-punct';
+          sp.textContent = wr.display;
+          diffEl.appendChild(sp);
+          return;
+        }
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `word-chip ${wr.matched ? 'ok' : 'miss'}`;
+        btn.title = 'タップして男性ボイスで1語発音';
+        btn.textContent = wr.display;
+        btn.addEventListener('click', () => speakSingleWord(wr.speakText));
+        diffEl.appendChild(btn);
+      });
+    }
+
+    function advanceTurnOrFinish() {
+      const sess = state.session;
+      if (!sess || sess.phase !== 'active') return;
+      chimeSynth.unlock();
+      audioEngine.stop();
+      stopRecognition(false);
+
+      if (sess.turnIndex < sess.scenario.turns.length - 1) {
+        sess.turnIndex++;
+        document.getElementById('rp-manual-input').value = '';
+        renderRoleplayTurn(state.settings.autoPlayGuestOnTurn !== false);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        showSessionSummary();
+      }
+    }
+
+    function showSessionSummary() {
+      const sess = state.session;
+      if (!sess) return;
+      const sc = sess.scenario;
+
+      sess.phase = 'summary';
+      document.getElementById('rp-active-state').classList.add('hidden');
+      document.getElementById('rp-summary-state').classList.remove('hidden');
+      document.getElementById('roleplay-dock').classList.add('hidden');
+      document.getElementById('view-roleplay').classList.add('summary-mode');
+
+      const scores = sess.turnRecords.map((r) => (r.bestScore !== null ? r.bestScore : 0));
+      const avg = scores.length > 0 ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : 0;
+      const isNewBest = saveBestScore(sc.id, avg);
+
+      const spec = getBadgeSpec(avg);
+      const sumBadge = document.getElementById('summary-celebration-badge');
+      sumBadge.textContent = spec.text;
+      sumBadge.className = spec.badgeCls;
+
+      document.getElementById('summary-title').textContent = sc.title;
+      const avgEl = document.getElementById('summary-avg-score');
+      avgEl.textContent = `${avg}%`;
+      avgEl.className = spec.scoreCls;
+      avgEl.style.fontSize = '42px';
+
+      document.getElementById('summary-record-badge').classList.toggle('hidden', !isNewBest);
+
+      const clearedAll = new Set();
+      const missedAll = new Set();
+      sess.turnRecords.forEach((r) => {
+        r.clearedIdioms.forEach((k) => clearedAll.add(k));
+        r.missedWords.forEach((w) => missedAll.add(w));
+      });
+
+      const sumIdioms = document.getElementById('summary-idioms');
+      sumIdioms.innerHTML = '';
+      if ((sc.idioms || []).length === 0) {
+        sumIdioms.innerHTML = '<span style="font-size:12px;color:var(--text-dim);">登録されたイディオムはありません</span>';
+      } else {
+        sc.idioms.forEach((item) => {
+          const ok = clearedAll.has(item.en.toLowerCase());
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `idiom-pill-btn ${ok ? 'matched' : 'missed'}`;
+
+          const enSpan = document.createElement('span');
+          enSpan.className = 'idiom-en-line';
+          enSpan.textContent = `${ok ? '✓ ' : '✗ '}${item.en}`;
+          btn.appendChild(enSpan);
+
+          if (item.ja) {
+            const jaSpan = document.createElement('span');
+            jaSpan.className = 'idiom-ja-line';
+            jaSpan.textContent = item.ja;
+            btn.appendChild(jaSpan);
+          }
+
+          btn.addEventListener('click', () => {
+            chimeSynth.unlock();
+            playStaffMaleSpeech(item.en, { role: 'word', rateOffset: -0.05 });
+          });
+          sumIdioms.appendChild(btn);
+        });
+      }
+
+      const sumMissed = document.getElementById('summary-missed-words');
+      sumMissed.innerHTML = '';
+      if (missedAll.size === 0) {
+        sumMissed.innerHTML = '<span style="font-size:12.5px;font-weight:700;color:var(--emerald-400);">引っかかった単語はありません。素晴らしい発音です！</span>';
+      } else {
+        missedAll.forEach((w) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn btn-rose-soft btn-sm';
+          btn.textContent = `🔊 ${w}`;
+          btn.addEventListener('click', () => speakSingleWord(w));
+          sumMissed.appendChild(btn);
+        });
+      }
+
+      triggerSummaryCelebrationAudio(avg);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* =========================================================================
+       14. DELETE, BULK IMPORT (UPSERT), PRESET RESTORE, EXPORT & AI PROMPT
+       ========================================================================= */
+    function confirmDeleteScenario(scenarioId) {
+      const sc = state.scenarios.find((s) => s.id === scenarioId);
+      if (!sc) return;
+      showConfirmModal(
+        'シナリオを削除しますか？',
+        `「${sc.title}」を削除します。この操作は元に戻せません。`,
+        () => {
+          state.scenarios = state.scenarios.filter((s) => s.id !== scenarioId);
+          delete state.bestScores[scenarioId];
+          if (state.session && state.session.scenario.id === scenarioId) {
+            state.session = null;
+          }
+          saveScenarios();
+          SafeStorage.set(STORAGE_KEYS.SCORES, state.bestScores);
+          renderScenariosList();
+          showToast('シナリオを削除しました', 'info');
+        },
+        '削除する'
+      );
+    }
+
+    function runBulkImport() {
+      const raw = document.getElementById('import-textarea').value;
+      const parsed = parseScenariosText(raw);
+      if (parsed.length === 0) {
+        showToast('取り込めるシナリオが見つかりませんでした（=== 形式を確認してください）', 'error');
+        return;
+      }
+
+      let addedCount = 0;
+      let updatedCount = 0;
+      const newlyAdded = [];
+
+      for (const item of parsed) {
+        const normTitle = item.title.trim().toLowerCase();
+        const existingIdx = state.scenarios.findIndex((s) => s.title.trim().toLowerCase() === normTitle);
+        if (existingIdx !== -1) {
+          item.id = state.scenarios[existingIdx].id;
+          state.scenarios[existingIdx] = item;
+          updatedCount++;
+        } else {
+          newlyAdded.push(item);
+          addedCount++;
+        }
+      }
+
+      if (newlyAdded.length > 0) {
+        state.scenarios = [...newlyAdded, ...state.scenarios];
+      }
+
+      saveScenarios();
+      document.getElementById('import-textarea').value = '';
+      document.getElementById('edit-mode-banner').classList.add('hidden');
+
+      const parts = [];
+      if (addedCount > 0) parts.push(`${addedCount}件を新規追加`);
+      if (updatedCount > 0) parts.push(`${updatedCount}件を上書き更新`);
+      showToast(`${parts.join('・')}しました！`, 'success');
+      switchView('scenarios');
+    }
+
+    function mergeMissingPresets() {
+      const presets = parseScenariosText(PRESET_SCENARIOS_TEXT);
+      const existingTitles = new Set(state.scenarios.map((s) => s.title.trim().toLowerCase()));
+      const missing = presets.filter((p) => !existingTitles.has(p.title.trim().toLowerCase()));
+
+      if (missing.length === 0) {
+        showToast('基本プリセット5件はすべて登録済みです', 'info');
+        return;
+      }
+
+      state.scenarios = [...missing, ...state.scenarios];
+      saveScenarios();
+      showToast(`不足していたプリセット ${missing.length} 件を追加しました！`, 'success');
+      switchView('scenarios');
+    }
+
+    function downloadTextFile(filename, content) {
+      try {
+        const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast(`${filename} を保存しました`, 'success');
+      } catch (err) {
+        console.error('File download failed:', err);
+        showToast('ファイル保存に失敗しました。コピー機能をお試しください', 'error');
+      }
+    }
+
+    function buildAiPrompt(themeText) {
+      const theme = themeText.trim() || '（ここに想定テーマを入力：例 喫煙違反15,000円請求、レイトチェックアウト交渉、宿泊税トラブルなど）';
+      return `GTA6に登場するようなリアルな米国本土ネイティブ口語・スラングを話すゲストと、洗練された慣用表現・句動詞で自然に対応するホテルレセプションスタッフ（全時間帯想定）の3ターン（3往復）ロールプレイ教材を作成してください。
+
+【想定テーマ】
+${theme}
+
+【作成ルール】
+・ゲスト側（G:）は教科書的でないリアルな日常口語やスラング、感情のこもった自然な言い回しにしてください。
+・スタッフ側（S:）は実際のホテルフロントでそのまま使える丁寧かつこなれたネイティブ慣用表現・句動詞を各シナリオに5〜6個盛り込んでください。
+・IDIOMS: は必ず「英語表現 = 日本語訳」の形式で「|」区切りにして、スタッフ側（S:）のセリフ内に実際に登場する表現を記載してください。
+・アプリへそのまま貼り付けて取り込むため、余計な前置きやマークダウン装飾は入れず、下記の === 形式だけで出力してください。
+
+===
+TITLE: シナリオタイトル（日本語）
+TAG: タグ1, タグ2
+ACCENT: en-US
+IDIOMS: English phrase 1 = 日本語訳1 | English phrase 2 = 日本語訳2 | English phrase 3 = 日本語訳3
+G: Guest English line 1
+G_JA: ゲストの日本語訳1
+S: Staff English line 1
+S_JA: スタッフの日本語訳1
+G: Guest English line 2
+G_JA: ゲストの日本語訳2
+S: Staff English line 2
+S_JA: スタッフの日本語訳2
+G: Guest English line 3
+G_JA: ゲストの日本語訳3
+S: Staff English line 3
+S_JA: スタッフの日本語訳3
+===`;
+    }
+
+    /* =========================================================================
+       15. SETTINGS FORM SYNC & VOICE DROPDOWNS
+       ========================================================================= */
+    function populateGuestVoiceModeDropdown(selectedValue) {
+      const select = document.getElementById('setting-guest-voice-mode');
+      const targetVal = selectedValue || select.value || state.settings.guestVoiceMode || 'auto';
+      select.innerHTML = '';
+
+      const baseOptions = [
+        { value: 'auto', label: '自動（シナリオのACCENT優先）' },
+        { value: 'en-US', label: 'アメリカ英語 (en-US)' },
+        { value: 'en-GB', label: 'イギリス英語 (en-GB)' },
+        { value: 'en-AU', label: 'オーストラリア英語 (en-AU)' },
+        { value: 'en-IN', label: 'インド英語 (en-IN)' },
+        { value: 'random', label: 'ランダム訛り（開始ごとに自動切替）' },
+      ];
+
+      baseOptions.forEach((o) => {
+        const opt = document.createElement('option');
+        opt.value = o.value;
+        opt.textContent = o.label;
+        select.appendChild(opt);
+      });
+
+      if (audioEngine.voices.length > 0) {
+        const group = document.createElement('optgroup');
+        group.label = '端末の英語ボイスを直接指定';
+        audioEngine.voices.forEach((v) => {
+          const opt = document.createElement('option');
+          opt.value = `voice:${v.voiceURI}`;
+          opt.textContent = `${v.name} (${v.lang})`;
+          group.appendChild(opt);
+        });
+        select.appendChild(group);
+      }
+
+      const exists = Array.from(select.options).some((o) => o.value === targetVal);
+      select.value = exists ? targetVal : 'auto';
+    }
+
+    function populateStaffVoiceDropdown(selectedValue) {
+      const select = document.getElementById('setting-staff-voice');
+      const targetVal = selectedValue || select.value || state.settings.staffVoiceURI || 'auto_male';
+      select.innerHTML = '';
+
+      const autoOpt = document.createElement('option');
+      autoOpt.value = 'auto_male';
+      autoOpt.textContent = '自動（男性ボイス優先）';
+      select.appendChild(autoOpt);
+
+      const sorted = [...audioEngine.voices].sort((a, b) => {
+        const am = audioEngine.isMaleVoice(a) ? 0 : 1;
+        const bm = audioEngine.isMaleVoice(b) ? 0 : 1;
+        if (am !== bm) return am - bm;
+        return a.lang.localeCompare(b.lang) || a.name.localeCompare(b.name);
+      });
+
+      sorted.forEach((v) => {
+        const opt = document.createElement('option');
+        opt.value = v.voiceURI;
+        const maleTag = audioEngine.isMaleVoice(v) ? ' [男性候補]' : '';
+        opt.textContent = `${v.name} (${v.lang})${maleTag}`;
+        select.appendChild(opt);
+      });
+
+      const exists = Array.from(select.options).some((o) => o.value === targetVal);
+      select.value = exists ? targetVal : 'auto_male';
+      updateStaffVoiceResolvedNote();
+    }
+
+    function updateStaffVoiceResolvedNote(customLabel = null) {
+      const noteEl = document.getElementById('staff-voice-resolved-note');
+      if (customLabel) {
+        noteEl.textContent = `再生した音声: ${customLabel}`;
+        return;
+      }
+      const draft = readSettingsFromForm();
+      if (draft.elEnabled && draft.elApiKey && draft.elStaffVoiceId) {
+        noteEl.textContent = `現在の選択: ElevenLabs スタッフ男性ボイス (${draft.elStaffVoiceId.slice(0, 14)}...)`;
+        return;
+      }
+      const resolved = audioEngine.resolveStaffMaleVoice(draft);
+      if (audioEngine.voices.length === 0) {
+        noteEl.textContent = `現在の選択: ${resolved.label}（音声一覧を取得中...）`;
+      } else if (resolved.usedPitchFallback) {
+        noteEl.textContent = `現在の選択: ${resolved.label}（Pitch ${resolved.pitch.toFixed(2)} ※男性ボイス未公開のため低め補正）`;
+      } else {
+        noteEl.textContent = `現在の選択: ${resolved.label}（Pitch ${resolved.pitch.toFixed(2)}）`;
+      }
+    }
+
+    function updateGreatTestLabel() {
+      const th = document.getElementById('setting-fb-threshold').value || '80';
+      document.getElementById('label-test-great').textContent = `🔊 ${th}% (Great!) をテスト`;
+    }
+
+    function syncSettingsForm() {
+      const s = state.settings;
+
+      // Staff Male Voice
+      document.getElementById('setting-staff-rate').value = s.staffRate;
+      document.getElementById('setting-staff-rate-val').textContent = `${Number(s.staffRate).toFixed(2)}x`;
+      document.getElementById('setting-staff-pitch').value = s.staffPitch;
+      document.getElementById('setting-staff-pitch-val').textContent = Number(s.staffPitch).toFixed(2);
+      populateStaffVoiceDropdown(s.staffVoiceURI || 'auto_male');
+
+      // Guest Voice & Toggles
+      populateGuestVoiceModeDropdown(s.guestVoiceMode || 'auto');
+      document.getElementById('setting-guest-rate').value = s.guestRate;
+      document.getElementById('setting-guest-rate-val').textContent = `${Number(s.guestRate).toFixed(2)}x`;
+      document.getElementById('setting-turn-autoplay').checked = s.autoPlayGuestOnTurn !== false;
+      document.getElementById('setting-retry-autoplay').checked = s.retryAutoPlayGuest !== false;
+      document.getElementById('setting-idiom-ja-default').checked = s.showIdiomJa !== false;
+
+      // Celebration Feedback
+      document.getElementById('setting-fb-se').checked = !!s.feedbackSeEnabled;
+      document.getElementById('setting-fb-voice').checked = !!s.feedbackVoiceEnabled;
+      document.getElementById('setting-fb-threshold').value = String(s.feedbackThreshold || 80);
+      updateGreatTestLabel();
+      document.getElementById('setting-phrases-great').value = s.greatPhrases || DEFAULT_SETTINGS.greatPhrases;
+      document.getElementById('setting-phrases-perfect').value = s.perfectPhrases || DEFAULT_SETTINGS.perfectPhrases;
+      document.getElementById('setting-fb-custom-great').value = s.greatUrl || '';
+      document.getElementById('setting-fb-custom-perfect').value = s.perfectUrl || '';
+
+      // ElevenLabs
+      document.getElementById('setting-el-enabled').checked = !!s.elEnabled;
+      document.getElementById('setting-el-key').value = s.elApiKey || '';
+      document.getElementById('setting-el-model').value = s.elModelId || 'eleven_multilingual_v2';
+      document.getElementById('setting-el-guest-voice').value = s.elGuestVoiceId || '';
+      document.getElementById('setting-el-staff-voice').value = s.elStaffVoiceId || '';
+
+      updateStaffVoiceResolvedNote();
+    }
+
+    function readSettingsFromForm() {
+      return {
+        ...state.settings,
+        staffVoiceURI: document.getElementById('setting-staff-voice').value || 'auto_male',
+        staffRate: parseFloat(document.getElementById('setting-staff-rate').value) || 0.95,
+        staffPitch: parseFloat(document.getElementById('setting-staff-pitch').value) || 0.92,
+
+        guestVoiceMode: document.getElementById('setting-guest-voice-mode').value || 'auto',
+        guestRate: parseFloat(document.getElementById('setting-guest-rate').value) || 1.0,
+        autoPlayGuestOnTurn: document.getElementById('setting-turn-autoplay').checked,
+        retryAutoPlayGuest: document.getElementById('setting-retry-autoplay').checked,
+        showIdiomJa: document.getElementById('setting-idiom-ja-default').checked,
+
+        feedbackSeEnabled: document.getElementById('setting-fb-se').checked,
+        feedbackVoiceEnabled: document.getElementById('setting-fb-voice').checked,
+        feedbackThreshold: Number(document.getElementById('setting-fb-threshold').value) || 80,
+        greatPhrases: document.getElementById('setting-phrases-great').value.trim() || DEFAULT_SETTINGS.greatPhrases,
+        perfectPhrases: document.getElementById('setting-phrases-perfect').value.trim() || DEFAULT_SETTINGS.perfectPhrases,
+        greatUrl: document.getElementById('setting-fb-custom-great').value.trim(),
+        perfectUrl: document.getElementById('setting-fb-custom-perfect').value.trim(),
+
+        elEnabled: document.getElementById('setting-el-enabled').checked,
+        elApiKey: document.getElementById('setting-el-key').value.trim(),
+        elModelId: document.getElementById('setting-el-model').value || 'eleven_multilingual_v2',
+        elGuestVoiceId: document.getElementById('setting-el-guest-voice').value.trim(),
+        elStaffVoiceId: document.getElementById('setting-el-staff-voice').value.trim(),
+      };
+    }
+
+    /* =========================================================================
+       16. EVENT BINDINGS & BOOTSTRAP
+       ========================================================================= */
+    function bindEvents() {
+      // Top Tabs
+      document.getElementById('tab-scenarios').addEventListener('click', () => switchView('scenarios'));
+      document.getElementById('tab-import').addEventListener('click', () => switchView('import'));
+      document.getElementById('tab-settings').addEventListener('click', () => switchView('settings'));
+      document.getElementById('btn-header-settings').addEventListener('click', () => switchView('settings'));
+      document.getElementById('btn-quick-import').addEventListener('click', () => switchView('import'));
+
+      // Scenario Search
+      document.getElementById('search-input').addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        renderScenariosList();
+      });
+
+      // Roleplay Header
+      document.getElementById('btn-exit-roleplay').addEventListener('click', () => switchView('scenarios'));
+      document.getElementById('btn-restart-scenario').addEventListener('click', restartScenarioFromBeginning);
+
+      // Guest & Idiom & Model Card Controls
+      document.getElementById('btn-toggle-guest-ja').addEventListener('click', () => {
+        if (!state.session) return;
+        state.session.showGuestJa = !state.session.showGuestJa;
+        renderRoleplayTurn(false);
+      });
+      document.getElementById('btn-replay-guest').addEventListener('click', () => {
+        chimeSynth.unlock();
+        playCurrentGuestLine();
+      });
+
+      // Inline "日本語訳 ON/OFF" Toggle synced with Settings
+      document.getElementById('toggle-idiom-ja-inline').addEventListener('change', (e) => {
+        state.settings.showIdiomJa = e.target.checked;
+        saveSettings();
+        if (state.session && state.session.phase === 'active') {
+          const turn = state.session.scenario.turns[state.session.turnIndex];
+          const rec = state.session.turnRecords[state.session.turnIndex];
+          const turnIdioms = getIdiomsForTurn(turn.staff, state.session.scenario.idioms);
+          renderBilingualIdiomsCard(turnIdioms, rec.clearedIdioms);
+        }
+      });
+
+      document.getElementById('btn-toggle-model').addEventListener('click', () => {
+        if (!state.session) return;
+        state.session.showModelAnswer = !state.session.showModelAnswer;
+        renderRoleplayTurn(false);
+      });
+
+      // Fixed Bottom Action Dock
+      document.getElementById('btn-mic-action').addEventListener('click', handleMicButtonTap);
+      document.getElementById('btn-retry-turn').addEventListener('click', retryCurrentTurn);
+      document.getElementById('btn-play-model').addEventListener('click', playCurrentModelLine);
+      document.getElementById('btn-next-turn').addEventListener('click', advanceTurnOrFinish);
+
+      // Manual Text Eval Fallback
+      document.getElementById('btn-manual-eval').addEventListener('click', () => {
+        chimeSynth.unlock();
+        const val = document.getElementById('rp-manual-input').value.trim();
+        if (!val) {
+          showToast('英語のテキストを入力してください', 'info');
+          return;
+        }
+        processUserResponse(val);
+      });
+      document.getElementById('rp-manual-input').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          document.getElementById('btn-manual-eval').click();
+        }
+      });
+
+      // Summary Buttons
+      document.getElementById('btn-summary-repeat').addEventListener('click', () => {
+        chimeSynth.unlock();
+        if (state.session) startScenarioRoleplay(state.session.scenario.id);
+      });
+      document.getElementById('btn-summary-home').addEventListener('click', () => switchView('scenarios'));
+
+      // Tab 2: Import / AI Prompt / Export
+      document.getElementById('btn-insert-sample').addEventListener('click', () => {
+        document.getElementById('edit-mode-banner').classList.add('hidden');
+        document.getElementById('import-textarea').value = `===
+TITLE: 室内喫煙クレーム対応（指定喫煙所＆15,000円請求）
+TAG: 喫煙, ポリシー, 料金
+ACCENT: en-US
+IDIOMS: clear up = はっきり説明する・誤解を解く | hands are tied = 規則上どうしようもない | cover the cost = 費用を賄う・充当する | get out of hand = 事態がこじれる | keep in mind = ご留意いただく・念頭に置く
+G: Yo, hold up—what is this 15,000-yen charge on my bill? I barely took a couple puffs in the bathroom with the fan running!
+G_JA: おい、ちょっと待ってくれよ、請求書のこの15,000円って何だよ？換気扇回しながら風呂場でちょっと2、3服吸っただけじゃん！
+S: I understand why that charge feels steep, sir, and I'd like to clear up our smoking policy right away. Smoking is only allowed in the smoking room at the back left of the main lobby, or near the annex entrance.
+S_JA: 高額に感じられるお気持ちは分かりますが、当館の喫煙ポリシーをご説明いたします。喫煙は本館1階ロビー左奥の喫煙ルーム、または別館の入口付近のみでお願いしております。
+G: Come on, man, cut me some slack! Can't you just let it slide this once?
+G_JA: 頼むよ兄ちゃん、ちょっとくらい大目に見てくれよ！今回だけ見逃してくれない？
+S: I hear where you're coming from, but my hands are tied on our non-smoking rules. Whenever signs of smoking or a strong odor are found, we have to charge 15,000 yen to cover the cost of nuisance fees and special cleaning.
+S_JA: お気持ちは分かりますが、禁煙規約に関しては私どもでは判断できかねるのです。痕跡や強い臭いが確認された場合、迷惑料および特殊清掃費として15,000円をご請求する規定となっております。
+G: Fifteen thousand yen is highway robbery! What if I just refuse to pay right now?
+G_JA: 15,000円とかぼったくりじゃんか！もし今払うの拒否したらどうなるんだよ？
+S: I really don't want things to get out of hand, so please settle the fee as agreed at check-in. Please keep in mind that serious policy violations without cooperation can result in immediate eviction and a ban from our hotel group.
+S_JA: 事態をこじらせたくはございませんので、ご同意通りご精算をお願いいたします。なお、目に余る違反に対しご対応いただけない場合は、即時退館および当ホテルグループ全館出禁となる可能性もございますのでご留意ください。
+===`;
+      });
+
+      document.getElementById('btn-run-import').addEventListener('click', runBulkImport);
+      document.getElementById('btn-clear-import').addEventListener('click', () => {
+        document.getElementById('import-textarea').value = '';
+        document.getElementById('edit-mode-banner').classList.add('hidden');
+      });
+
+      document.getElementById('btn-copy-ai-prompt').addEventListener('click', async () => {
+        const theme = document.getElementById('ai-theme-input').value;
+        const ok = await copyTextToClipboard(buildAiPrompt(theme));
+        showToast(ok ? 'AI教材生成プロンプトをコピーしました！' : 'コピーに失敗しました', ok ? 'success' : 'error');
+      });
+
+      document.getElementById('btn-export-copy').addEventListener('click', async () => {
+        const text = serializeAllScenarios(state.scenarios);
+        const ok = await copyTextToClipboard(text);
+        showToast(
+          ok ? `全 ${state.scenarios.length} シナリオをコピーしました` : 'コピーに失敗しました',
+          ok ? 'success' : 'error'
+        );
+      });
+
+      const handleExportTxt = () => {
+        const text = serializeAllScenarios(state.scenarios);
+        const dateStr = new Date().toISOString().slice(0, 10);
+        downloadTextFile(`frontdesk-scenarios-${dateStr}.txt`, text);
+      };
+      document.getElementById('btn-export-file').addEventListener('click', handleExportTxt);
+      document.getElementById('btn-settings-export-file').addEventListener('click', handleExportTxt);
+
+      // Tab 3: Settings Controls
+      document.getElementById('setting-guest-rate').addEventListener('input', (e) => {
+        document.getElementById('setting-guest-rate-val').textContent = `${Number(e.target.value).toFixed(2)}x`;
+      });
+
+      document.getElementById('btn-test-guest-voice').addEventListener('click', () => {
+        chimeSynth.unlock();
+        const draft = readSettingsFromForm();
+        const v = audioEngine.pickGuestVoice(draft.guestVoiceMode, 'en-US');
+        audioEngine.play("Hey, I just got off a brutal flight. Any chance for an early check-in?", {
+          role: 'guest',
+          voice: v,
+          accentHint: draft.guestVoiceMode.startsWith('en-') ? draft.guestVoiceMode : 'en-US',
+          rate: draft.guestRate,
+          pitch: 1.0,
+          elEnabled: draft.elEnabled,
+          elApiKey: draft.elApiKey,
+          elVoiceId: draft.elGuestVoiceId,
+          elModelId: draft.elModelId,
+          useElevenLabs: true,
+        });
+        showToast(`🔊 ゲスト音声: ${v ? `${v.name} (${v.lang})` : '標準英語'}`, 'info');
+      });
+
+      document.getElementById('setting-staff-voice').addEventListener('change', () => updateStaffVoiceResolvedNote());
+      document.getElementById('setting-staff-rate').addEventListener('input', (e) => {
+        document.getElementById('setting-staff-rate-val').textContent = `${Number(e.target.value).toFixed(2)}x`;
+      });
+      document.getElementById('setting-staff-pitch').addEventListener('input', (e) => {
+        document.getElementById('setting-staff-pitch-val').textContent = Number(e.target.value).toFixed(2);
+        updateStaffVoiceResolvedNote();
+      });
+      document.getElementById('setting-el-staff-voice').addEventListener('input', () => updateStaffVoiceResolvedNote());
+      document.getElementById('setting-el-enabled').addEventListener('change', () => updateStaffVoiceResolvedNote());
+
+      document.getElementById('btn-test-staff-voice').addEventListener('click', () => {
+        chimeSynth.unlock();
+        const draft = readSettingsFromForm();
+        const usedInfo = playStaffMaleSpeech(
+          "I totally hear you after a long flight, and let me see what I can do.",
+          { role: 'staff', rateOffset: 0, cfg: draft }
+        );
+        updateStaffVoiceResolvedNote(usedInfo);
+        showToast(`🔊 返答ボイス: ${usedInfo}`, 'info');
+      });
+
+      document.getElementById('setting-fb-threshold').addEventListener('change', updateGreatTestLabel);
+
+      document.getElementById('btn-test-great').addEventListener('click', () => {
+        chimeSynth.unlock();
+        const draft = readSettingsFromForm();
+        const testScore = Math.min(94, Math.max(Number(draft.feedbackThreshold) || 80, 80));
+        triggerTurnFeedbackAudio(testScore, draft);
+        showToast(`🎉 GREAT! (${testScore}%) をテスト再生中`, 'success');
+      });
+
+      document.getElementById('btn-test-perfect').addEventListener('click', () => {
+        chimeSynth.unlock();
+        const draft = readSettingsFromForm();
+        triggerTurnFeedbackAudio(98, draft);
+        showToast('🏆 PERFECT! (98%) をテスト再生中', 'success');
+      });
+
+      document.getElementById('btn-merge-presets').addEventListener('click', mergeMissingPresets);
+
+      document.getElementById('btn-save-settings').addEventListener('click', () => {
+        state.settings = readSettingsFromForm();
+        saveSettings();
+        updateVoiceSummaryText();
+        updateStaffVoiceResolvedNote();
+        showToast('設定を保存しました！', 'success');
+      });
+
+      // Confirm Modal
+      document.getElementById('btn-confirm-cancel').addEventListener('click', closeConfirmModal);
+      document.getElementById('btn-confirm-ok').addEventListener('click', () => {
+        if (typeof confirmCallback === 'function') confirmCallback();
+        closeConfirmModal();
+      });
+
+      // Refresh voice lists asynchronously when Android Chrome finishes loading voices
+      audioEngine.onVoicesLoaded = () => {
+        updateVoiceSummaryText();
+        if (state.view === 'settings') {
+          populateGuestVoiceModeDropdown();
+          populateStaffVoiceDropdown();
+        }
+      };
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
+      loadInitialData();
+      bindEvents();
+      updateHeaderStatusPill();
+      switchView('scenarios');
+    });
+  </script>
+</body>
+</html>
+```', () => {
       loadInitialData();
       bindEvents();
       updateHeaderStatusPill();
