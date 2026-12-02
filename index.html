@@ -6,39 +6,41 @@
   <title>FrontDesk Roleplay Trainer</title>
   <style>
     /* =========================================================================
-       1. DESIGN TOKENS & NATIVE MOBILE VERTICAL SCROLLING
+       1. DESIGN TOKENS & NATIVE MOBILE SCROLLING
        Zero external CDN dependencies — 100% inline CSS & Vanilla JS
        ========================================================================= */
     :root {
-      --bg: #0f172a;
-      --bg-deep: #0b1120;
-      --card: #1e293b;
-      --card-elev: #243247;
-      --border: #334155;
-      --border-soft: rgba(148, 163, 184, 0.22);
+      --bg: #0b1220;
+      --bg-deep: #070d18;
+      --card: #131c2e;
+      --card-elev: #1a263d;
+      --border: #25344f;
+      --border-soft: rgba(148, 163, 184, 0.2);
 
       --text: #f8fafc;
       --text-sub: #cbd5e1;
       --text-muted: #94a3b8;
 
-      --sky: #38bdf8;
-      --sky-bg: rgba(56, 189, 248, 0.16);
-      --sky-bd: rgba(56, 189, 248, 0.45);
+      --blue: #3b82f6;
+      --blue-light: #60a5fa;
+      --blue-bg: rgba(59, 130, 246, 0.16);
+      --blue-bd: rgba(59, 130, 246, 0.45);
 
       --emerald: #10b981;
       --emerald-light: #34d399;
-      --emerald-bg: rgba(16, 185, 129, 0.18);
-      --emerald-bd: rgba(16, 185, 129, 0.52);
+      --emerald-prose: #6ee7b7;
+      --emerald-bg: rgba(16, 185, 129, 0.16);
+      --emerald-bd: rgba(16, 185, 129, 0.5);
 
       --amber: #f59e0b;
       --amber-light: #fcd34d;
-      --amber-bg: rgba(245, 158, 11, 0.16);
-      --amber-bd: rgba(245, 158, 11, 0.5);
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --amber-bd: rgba(245, 158, 11, 0.48);
 
       --red: #ef4444;
       --red-light: #fca5a5;
-      --red-bg: rgba(239, 68, 68, 0.18);
-      --red-bd: rgba(239, 68, 68, 0.52);
+      --red-bg: rgba(239, 68, 68, 0.16);
+      --red-bd: rgba(239, 68, 68, 0.48);
 
       --radius: 14px;
       --radius-sm: 10px;
@@ -52,7 +54,7 @@
       box-sizing: border-box;
     }
 
-    /* CRITICAL LAYOUT RULE: Native document vertical scrolling for mobile Chrome */
+    /* Native document vertical scrolling for Android Chrome */
     html, body {
       margin: 0;
       padding: 0;
@@ -67,7 +69,7 @@
       color: var(--text);
       font-family: var(--font-sans);
       font-size: 16px;
-      line-height: 1.5;
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
       -webkit-tap-highlight-color: transparent;
     }
@@ -115,17 +117,17 @@
     }
 
     @keyframes goldGlow {
-      0%, 100% { box-shadow: 0 0 12px rgba(245, 158, 11, 0.45); }
-      50% { box-shadow: 0 0 26px rgba(252, 211, 77, 0.85); }
+      0%, 100% { box-shadow: 0 0 12px rgba(245, 158, 11, 0.42); }
+      50% { box-shadow: 0 0 24px rgba(252, 211, 77, 0.8); }
     }
 
     @keyframes popIn {
-      0% { transform: scale(0.86); opacity: 0; }
+      0% { transform: scale(0.9); opacity: 0; }
       100% { transform: scale(1); opacity: 1; }
     }
 
     /* =========================================================================
-       3. APP SHELL, TOP HEADER & FIXED BOTTOM 4-TAB NAVIGATION
+       3. APP SHELL, HEADER & FIXED BOTTOM 4-TAB BAR
        ========================================================================= */
     .app-shell {
       width: 100%;
@@ -137,7 +139,7 @@
       position: sticky;
       top: 0;
       z-index: 25;
-      background: rgba(15, 23, 42, 0.94);
+      background: rgba(11, 18, 32, 0.94);
       border-bottom: 1px solid var(--border);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
@@ -159,13 +161,13 @@
       width: 34px;
       height: 34px;
       border-radius: 10px;
-      background: linear-gradient(135deg, var(--sky), #0284c7);
-      color: #0b1120;
+      background: linear-gradient(135deg, var(--blue-light), var(--blue));
+      color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 900;
-      font-size: 16px;
+      font-size: 15px;
       flex-shrink: 0;
     }
 
@@ -180,7 +182,7 @@
 
     .brand-sub {
       font-size: 11px;
-      color: var(--sky);
+      color: var(--blue-light);
       font-weight: 700;
     }
 
@@ -189,16 +191,16 @@
       border-radius: var(--radius-pill);
       background: var(--card);
       border: 1px solid var(--border);
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 800;
       color: var(--text-sub);
       white-space: nowrap;
       flex-shrink: 0;
     }
 
-    /* Generous bottom padding (96px + safe-area) so bottom nav never overlaps content */
+    /* Generous bottom padding so bottom nav never overlaps content */
     main.app-main {
-      padding: 14px 14px calc(96px + var(--safe-bottom));
+      padding: 14px 14px calc(104px + var(--safe-bottom));
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -216,7 +218,7 @@
       right: 0;
       bottom: 0;
       z-index: 40;
-      background: rgba(15, 23, 42, 0.97);
+      background: rgba(11, 18, 32, 0.97);
       border-top: 1px solid var(--border);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
@@ -252,23 +254,23 @@
     }
 
     .nav-btn.active {
-      background: var(--sky-bg);
-      color: var(--sky);
-      border: 1px solid var(--sky-bd);
+      background: var(--blue-bg);
+      color: var(--blue-light);
+      border: 1px solid var(--blue-bd);
     }
 
     /* =========================================================================
-       4. CARDS, BUTTONS, INPUTS, CHIPS & SWITCHES
+       4. SHARED COMPONENTS (Cards, Buttons, Inputs, Badges, Switches)
        ========================================================================= */
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 15px;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
     }
 
-    .card-sky { border-color: var(--sky-bd); }
+    .card-blue { border-color: var(--blue-bd); }
     .card-amber { border-color: var(--amber-bd); }
     .card-emerald { border-color: var(--emerald-bd); }
 
@@ -327,9 +329,9 @@
     }
 
     .hint {
-      font-size: 11px;
+      font-size: 11.5px;
       color: var(--text-muted);
-      margin-top: 4px;
+      margin-top: 6px;
       line-height: 1.45;
     }
 
@@ -351,8 +353,8 @@
 
     .input:focus, .select:focus, .textarea:focus {
       outline: none;
-      border-color: var(--sky);
-      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.22);
+      border-color: var(--blue-light);
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.22);
     }
 
     .textarea {
@@ -380,34 +382,34 @@
 
     .btn-sm {
       min-height: 36px;
-      padding: 6px 10px;
-      font-size: 12px;
+      padding: 6px 11px;
+      font-size: 12.5px;
       border-radius: 9px;
     }
 
     .btn-xs {
-      min-height: 30px;
-      padding: 4px 9px;
+      min-height: 32px;
+      padding: 5px 10px;
       font-size: 11.5px;
       border-radius: 8px;
     }
 
     .btn-full { width: 100%; }
 
-    .btn-sky {
-      background: var(--sky);
-      color: #0b1120;
+    .btn-blue {
+      background: var(--blue);
+      color: #ffffff;
     }
 
-    .btn-sky-soft {
-      background: var(--sky-bg);
-      border: 1px solid var(--sky-bd);
-      color: var(--sky);
+    .btn-blue-soft {
+      background: var(--blue-bg);
+      border: 1px solid var(--blue-bd);
+      color: var(--blue-light);
     }
 
     .btn-emerald {
       background: var(--emerald);
-      color: #06281e;
+      color: #052e16;
     }
 
     .btn-emerald-soft {
@@ -418,7 +420,7 @@
 
     .btn-amber {
       background: var(--amber);
-      color: #0b1120;
+      color: #0b1220;
     }
 
     .btn-amber-soft {
@@ -463,7 +465,7 @@
     }
 
     .badge-slate { background: var(--bg-deep); border: 1px solid var(--border); color: var(--text-sub); }
-    .badge-sky { background: var(--sky-bg); border: 1px solid var(--sky-bd); color: var(--sky); }
+    .badge-blue { background: var(--blue-bg); border: 1px solid var(--blue-bd); color: var(--blue-light); }
     .badge-amber { background: var(--amber-bg); border: 1px solid var(--amber-bd); color: var(--amber-light); }
     .badge-emerald { background: var(--emerald-bg); border: 1px solid var(--emerald-bd); color: var(--emerald-light); }
     .badge-red { background: var(--red-bg); border: 1px solid var(--red-bd); color: var(--red-light); }
@@ -543,9 +545,9 @@
     }
 
     .tag-chip.active {
-      background: var(--sky-bg);
-      border-color: var(--sky-bd);
-      color: var(--sky);
+      background: var(--blue-bg);
+      border-color: var(--blue-bd);
+      color: var(--blue-light);
     }
 
     .scenario-card {
@@ -567,13 +569,13 @@
     }
 
     /* =========================================================================
-       6. ROLEPLAY SCREEN (練習)
+       6. PRACTICE SCREEN (練習)
        ========================================================================= */
     .rp-top-card {
-      background: linear-gradient(180deg, #1e293b 0%, #172033 100%);
+      background: linear-gradient(180deg, #162238 0%, #111a2c 100%);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 12px 14px;
+      padding: 13px 14px;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -589,56 +591,34 @@
 
     .rp-progress-fill {
       height: 100%;
-      background: linear-gradient(90deg, var(--sky), var(--emerald));
+      background: linear-gradient(90deg, var(--blue-light), var(--emerald));
       transition: width 0.25s ease;
     }
 
-    .speed-group {
-      display: inline-flex;
-      gap: 4px;
-      background: var(--bg-deep);
-      padding: 3px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-    }
-
-    .speed-chip {
-      padding: 4px 8px;
-      border-radius: 7px;
-      font-size: 11.5px;
-      font-weight: 800;
-      color: var(--text-muted);
-    }
-
-    .speed-chip.active {
-      background: var(--sky);
-      color: #0b1120;
-    }
-
     .dialogue-en {
-      font-size: 16px;
-      font-weight: 600;
-      color: #ffffff;
-      line-height: 1.58;
+      font-size: 16.5px;
+      font-weight: 500;
+      color: #f8fafc;
+      line-height: 1.72;
       word-break: break-word;
     }
 
     .dialogue-ja {
-      margin-top: 8px;
-      padding-top: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
       border-top: 1px dashed var(--border);
       font-size: 13px;
       color: var(--text-sub);
-      line-height: 1.55;
+      line-height: 1.6;
       word-break: break-word;
     }
 
-    /* Two-Row Idiom Chips */
+    /* Target Idioms: 2-line clickable chips */
     .idiom-grid {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
+      gap: 9px;
+      margin-top: 12px;
     }
 
     .idiom-chip {
@@ -646,9 +626,9 @@
       flex-direction: column;
       align-items: flex-start;
       text-align: left;
-      gap: 2px;
-      padding: 7px 11px;
-      border-radius: 11px;
+      gap: 3px;
+      padding: 8px 13px;
+      border-radius: 12px;
       background: var(--bg-deep);
       border: 1px solid var(--amber-bd);
       max-width: 100%;
@@ -661,7 +641,7 @@
     }
 
     .idiom-en {
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 800;
       color: var(--amber-light);
       line-height: 1.25;
@@ -673,9 +653,9 @@
     }
 
     .idiom-ja {
-      font-size: 11px;
+      font-size: 11.5px;
       color: var(--text-muted);
-      line-height: 1.3;
+      line-height: 1.35;
       word-break: break-word;
     }
 
@@ -683,65 +663,64 @@
       color: #a7f3d0;
     }
 
-    /* Word-Clickable Staff Model Box */
-    .model-words-box {
+    /* STAFF MODEL PROSE: Clean, natural flowing paragraph — NO word boxes or pill chips */
+    .staff-prose-box {
       background: var(--bg-deep);
       border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 12px;
-      margin-top: 10px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px 4px;
-      align-items: center;
-      transition: filter 0.2s;
+      border-radius: 12px;
+      padding: 15px 16px;
+      margin-top: 12px;
+      transition: filter 0.2s ease, opacity 0.2s ease;
     }
 
-    .model-words-box.blind-blur {
+    .staff-prose-box.blind-blur {
       filter: blur(8px);
+      opacity: 0.72;
       user-select: none;
-      pointer-events: none;
     }
 
-    .word-token {
-      display: inline-block;
-      padding: 3px 6px;
-      border-radius: 7px;
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--text);
-      background: rgba(51, 65, 85, 0.42);
-      border: 1px solid transparent;
-      cursor: pointer;
-      transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+    .staff-prose {
+      font-size: 16.5px;
+      font-weight: 500;
+      color: #f1f5f9;
+      line-height: 1.78;
+      letter-spacing: 0.01em;
+      word-break: break-word;
     }
 
-    .word-token.idiom-hl {
-      background: var(--amber-bg);
-      border-color: rgba(245, 158, 11, 0.35);
+    /* Subtle inline highlight for target idioms inside flowing prose */
+    .prose-idiom {
       color: var(--amber-light);
-    }
-
-    .word-token.matched {
-      background: var(--emerald-bg);
-      border-color: var(--emerald-bd);
-      color: var(--emerald-light);
       font-weight: 700;
+      background: rgba(245, 158, 11, 0.11);
+      border-bottom: 1.5px solid rgba(245, 158, 11, 0.45);
+      border-radius: 3px;
+      padding: 0 2px;
     }
 
-    .word-token.missed {
-      background: var(--red-bg);
-      border-color: var(--red-bd);
-      color: var(--red-light);
+    /* Post-scoring inline colors inside flowing prose (NO boxes/chips) */
+    .prose-hit {
+      color: var(--emerald-prose);
+      font-weight: 600;
+    }
+
+    .prose-hit.prose-idiom-scored {
+      color: var(--emerald-light);
       font-weight: 800;
-      text-decoration: underline dotted var(--red-light);
-      text-underline-offset: 3px;
+      border-bottom: 1.5px solid rgba(52, 211, 153, 0.55);
     }
 
-    .word-punct {
-      color: var(--text-muted);
-      padding: 2px 1px;
-      font-size: 14px;
+    .prose-miss {
+      color: var(--red-light);
+      text-decoration: underline dotted rgba(252, 165, 165, 0.8);
+      text-underline-offset: 4px;
+    }
+
+    .prose-miss.prose-idiom-scored {
+      color: #fb7185;
+      font-weight: 700;
+      text-decoration: underline dotted rgba(251, 113, 133, 0.9);
+      text-underline-offset: 4px;
     }
 
     /* Recording Controls */
@@ -755,15 +734,15 @@
       flex: 1 1 65%;
       min-height: 54px;
       border-radius: 13px;
-      background: linear-gradient(135deg, var(--sky), #0284c7);
-      color: #0b1120;
-      font-size: 15px;
+      background: linear-gradient(135deg, var(--blue-light), var(--blue));
+      color: #ffffff;
+      font-size: 15.5px;
       font-weight: 900;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 7px;
-      box-shadow: 0 5px 16px rgba(56, 189, 248, 0.3);
+      box-shadow: 0 5px 16px rgba(59, 130, 246, 0.34);
     }
 
     .btn-mic-main.recording {
@@ -779,7 +758,7 @@
       background: var(--bg-deep);
       border: 1.5px solid var(--border);
       color: var(--text-sub);
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 800;
       display: flex;
       align-items: center;
@@ -791,7 +770,7 @@
       background: var(--bg-deep);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      padding: 11px 12px;
+      padding: 11px 13px;
     }
 
     .transcript-box.live {
@@ -807,14 +786,14 @@
     }
 
     .achievement-banner.perfect {
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.28), rgba(252, 211, 77, 0.16));
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.26), rgba(252, 211, 77, 0.14));
       border: 1.5px solid var(--amber);
       color: var(--amber-light);
       animation: popIn 0.28s ease, goldGlow 2s infinite;
     }
 
     .achievement-banner.great {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(52, 211, 153, 0.12));
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.24), rgba(52, 211, 153, 0.12));
       border: 1.5px solid var(--emerald);
       color: var(--emerald-light);
     }
@@ -841,7 +820,7 @@
       width: 100%;
       height: 8px;
       border-radius: 999px;
-      background: var(--bg-deep);
+      background: var(--card);
       overflow: hidden;
       margin-top: 8px;
     }
@@ -916,7 +895,7 @@
       word-break: break-word;
     }
 
-    .toast.info { background: #0f172a; border: 1px solid var(--sky-bd); color: var(--sky); }
+    .toast.info { background: #0f172a; border: 1px solid var(--blue-bd); color: var(--blue-light); }
     .toast.success { background: #064e3b; border: 1px solid var(--emerald-bd); color: #a7f3d0; }
     .toast.warn { background: #451a03; border: 1px solid var(--amber-bd); color: var(--amber-light); }
     .toast.error { background: #450a0a; border: 1px solid var(--red-bd); color: var(--red-light); }
@@ -930,13 +909,13 @@
         <div class="brand-logo" aria-hidden="true">FD</div>
         <div style="min-width:0;">
           <h1 class="brand-title">FrontDesk Roleplay Trainer</h1>
-          <div class="brand-sub">ネイティブ接客・複数MP3ランダム対応</div>
+          <div class="brand-sub">ネイティブ接客ロールプレイ</div>
         </div>
       </div>
       <div id="header-count-pill" class="header-pill">0 本</div>
     </header>
 
-    <!-- Main Scrollable Content -->
+    <!-- Main Vertically Scrollable Area -->
     <main class="app-main">
 
       <!-- =====================================================================
@@ -949,7 +928,7 @@
         <div id="tag-filter-bar" class="tag-scroll"></div>
         <div class="row-between">
           <span id="scenario-list-meta" style="font-size:12px;color:var(--text-muted);font-weight:700;">読み込み中...</span>
-          <button id="btn-go-import" type="button" class="btn btn-sky-soft btn-xs">＋ 新規取込</button>
+          <button id="btn-go-import" type="button" class="btn btn-blue-soft btn-xs">＋ 新規取込</button>
         </div>
         <div id="scenario-list" class="stack"></div>
       </section>
@@ -958,26 +937,25 @@
            TAB 2: 練習（ロールプレイ画面）
            ===================================================================== -->
       <section id="panel-practice" class="tab-panel hidden">
-        <!-- Empty State if no scenario active -->
+        <!-- Empty State -->
         <div id="rp-empty-card" class="card hidden" style="text-align:center;padding:28px 16px;">
           <p class="card-title">シナリオが選択されていません</p>
           <p class="card-desc">「シナリオ」タブから練習したいシナリオを選んで開始してください。</p>
-          <button id="btn-empty-pick" type="button" class="btn btn-sky" style="margin-top:14px;">シナリオ一覧へ</button>
+          <button id="btn-empty-pick" type="button" class="btn btn-blue" style="margin-top:14px;">シナリオ一覧へ</button>
         </div>
 
-        <!-- Active Practice View -->
+        <!-- Active Practice Screen -->
         <div id="rp-active-wrap" class="stack hidden">
-          <!-- Top Bar: Title, Turn Progress, MP3 Badge + Re-roll, Speed Chips -->
+          <!-- Top Bar: Scenario Title, Turn Indicator, Prev/Next, MP3 Voice Variant -->
           <div class="rp-top-card">
             <div class="row-between" style="align-items:flex-start;">
               <div style="min-width:0;flex:1;">
-                <div id="rp-title" style="font-size:14.5px;font-weight:800;color:#fff;word-break:break-word;"></div>
-                <div id="rp-turn-label" style="font-size:12px;font-weight:800;color:var(--sky);margin-top:2px;">1 / 3</div>
+                <div id="rp-title" style="font-size:15px;font-weight:800;color:#fff;word-break:break-word;"></div>
+                <div id="rp-turn-label" style="font-size:12.5px;font-weight:800;color:var(--blue-light);margin-top:3px;">Turn 1/3</div>
               </div>
-              <div class="speed-group" aria-label="再生速度">
-                <button type="button" class="speed-chip" data-speed="0.85">0.85x</button>
-                <button type="button" class="speed-chip active" data-speed="1">1.0x</button>
-                <button type="button" class="speed-chip" data-speed="1.1">1.1x</button>
+              <div class="row" style="flex-shrink:0;">
+                <button id="btn-top-prev" type="button" class="btn btn-ghost btn-xs">← 前</button>
+                <button id="btn-top-next" type="button" class="btn btn-blue-soft btn-xs">次 →</button>
               </div>
             </div>
 
@@ -985,34 +963,34 @@
               <div id="rp-progress-fill" class="rp-progress-fill" style="width:33%;"></div>
             </div>
 
-            <!-- MP3 Voice Variant Bar (Shown only when scenario has G_AUDIO MP3s) -->
+            <!-- Multiple MP3 Variant Badge & Shuffle (Shown when G_AUDIO has multiple paths) -->
             <div id="rp-mp3-bar" class="row-between hidden">
-              <span id="rp-mp3-badge" class="badge badge-sky">🎵 MP3 声 #1/1</span>
+              <span id="rp-mp3-badge" class="badge badge-blue">🎵 MP3 声 #1/1</span>
               <button id="btn-reroll-voice" type="button" class="btn btn-amber-soft btn-xs">🎲 別の声</button>
             </div>
           </div>
 
-          <!-- Guest Card -->
-          <div class="card card-sky">
+          <!-- GUEST Card -->
+          <div class="card card-blue">
             <div class="row-between" style="margin-bottom:10px;">
               <div class="row">
-                <span class="badge badge-sky">GUEST</span>
+                <span class="badge badge-blue">GUEST</span>
                 <span id="rp-guest-audio-status" style="font-size:11.5px;color:var(--text-muted);font-weight:700;">待機中</span>
               </div>
               <div class="row">
                 <button id="btn-toggle-guest-ja" type="button" class="btn btn-ghost btn-xs">訳を隠す</button>
-                <button id="btn-play-guest" type="button" class="btn btn-sky btn-sm">🔊 再生</button>
+                <button id="btn-play-guest" type="button" class="btn btn-blue btn-sm">🔊 再生</button>
               </div>
             </div>
             <p id="rp-guest-en" class="dialogue-en"></p>
             <p id="rp-guest-ja" class="dialogue-ja"></p>
           </div>
 
-          <!-- Target Idioms Card (2-Row Chips + 日本語訳 ON/OFF Toggle) -->
+          <!-- Target Idioms Card (EXACT 2-line clickable chips design) -->
           <div id="rp-idiom-card" class="card card-amber">
             <div class="row-between">
               <div class="row" style="flex-wrap:wrap;">
-                <span style="font-size:13.5px;font-weight:800;color:var(--amber-light);">🎯 狙い表現（イディオム）</span>
+                <span style="font-size:14px;font-weight:800;color:var(--amber-light);">🎯 狙い表現（イディオム）</span>
                 <span id="rp-idiom-count" class="badge badge-slate">0/0</span>
               </div>
               <button id="btn-toggle-idiom-ja" type="button" class="btn btn-amber-soft btn-xs">日本語訳 ON</button>
@@ -1021,7 +999,7 @@
             <p class="hint">チップをタップすると英語表現のみ男性優先ボイスで発音します</p>
           </div>
 
-          <!-- Staff Model Card -->
+          <!-- STAFF Model Answer Card (CLEAN FLOWING PROSE — NO word chips/boxes) -->
           <div class="card">
             <div class="row-between">
               <span class="badge badge-amber">STAFF お手本</span>
@@ -1032,18 +1010,22 @@
               </div>
             </div>
 
-            <div id="rp-staff-words" class="model-words-box"></div>
-            <div class="row-between" style="margin-top:6px;">
-              <span style="font-size:11px;color:var(--text-muted);">単語タップで男性ボイス発音</span>
-              <span id="rp-word-legend" class="hidden" style="font-size:11px;font-weight:800;">
-                <span style="color:var(--emerald-light);margin-right:8px;">● 一致</span>
-                <span style="color:var(--red-light);">● 要練習</span>
+            <div id="rp-staff-prose-box" class="staff-prose-box">
+              <p id="rp-staff-prose" class="staff-prose"></p>
+            </div>
+
+            <div id="rp-prose-legend" class="row-between hidden" style="margin-top:8px;">
+              <span style="font-size:11.5px;color:var(--text-muted);">発話一致チェック</span>
+              <span style="font-size:11.5px;font-weight:800;">
+                <span style="color:var(--emerald-prose);margin-right:10px;">● 一致</span>
+                <span style="color:var(--red-light);">● 未一致</span>
               </span>
             </div>
+
             <p id="rp-staff-ja" class="dialogue-ja"></p>
           </div>
 
-          <!-- Recording Controls & Live Evaluation -->
+          <!-- Recording & Scoring Card -->
           <div class="card stack">
             <div id="sr-unsupported-note" class="badge badge-red hidden" style="padding:8px 10px;line-height:1.45;white-space:normal;">
               ⚠️ このブラウザは音声認識（SpeechRecognition）に非対応です。下のテキスト入力欄で判定できます。
@@ -1058,10 +1040,10 @@
               </button>
             </div>
 
-            <!-- Live Transcript -->
+            <!-- Live Transcript & Score Bar -->
             <div id="rp-transcript-box" class="transcript-box hidden">
               <div class="row-between" style="margin-bottom:4px;">
-                <span id="rp-transcript-label" style="font-size:11px;font-weight:800;color:var(--text-muted);">認識結果（You said）</span>
+                <span id="rp-transcript-label" style="font-size:11.5px;font-weight:800;color:var(--text-muted);">認識結果（You said）</span>
                 <span id="rp-score-pill" class="badge badge-slate hidden">0%</span>
               </div>
               <p id="rp-transcript-text" style="font-size:14.5px;font-weight:600;color:#fff;word-break:break-word;"></p>
@@ -1070,23 +1052,23 @@
               </div>
             </div>
 
-            <!-- Achievement Banner (Great 80% / Perfect 95% / Encourage) -->
+            <!-- Achievement Feedback Banner -->
             <div id="rp-achievement-banner" class="achievement-banner hidden">
               <div id="rp-achievement-title" class="achievement-title"></div>
               <div id="rp-achievement-sub" class="achievement-sub"></div>
             </div>
 
-            <!-- Manual Text Fallback -->
+            <!-- Manual Text Scoring Fallback -->
             <details style="font-size:12px;color:var(--text-muted);">
               <summary style="cursor:pointer;font-weight:700;user-select:none;">⌨️ テキスト入力で判定テスト（マイク不使用時）</summary>
               <div class="row" style="margin-top:8px;">
                 <input id="rp-manual-input" class="input" type="text" placeholder="英語の返答を入力..." style="font-size:13px;padding:8px 10px;" />
-                <button id="btn-manual-score" type="button" class="btn btn-sky btn-sm">判定</button>
+                <button id="btn-manual-score" type="button" class="btn btn-blue btn-sm">判定</button>
               </div>
             </details>
 
-            <!-- Turn Navigation -->
-            <div class="row-between" style="padding-top:4px;border-top:1px solid var(--border);">
+            <!-- Bottom Turn Controls -->
+            <div class="row-between" style="padding-top:6px;border-top:1px solid var(--border);">
               <button id="btn-prev-turn" type="button" class="btn btn-ghost btn-sm">← 前のターン</button>
               <button id="btn-next-turn" type="button" class="btn btn-emerald btn-sm">次のターン →</button>
             </div>
@@ -1104,19 +1086,15 @@
             <div id="summary-best-flag" class="badge badge-amber hidden" style="margin-top:6px;">🏆 NEW BEST!</div>
           </div>
           <div style="text-align:left;">
-            <p class="label">ターン別スコア</p>
+            <p class="label">ターン別ベストスコア</p>
             <div id="summary-turns" class="stack" style="gap:6px;"></div>
           </div>
           <div style="text-align:left;">
-            <p class="label">狙い表現の達成状況（タップで男性発音）</p>
+            <p class="label">狙い表現の達成状況（タップで英語発音）</p>
             <div id="summary-idioms" class="idiom-grid" style="margin-top:4px;"></div>
           </div>
-          <div style="text-align:left;">
-            <p class="label">要練習の単語（タップで男性発音）</p>
-            <div id="summary-missed" class="chip-row"></div>
-          </div>
-          <div class="grid-2 grid-2-sm-stack" style="margin-top:4px;">
-            <button id="btn-summary-retry" type="button" class="btn btn-sky">↺ もう一度練習</button>
+          <div class="grid-2 grid-2-sm-stack" style="margin-top:6px;">
+            <button id="btn-summary-retry" type="button" class="btn btn-blue">↺ もう一度練習</button>
             <button id="btn-summary-list" type="button" class="btn btn-ghost">一覧へ戻る</button>
           </div>
         </div>
@@ -1132,7 +1110,7 @@
             <button id="btn-insert-sample" type="button" class="btn btn-ghost btn-xs">サンプル挿入</button>
           </div>
           <p class="card-desc" style="margin-top:0;">
-            <code>G_AUDIO:</code> や <code>S_AUDIO:</code> に <code>|</code> 区切りで複数MP3を指定すると、シナリオ開始時にランダムで1声を選んで全ターン固定再生します。
+            <code>G_AUDIO:</code> に <code>|</code> 区切りで複数MP3を指定すると、シナリオ開始時にランダムで1声を選び全ターン固定再生します。同名 <code>TITLE:</code> は上書き更新されます。
           </p>
 
           <div class="format-guide">===
@@ -1148,13 +1126,13 @@ S_JA: スタッフ日本語訳
 ===</div>
 
           <div id="edit-banner" class="badge badge-amber hidden" style="padding:8px 10px;white-space:normal;">
-            ✎ 編集中：内容を修正して「取り込む」を押すと同名タイトルを上書き更新します。
+            ✎ 編集中：修正して「取り込む」を押すと同名タイトルを上書き更新します。
           </div>
 
           <textarea id="import-textarea" class="textarea" placeholder="ここに === 形式のシナリオテキストを貼り付けてください..."></textarea>
 
           <div class="row">
-            <button id="btn-import-run" type="button" class="btn btn-emerald" style="flex:1;">📥 取り込む（同名タイトルは上書き）</button>
+            <button id="btn-import-run" type="button" class="btn btn-emerald" style="flex:1;">📥 取り込む（同名上書き）</button>
             <button id="btn-import-clear" type="button" class="btn btn-ghost">🧹 クリア</button>
           </div>
         </div>
@@ -1162,24 +1140,25 @@ S_JA: スタッフ日本語訳
         <div class="card card-amber stack">
           <h2 class="card-title">🤖 AIシナリオ生成プロンプト</h2>
           <p class="card-desc" style="margin-top:0;">
-            全14項目のホテル基本ポリシーと <code>English = 日本語訳</code> 形式を組み込んだ生成プロンプトをコピーできます。
+            当ホテルの全14マスターポリシーと <code>English = 日本語訳</code> 形式を組み込んだ生成プロンプトをワンタップでコピーできます。
           </p>
           <div>
             <label for="ai-theme-input" class="label">テーマ指定（任意）</label>
-            <input id="ai-theme-input" class="input" type="text" placeholder="例：宿泊税トラブル＋レイトチェックアウト延長" />
+            <input id="ai-theme-input" class="input" type="text" placeholder="例：レイトチェックアウト交渉＋宿泊税＋荷物預かり" />
           </div>
           <button id="btn-copy-ai-prompt" type="button" class="btn btn-amber btn-full">🤖 AIシナリオ生成プロンプトをコピー</button>
         </div>
 
         <div class="card stack">
-          <h2 class="card-title">💾 バックアップ・ファイル入出力</h2>
+          <h2 class="card-title">💾 バックアップ・入出力</h2>
           <p class="card-desc" style="margin-top:0;">
-            <code>G_AUDIO</code>・<code>S_AUDIO</code>・<code>English = 日本語訳</code> を保持したまま <code>.txt</code> で出力・読込できます。
+            <code>G_AUDIO</code>・<code>S_AUDIO</code>・和訳イディオムをそのまま保持して出力・コピー・読込できます。
           </p>
           <div class="grid-2 grid-2-sm-stack">
-            <button id="btn-export-txt" type="button" class="btn btn-sky-soft">💾 全シナリオを.txt出力</button>
-            <button id="btn-load-txt" type="button" class="btn btn-ghost">📂 .txtファイル読込</button>
+            <button id="btn-export-txt" type="button" class="btn btn-blue-soft">💾 .txt バックアップ出力</button>
+            <button id="btn-copy-all-txt" type="button" class="btn btn-ghost">📋 全シナリオをコピー</button>
           </div>
+          <button id="btn-load-txt" type="button" class="btn btn-ghost btn-full">📂 .txt ファイルを読込</button>
           <input id="file-import-input" type="file" accept=".txt,text/plain" class="hidden" />
         </div>
       </section>
@@ -1188,11 +1167,11 @@ S_JA: スタッフ日本語訳
            TAB 4: 設定
            ===================================================================== -->
       <section id="panel-settings" class="tab-panel hidden">
-        <!-- Achievement Voices Section -->
+        <!-- Achievement MP3 & Praise Settings -->
         <div class="card card-amber stack">
           <h2 class="card-title">🏆 達成ボイス設定（80% Great / 95% Perfect）</h2>
           <p class="card-desc" style="margin-top:0;">
-            単一パス（<code>./audio/great.mp3</code>）または <code>|</code> 区切りの複数パス（<code>./audio/great1.mp3 | ./audio/great2.mp3</code>）でランダム再生できます。未設定・読込失敗時は男性優先TTSへ自動フォールバックします。
+            単一パス（<code>./audio/great.mp3</code>）または <code>|</code> 区切りの複数パスでランダム再生できます。未設定・読込エラー時は男性優先TTSへ自動フォールバックします。
           </p>
 
           <div>
@@ -1214,26 +1193,34 @@ S_JA: スタッフ日本語訳
           <label class="toggle-row">
             <div>
               <div style="font-size:13px;font-weight:800;">効果音チャイム (Web Audio API)</div>
-              <div style="font-size:11px;color:var(--text-muted);">80%以上で上昇チャイム・95%以上でファンファーレ</div>
+              <div style="font-size:11px;color:var(--text-muted);">80%以上で上昇チャイム・95%以上で明るいファンファーレ</div>
             </div>
             <input id="set-chime-on" type="checkbox" class="switch" checked />
           </label>
 
           <label class="toggle-row">
             <div>
-              <div style="font-size:13px;font-weight:800;">達成ボイス再生</div>
-              <div style="font-size:11px;color:var(--text-muted);">80% Great / 95% Perfect 達成時にMP3またはTTSを再生</div>
+              <div style="font-size:13px;font-weight:800;">達成ボイス再生（Great / Perfect）</div>
+              <div style="font-size:11px;color:var(--text-muted);">80%・95%達成時にカスタムMP3または男性優先TTSを再生</div>
             </div>
             <input id="set-ach-voice-on" type="checkbox" class="switch" checked />
+          </label>
+
+          <label class="toggle-row">
+            <div>
+              <div style="font-size:13px;font-weight:800;">ターン切替時にゲスト音声を自動再生</div>
+              <div style="font-size:11px;color:var(--text-muted);">OFFにすると「🔊 再生」ボタン押下時のみ再生</div>
+            </div>
+            <input id="set-autoplay-guest" type="checkbox" class="switch" checked />
           </label>
         </div>
 
         <!-- TTS Voice Settings -->
-        <div class="card card-sky stack">
-          <h2 class="card-title">🗣 TTS音声設定（MP3未設定時のフォールバック＆お手本）</h2>
+        <div class="card card-blue stack">
+          <h2 class="card-title">🗣 TTS音声設定（MP3未設定時＆お手本・イディオム）</h2>
 
           <div>
-            <label for="set-staff-voice" class="label">スタッフ／お手本／イディオム音声（男性ボイス優先）</label>
+            <label for="set-staff-voice" class="label">スタッフ／お手本／イディオム音声（米国男性優先）</label>
             <select id="set-staff-voice" class="select"></select>
             <p id="staff-voice-resolved-hint" class="hint"></p>
           </div>
@@ -1245,28 +1232,28 @@ S_JA: スタッフ日本語訳
 
           <div>
             <div class="row-between" style="margin-bottom:4px;">
-              <label for="set-tts-speed" class="label" style="margin-bottom:0;">デフォルト再生速度（MP3・TTS共通）</label>
-              <span id="set-tts-speed-val" style="font-size:13px;font-weight:800;color:var(--sky);">1.00x</span>
+              <label for="set-tts-speed" class="label" style="margin-bottom:0;">読み上げ速度（0.7x〜1.3x）</label>
+              <span id="set-tts-speed-val" style="font-size:13px;font-weight:800;color:var(--blue-light);">1.00x</span>
             </div>
-            <input id="set-tts-speed" type="range" min="0.75" max="1.25" step="0.05" value="1.00" style="width:100%;accent-color:var(--sky);" />
+            <input id="set-tts-speed" type="range" min="0.7" max="1.3" step="0.05" value="1.0" style="width:100%;accent-color:var(--blue-light);" />
           </div>
 
           <div class="grid-2 grid-2-sm-stack">
             <button id="btn-test-staff-tts" type="button" class="btn btn-amber-soft btn-sm">🔊 お手本(男性)テスト</button>
-            <button id="btn-test-guest-tts" type="button" class="btn btn-sky-soft btn-sm">🔊 ゲストTTSテスト</button>
+            <button id="btn-test-guest-tts" type="button" class="btn btn-blue-soft btn-sm">🔊 ゲストTTSテスト</button>
           </div>
         </div>
 
-        <!-- Data Utility -->
+        <!-- Preset Recovery -->
         <div class="card stack">
-          <h2 class="card-title">🗂 プリセット管理</h2>
+          <h2 class="card-title">🗂 初期プリセット管理</h2>
           <p class="card-desc" style="margin-top:0;">
-            既存シナリオを消さずに、不足している初期6シナリオ（3ターン・和訳イディオム付き）だけ追加復元できます。
+            現在のシナリオを残したまま、不足している基本6シナリオだけ追加復元できます。
           </p>
           <button id="btn-restore-presets" type="button" class="btn btn-ghost btn-full">↺ 不足プリセットを追加復元</button>
         </div>
 
-        <button id="btn-save-settings" type="button" class="btn btn-sky btn-full" style="min-height:48px;">設定を保存</button>
+        <button id="btn-save-settings" type="button" class="btn btn-blue btn-full" style="min-height:48px;">設定を保存</button>
       </section>
     </main>
   </div>
@@ -1312,137 +1299,144 @@ S_JA: スタッフ日本語訳
     'use strict';
 
     /* =========================================================================
-       1. BUILT-IN IDIOM DICTIONARY (~95 Hotel Roleplay Idioms)
+       1. BUILT-IN IDIOM AUTO-TRANSLATION DICTIONARY (~95 Hotel Expressions)
        ========================================================================= */
     const IDIOM_DICT = {
+      "clear up": "はっきり説明する・誤解を解く",
+      "clear off": "（ベッドの上を）片付けて空にする",
+      "work around": "別の方法でうまく対処する",
+      "sign up for": "申し込む・登録する",
+      "get that wrapped up": "手続きを終わらせる・済ませる",
+      "get it wrapped up": "手続きを終わらせる・済ませる",
+      "up front": "前払いで・事前に",
+      "settle up": "精算を完了する",
+      "hang on to": "大切に保管する・持っておく",
+      "switch over to": "〜へ切り替える",
+      "factor in": "（所要日数などを）見込む・織り込む",
+      "double-check": "念のため再確認する",
+      "cutting it close": "時間がギリギリである",
+      "play it safe": "安全を期す・念には念を入れる",
+      "sort out": "手配して片付ける",
+      "out of our control": "私どもでは制御できない・仕様上やむを得ない",
+      "on your own": "ご自身で・各自で",
+      "cracking open": "（窓を）少し開ける",
+      "cool things down": "室温を下げる・涼しくする",
+      "bear with us": "何卒ご容赦・ご理解いただく",
+      "reach out": "気軽に連絡する",
+      "see what i can do": "できる限り調整してみる",
+      "get you settled in": "お部屋へ案内して落ち着いていただく",
+      "hold on to": "しっかりお預かりする・保管する",
+      "keep you posted": "進捗・続報をお知らせする",
+      "walk you through": "順を追って丁寧に説明する",
+      "light up": "（ボタンが）点灯・点滅する",
+      "hands are tied": "規則上どうしようもない・裁量がない",
+      "pick up": "購入する・受け取る",
+      "head back": "戻る",
+      "bear in mind": "心に留めておく・ご留意いただく",
+      "laid out": "（案内などが）分かりやすく置かれている",
       "made it in": "無事に到着した・たどり着いた",
       "run through": "手短にざっと説明する",
-      "get you settled in": "お部屋へ案内して落ち着いていただく",
-      "bear in mind": "ご留意いただく・心に留めておく",
       "wind down": "リラックスする・疲れを癒やす",
       "bringing this to my attention": "お知らせいただく・ご指摘いただく",
       "head up": "上階へ向かう",
       "keep it down": "静かにする・音量を落とす",
       "sort this out": "しっかり解決する・収める",
-      "reach out": "気軽に連絡する",
-      "out of our control": "私どもでは制御できない",
-      "work around": "別の方法でうまく対処する",
       "hang tight": "そのまま少し待つ",
-      "pass this along": "申し送る・引き継ぐ",
-      "make it up to you": "埋め合わせをする",
+      "pass this along": "（別シフトへ）申し送る・引き継ぐ",
+      "make it up to you": "埋め合わせをする・誠意をもって対応する",
       "keep our voices down": "声のトーンを落とす",
       "goes against our policy": "当館の規約に反する",
-      "hands are tied": "規則上どうしようもない",
-      "call it a night": "今夜はお開きにする",
+      "call it a night": "今夜はお開きにする・切り上げる",
       "step outside": "外へ出る",
-      "locked out": "締め出される（インキー）",
-      "pull up": "予約情報を呼び出す",
-      "bear with me": "少々お待ちいただく",
-      "take care of": "対応する・処分する",
-      "all set": "手続き完了・準備OK",
-      "see what i can do": "できる限り調整してみる",
-      "up front": "前払いで・事前に",
-      "hold on to": "お預かりする・保管する",
-      "keep you posted": "続報をお知らせする",
-      "walk you through": "順を追って丁寧に説明する",
-      "light up": "点灯・点滅する",
-      "pick up": "購入する・受け取る",
-      "head back": "戻る",
-      "laid out": "分かりやすく記載されている",
-      "sign up for": "申し込む",
-      "get that wrapped up": "手続きを終わらせる",
-      "settle up": "精算を完了する",
-      "hang on to": "大切に保管する",
-      "switch over to": "〜へ切り替える",
-      "factor in": "見込む・織り込む",
-      "double-check": "念のため再確認する",
-      "cutting it close": "時間がギリギリである",
-      "play it safe": "安全を期す",
-      "sort out": "手配して片付ける",
-      "on your own": "ご自身で・各自で",
-      "cracking open": "窓を少し開ける",
-      "cool things down": "室温を下げる",
-      "bear with us": "何卒ご容赦いただく",
-      "clear up": "誤解を解く・はっきり説明する",
-      "cover the cost": "費用を賄う",
-      "get out of hand": "事態がこじれる",
-      "keep in mind": "ご留意いただく",
-      "clear off": "何もない状態にする",
-      "get caught up": "（シーツ等に）巻き込まれる",
-      "make sure": "必ず気をつける・確実に〜する",
+      "locked out": "締め出される（インキー状態）",
+      "pull up": "（画面に予約情報などを）呼び出す",
+      "bear with me": "少々お待ちいただく・ご辛抱いただく",
+      "take care of": "対応する・責任をもって処分する",
+      "all set": "準備完了・手続き完了",
+      "cover the cost": "費用を賄う・充当する",
+      "get out of hand": "事態が手に負えなくなる・こじれる",
+      "keep in mind": "ご留意いただく・念頭に置く",
+      "get caught up": "（シーツなどに）巻き込まれる",
+      "make sure": "確実に〜する・必ず気をつける",
       "throw them away": "捨ててしまう・処分する",
-      "pass on": "（清掃等を）見送る・パスする",
-      "swing by": "ふらっと立ち寄る",
-      "set off": "警報を作動させる",
+      "pass on": "（清掃などを）見送る・パスする",
+      "swing by": "ふらっと立ち寄る・寄って受け取る",
+      "set off": "（煙探知機・警報を）鳴らす・作動させる",
       "air out": "換気する",
-      "kicks on": "自動で動き出す",
+      "kicks on": "（換気扇などが）自動で動き出す",
       "mess with": "いじる・操作する",
-      "shut it off": "電源を切る",
+      "shut it off": "電源を切る・止める",
       "flip it back on": "スイッチを入れ直す",
       "leave behind": "置いていく・放置する",
-      "step in": "制止する・介入して注意する",
+      "step in": "間に入る・制止して注意する",
       "make an exception": "例外・特例を認める",
       "take these rules seriously": "規約を厳正に運用する",
-      "go along with": "要請・規約に応じる",
-      "turn up": "ひょっこり見つかる",
+      "go along with": "（要請や規約に）応じる・従う",
+      "turn up": "（失くし物が）ひょっこり見つかる",
       "turns up": "見つかる",
-      "wipe out": "旧設定を完全にリセットする",
+      "wipe out": "（旧設定を）完全に消去・リセットする",
       "swap out": "新しいものと交換する",
-      "on hand": "手元にある",
-      "set up": "設定・準備しておく",
-      "max out": "最大〜までとなる",
-      "look into": "空き状況などを確認する",
-      "work out": "結果的に〜になる",
-      "pick them up": "引き取る",
-      "breaks down": "内訳が分類される",
-      "break down": "分けて説明する",
+      "on hand": "手元に（現金などが）ある",
+      "set up": "（新しい鍵を）設定・準備しておく",
+      "max out": "上限に達する・最大〜までとなる",
+      "look into": "調べる・空き状況を確認する",
+      "work out": "（結果的に）〜という計算になる",
+      "pick them up": "（荷物を）引き取る・受け取る",
+      "breaks down": "（税率などが）〜のように内訳・分類される",
+      "break down": "（料金などを）分けて内訳を説明する",
       "safe travels": "お気をつけて（道中ご無事で）",
-      "pick it up": "引き取る",
-      "keep an eye on": "責任をもって預かる",
-      "track down": "探し出す",
+      "pick it up": "（荷物を）引き取る",
+      "keep an eye on": "しっかり見守る・責任をもって預かる",
+      "track down": "（紛失物を）探し出す・突き止める",
+      "sorted out": "きれいに手配・解決された状態にする",
       "keep your voices down": "声のボリュームを抑える",
-      "sorted out": "きれいに手配・解決された状態にする"
+      "check in with": "〜に確認・連絡を取る",
+      "take it in stride": "快く受け止める・冷静に対応する",
+      "heads-up": "事前の注意点・お知らせ",
+      "no worries": "全く問題ありません・お気になさらず",
+      "good catch": "よくお気づきですね・鋭いご指摘です",
+      "feel free to": "お気軽に〜してください"
     };
 
     /* =========================================================================
-       2. SIX PREBUILT 3-TURN US COLLOQUIAL HOTEL RECEPTION SCENARIOS
+       2. DEFAULT 6 SEED SCENARIOS (Used only when localStorage is empty)
        ========================================================================= */
-    const PREBUILT_SCENARIOS_TEXT = `===
+    const DEFAULT_SCENARIOS_TEXT = `===
 TITLE: アーリーチェックイン交渉（16時基準・正午以降・1時間1,000円前払い）
 TAG: チェックイン, 料金, ポリシー
-IDIOMS: see what I can do = できる限り調整してみる | get you settled in = お部屋へ案内して落ち着いていただく | up front = 前払いで・事前に | hold on to = お預かりする・保管する | keep you posted = 続報をお知らせする
+IDIOMS: see what I can do = できる限り調整してみる | get you settled in = お部屋へ案内して落ち着いていただく | up front = 前払いで・事前に | hold on to = しっかりお預かりする・保管する | keep you posted = 進捗・続報をお知らせする
 G: Hey, I just got off a brutal red-eye flight and I'm completely wiped out. Any chance you can hook me up with an early check-in right now? I know it's barely past 10, but I really just need a bed.
 G_JA: いやー深夜便の過酷なフライト上がりで完全に死んでるんだよね。今すぐアーリーチェックインって融通きいたりしない？まだ10時過ぎなのは分かってるけど、マジでベッドに倒れ込みたくてさ。
-S: I totally hear you after a brutal flight, and let me see what I can do for you. Our standard check-in starts at 4:00 PM, and early access depends on last night's stays and housekeeping today, so the earliest we can usually get you settled in is around noon.
-S_JA: 長時間のフライトでお疲れのお気持ち、よく分かります。できる限り調整してみますね。通常のチェックインは16時からで、早めのご案内は前日の稼働や清掃状況次第となるため、早くとも正午前後からのお部屋ご案内をお願いしております。
+S: I totally hear you after a brutal flight, and let me see what I can do for you. Our standard check-in starts at 4:00 PM, and early access depends on last night's occupancy and housekeeping today, so the earliest we can usually get you settled in is around noon.
+S_JA: 長時間のフライトでお疲れのお気持ち、よく分かります。できる限り調整してみますね。通常のチェックインは16時からで、早めのご案内は前日の稼働や当日の清掃状況次第となるため、早くとも正午前後からのお部屋ご案内をお願いしております。
 G: Noon works totally fine for me—I can kill a couple hours at a cafe nearby. Wait, before I get my hopes up, is there any extra fee for checking in early?
 G_JA: 正午なら全然オッケーだよ、近くのカフェで2時間くらい潰せるし。あ、期待しすぎる前に確認しとくけど、アーリーチェックインって追加料金かかるの？
 S: Good thing you asked—early check-in isn't complimentary, I'm afraid. It's 1,000 yen per hour counted back from our standard 4:00 PM check-in time, paid up front, so checking in at noon comes to 4,000 yen.
-S_JA: ご確認いただきありがとうございます。恐れ入りますがアーリーチェックインは有料となっております。通常の16時を基準に1時間につき1,000円の前払い料金がかかりますので、正午からのご入室ですと4,000円となります。
+S_JA: ご確認いただきありがとうございます。恐れ入りますがアーリーチェックインは有料となっております。通常のチェックイン時間である16時を基準に1時間につき1,000円の前払い料金がかかりますので、正午からのご入室ですと4,000円となります。
 G: Four thousand yen to crash four hours early? Honestly, totally worth it right now. Can I just ditch my suitcase here while I grab some coffee and swing back around noon?
 G_JA: 4時間早く寝られるなら4,000円？正直今の状態だと全然アリだわ。じゃあコーヒー飲みに行ってる間スーツケースここに預けて、正午ごろ戻ってきてもいい？
 S: Absolutely—I'd be happy to hold on to your luggage right here for free before check-in while you unwind. I'll check with housekeeping as soon as your room clears and keep you posted when you get back around noon.
-S_JA: もちろんです、チェックイン前のお荷物預かりは無料ですのでフロントでしっかりお預かりいたします。清掃が完了し次第ハウスキーピングに確認し、正午ごろお戻りになった際にすぐお知らせいたしますね。
+S_JA: もちろんです、チェックイン前のお荷物預かりは無料ですのでフロントでしっかりお預かりいたします。お部屋の清掃が完了し次第ハウスキーピングに確認し、正午ごろお戻りになった際にすぐご案内できるようお知らせいたしますね。
 ===
-TITLE: エレベーター仕様＆鍵交換（セキュリティ階制限・発行上限2枚）
+TITLE: グループ宿泊のエレベーター仕様＆鍵交換（上限2枚）
 TAG: エレベーター, セキュリティ, グループ
-IDIOMS: walk you through = 順を追って丁寧に説明する | light up = 点灯・点滅する | hands are tied = 規則上どうしようもない | work around = 別の方法でうまく対処する | reach out = 気軽に連絡する
+IDIOMS: walk you through = 順を追って丁寧に説明する | light up = （ボタンが）点灯・点滅する | hands are tied = 規則上どうしようもない・裁量がない | work around = 別の方法でうまく対処する | reach out = 気軽に連絡する
 G: Yo, I think your elevator's totally trippin'. My buddies are staying up on the 7th floor, and no matter how many times I smash the button, it literally won't let me go up there.
 G_JA: おい、ここのエレベーター完全にバグってるよ。ダチが7階に泊まってるのに、何度ボタン連打してもマジで上に行けないんだけど。
-S: Sorry for the confusion there—let me walk you through how our elevators work. Once you tap your key card on the panel inside, only your own floor will light up automatically for security reasons, so it won't stop on other guest floors.
+S: Sorry for the confusion there—let me walk you through how our elevators work. Once you tap your key card on the panel inside, only your own floor will light up automatically for security reasons, so the elevator won't stop on any other guest floors.
 S_JA: 分かりづらく申し訳ございません、エレベーターの仕組みをご案内しますね。庫内のパネルにルームキーをタッチすると、セキュリティ上ご自身の階だけが自動で点滅して押せる仕様になっており、他の客室階には止まらないようになっております。
 G: Wait, for real? That's wild—I've never seen a setup like that before. So can you just hook us up with one extra key for each room so we can bounce back and forth without a hassle?
 G_JA: え、マジで？すげえ仕様だな、そんなの初めて見たわ。じゃあお互い気楽に行き来できるように、それぞれの部屋にもう1枚ずつ追加で鍵くれない？
-S: I wish I could help you out with that, but my hands are tied since we can only issue up to two keys per room. The easiest way to work around it is meeting down here in the lobby or swapping one key card with your friends so you can each access the other floor.
+S: I wish I could help you out with that, but my hands are tied since we can only issue up to two keys per room. The easiest way to work around it is either meeting down here in the lobby or swapping one key card with your friends so you can each access the other floor.
 S_JA: そうして差し上げたいところなのですが、1室につき最大2枚までの発行と決まっておりまして。一番スムーズな対処法は、こちらロビーで待ち合わせていただくか、お互いのルームキーを1枚ずつ交換していただく形になります。
 G: Oh, swapping one key card actually makes a ton of sense—didn't even think of that. We won't get locked out of the main entrance late at night if we swap, right?
 G_JA: あー、鍵を1枚交換するの普通に賢いな、全然思いつかなかったわ。ちなみに交換しても深夜に本館の玄関から締め出されたりとかはしないよね？
-S: Not at all—any active room key will unlock the main entrance during our overnight auto-lock hours from 1:00 AM to 6:00 AM using the panel on the left wall outside. If you run into any trouble at all, just reach out by dialing 08 from your room.
+S: Not at all—any active room key will unlock the main entrance during our overnight auto-lock hours from 1:00 AM to 6:00 AM using the panel on the left wall outside. If you guys run into any trouble at all, just reach out by dialing 08 from your room.
 S_JA: ご安心ください、有効なルームキーであれば深夜1時から朝6時のオートロック時間帯でも、玄関左手の壁パネルで問題なく解錠できます。何かお困りのことがあれば、いつでもお部屋から内線08までご連絡くださいね。
 ===
-TITLE: 別館案内ラッシュ（無料水なし・24h右パネルオートロック・Wi-Fi・内線*08）
+TITLE: 別館案内ラッシュ（無料水なし・24hオートロック・Wi-Fi・内線*08）
 TAG: 別館, 館内案内, Wi-Fi
-IDIOMS: pick up = 購入する・受け取る | bear in mind = ご留意いただく | head back = 戻る | laid out = 分かりやすく記載されている | reach out = 気軽に連絡する
+IDIOMS: pick up = 購入する・受け取る | bear in mind = 心に留めておく・ご留意いただく | head back = 戻る | laid out = （案内などが）分かりやすく置かれている | reach out = 気軽に連絡する
 G: Hey, quick question before I head over to the annex—do you guys stock any free bottled water in the rooms? I've been walking all afternoon and I'm seriously parched.
 G_JA: ねえ、別館に向かう前に1つだけ聞いていい？部屋に無料のペットボトルの水って置いてある？午後ずっと歩き回ってマジで喉カラカラでさ。
 S: We actually don't provide complimentary bottled water in the rooms, I'm afraid. You can pick up a cold drink from the vending machine right here in the first-floor lobby, or grab whatever you need at the convenience stores and supermarket nearby.
@@ -1456,25 +1450,41 @@ G_JA: 右手のパネルね、了解。最後にもう1つだけ、向こうのW
 S: Actually, the in-room QR code is for the main building only, so for the annex you'll find a separate Wi-Fi guide laid out on the table in your room. And if anything comes up at all, please feel free to reach out to us anytime by dialing star 08 from your annex phone.
 S_JA: 実は室内のQRコードは本館のみとなっておりまして、別館のWi-Fi情報はお部屋のテーブル上に別途案内をご用意しております。また、何かございましたら別館のお電話から「＊08」をダイヤルして、いつでもお気軽にご連絡ください。
 ===
-TITLE: 荷物配送（佐川NGの民泊＆空港→ヤマト代替・前日正午＆概算デポジット）
+TITLE: 荷物配送①（佐川NGの民泊→ヤマト代替・前日正午＆概算デポジット）
 TAG: 荷物配送, ヤマト, ポリシー
-IDIOMS: sign up for = 申し込む | work around = 別の方法でうまく対処する | get that wrapped up = 手続きを終わらせる | up front = 前払いで・事前に | factor in = 見込む・織り込む | settle up = 精算を完了する
-G: Hey, I really don't wanna haul this monster suitcase on the train to Kyoto tomorrow—I booked a cool Airbnb over there with no front desk, just a lockbox. Can I just use Sagawa's hands-free shipping from here?
-G_JA: なあ、明日京都行きの電車でこのクソ重いスーツケース引きずりたくないんだよ、向こうはフロントなしでキーボックスだけの民泊予約したんだけど。ここから佐川の手ぶらサービス使えるよね？
+IDIOMS: sign up for = 申し込む・登録する | work around = 別の方法でうまく対処する | get that wrapped up = 手続きを終わらせる・済ませる | up front = 前払いで・事前に | settle up = 精算を完了する | hang on to = 大切に保管する・持っておく
+G: Hey, I really don't wanna haul this monster suitcase on the train to Kyoto tomorrow—it's gonna be a total nightmare during rush hour. I booked a cool Airbnb over there with no front desk, just a lockbox. Any chance I can ship my bag from here?
+G_JA: なあ、明日京都行きの電車でこのクソ重いスーツケース引きずりたくないんだよ、ラッシュアワーだとマジで地獄じゃん。向こうはフロントなしでキーボックスだけのオシャレな民泊予約したんだけど、ここから荷物送れる？
 S: We actually have two shipping options, though with an Airbnb we'll need to work around a few rules. Normally guests sign up for Sagawa's hands-free service themselves, but Sagawa can't deliver to unstaffed places like Airbnbs, airports, or non-participating hotels—so as a backup, we can ship it through Yamato Transport right here at the front desk instead.
 S_JA: 配送オプションは2つございますが、民泊ですと少し条件を回避する形になります。通常はお客様ご自身で佐川の手ぶらサービスをお申し込みいただくのですが、スタッフ不在の民泊や空港、非対応ホテルには送れないため、代替案としてこちらフロントでヤマト運輸の発送を承れます。
-G: Oh, sweet—handling it right here sounds way easier anyway. What's the catch with Yamato—when do I gotta drop it off, and can I also send bags straight to the airport later?
-G_JA: おっ最高じゃん、ここで手続きできるならむしろそっちの方が楽だし。ヤマトの場合って何か条件ある？いつまでに預ければいいの？あとで空港に直接送ることもできる？
-S: You'll need to get that wrapped up by noon the day before check-out, and we collect a slightly higher estimate up front as a small deposit. Yamato also delivers to airports, though we have to factor in an extra day on top of normal transit time for airport processing, so we'll always double-check your flight date.
-S_JA: チェックアウト予定日の前日正午までに手続きを済ませていただく必要があり、送料は概算で少し多めに少額のデポジットとして事前にお預かりいたします。また、ヤマトなら空港へも発送可能ですが、手続き上通常の所要日数プラス1日見込む必要がございますので、必ずフライト日時を確認いたします。
-G: Hold up, so I'm paying extra at first? Just wanna make sure—when do I actually get the leftover cash back?
-G_JA: ちょっと待って、最初は多めに払うってこと？一応確認しときたいんだけど、余ったお金っていつ戻ってくるの？
-S: Nothing to worry about—once the final shipping charge is confirmed, we'll refund the difference and settle up with you before check-out. Just hang on to your receipt and bring your packed bag down before noon tomorrow.
-S_JA: ご安心ください、実際の送料が確定次第、チェックアウトまでに差額をご返金して精算を完了いたします。お渡しする控えを大切に保管いただき、荷造りが済みましたら明日の正午までにフロントへお持ちください。
+G: Oh, sweet—handling it right here sounds way easier anyway. Wait, what's the catch though? I'm guessing the cutoff time and payment rules with Yamato are a little different from Sagawa, right?
+G_JA: おっ最高じゃん、ここで手続きできるならむしろそっちの方が楽だし。あ、でもちょっと待って、何か条件あるの？ヤマトの締切時間とか支払いのルール、佐川とはちょっと違う感じだよね？
+S: Good catch—there are two things to keep in mind with Yamato. First, you'll need to get that wrapped up by noon the day before your check-out date. Second, since the exact fee is confirmed later, we collect a slightly higher estimate up front as a small deposit.
+S_JA: よくお気づきですね、ヤマトの場合は2点ほど条件が異なります。まず、手続きは必ずチェックアウト予定日の前日正午までに完了していただく必要がございます。また、正確な送料が後から確定するため、概算で少し多めの金額を少額のデポジットとして事前にお預かりしております。
+G: Hold up, so I'm paying extra at first? Just wanna make sure I'm not getting ripped off—when do I actually get the leftover cash back, and what do I need to do next?
+G_JA: ちょっと待って、最初は多めに払うってこと？ぼったくられないか一応確認しときたいんだけど、余ったお金っていつ戻ってくるの？あと次は何すればいい？
+S: Nothing to worry about—once the final shipping charge is confirmed, we'll refund the difference and settle up with you before check-out. Just hang on to your receipt, and bring your packed bag down before noon tomorrow so we can take care of everything.
+S_JA: ご安心ください、実際の送料が確定次第、チェックアウトまでに差額をご返金して精算を完了いたします。お渡しする控えだけ大切に保管いただき、荷造りが済みましたら明日の正午までにフロントへお持ちいただければすべて手配いたします。
+===
+TITLE: 荷物配送②（空港発送・ヤマト通常日数＋1日＆フライト確認）
+TAG: 荷物配送, 空港, ヤマト
+IDIOMS: switch over to = 〜へ切り替える | factor in = （所要日数などを）見込む・織り込む | double-check = 念のため再確認する | cutting it close = 時間がギリギリである | play it safe = 安全を期す・念には念を入れる | sort out = 手配して片付ける
+G: Yo, quick question before I head out for the day—can I use that Sagawa shipping thing to send my bags straight to the airport? I've got two days left in Osaka and I really wanna travel light.
+G_JA: よっ、出かける前に1つだけ聞いていい？あの佐川の配送サービスで荷物を直接空港に送れる？大阪あと2日あるんだけど、マジで身軽に動き回りたくてさ。
+S: Sagawa actually doesn't deliver to airports, so we'll want to switch over to Yamato Transport right here at the front desk instead. Just a heads-up, because of airport procedures, we have to factor in an extra day on top of the usual transit time, so let's double-check your flight date and time first.
+S_JA: 佐川は空港への発送に対応しておりませんので、こちらフロントからヤマト運輸へ切り替えてお送りする形になります。なお、空港宛ては手続きの関係上、通常の発送所要日数に加えてプラス1日多く見ていただく必要がございますので、まずフライト日時を確認させてください。
+G: Wait, an extra full day? Hold on—my flight's out of Kansai Airport at 5 PM the day after tomorrow. Tell me straight, am I gonna make that window, or am I completely screwed here?
+G_JA: えっ、丸1日多くかかるの？ちょっと待って、俺のフライト明後日の夕方5時関空発なんだけど。正直に言って、その時間に間に合う？それとももう完全に詰んだ？
+S: That might be cutting it close, depending on today's pickup cutoff. On top of that, Yamato requires us to finish the paperwork by noon the day before check-out, and we collect a slightly higher estimate up front as a small deposit before refunding the difference prior to departure.
+S_JA: 本日の集荷締切によっては少しギリギリかもしれません。それに加えてヤマトはチェックアウト前日の正午までに手続きを済ませる必要があり、送料も概算で少し多めに少額のデポジットとして事前にお預かりし、ご出発前に差額をご返金する流れとなります。
+G: Man, the last thing I need is my suitcase missing my international flight—that'd ruin the whole trip. Can we check right now if it'll get there in time? If it's a go, I'll just pack up now and knock it out today.
+G_JA: いやー、国際線にスーツケース乗らないとか最悪すぎる、旅全体が台無しだよ。間に合うかどうか今すぐ調べられる？いけるなら今すぐ荷造りして今日のうちに終わらせちゃうわ。
+S: Absolutely—let's check the exact delivery timeline together right now to play it safe. Once we confirm your bags will arrive with plenty of time to spare, we can sort out the paperwork and deposit right here today.
+S_JA: もちろんです、安全を期して今すぐ一緒に正確な到着目安を確認いたしましょう。フライトに余裕を持って間に合うと分かり次第、本日こちらでそのまま手続きと概算デポジットのお預かりまで片付けられますよ。
 ===
 TITLE: 空調クレーム（本館一括管理・窓＆電源調整 vs 別館個別制御）
 TAG: 空調, クレーム, 本館・別館
-IDIOMS: out of our control = 私どもでは制御できない | on your own = ご自身で・各自で | cracking open = 窓を少し開ける | cool things down = 室温を下げる | bear with us = 何卒ご容赦いただく | reach out = 気軽に連絡する
+IDIOMS: out of our control = 私どもでは制御できない・仕様上やむを得ない | on your own = ご自身で・各自で | cracking open = （窓を）少し開ける | cool things down = 室温を下げる・涼しくする | bear with us = 何卒ご容赦・ご理解いただく | reach out = 気軽に連絡する
 G: Dude, I'm literally baking up in my room right now—it feels like a sauna. I've been messing around with the wall thermostat for twenty minutes and it refuses to switch over to A/C. Is the unit busted, or what gives?
 G_JA: ちょっと、部屋がマジで蒸し風呂状態なんだけど、サウナかよ。20分も壁のリモコンいじり倒してるのに全く冷房に切り替わらないんだよね。故障してるの？どういうこと？
 S: I'm really sorry about how warm it feels in there—I know how uncomfortable that can be. The unit isn't broken, though; our main building runs on a centrally managed system that switches seasonally depending on the weather, so toggling between heating and cooling individually is out of our control.
@@ -1487,28 +1497,12 @@ G: Alright, I guess I'll head back up and give the window a shot. Kinda wish I'd
 G_JA: 分かったよ、とりあえず部屋戻って窓開けて試してみるわ。まあ予約する前に本館と別館の違い知っときたかったけどね。
 S: I completely understand your frustration, and we really appreciate you taking it in stride. Please bear with us tonight, and if you're still uncomfortable or need anything else at all, don't hesitate to reach out by dialing 08 anytime.
 S_JA: ご不満のお気持ちはもっともです、快くご対応いただきありがとうございます。今夜は何卒ご容赦いただき、それでも過ごしづらい場合やほかに必要なものがございましたら、いつでも内線08までお気軽にご連絡ください。
-===
-TITLE: カードキー片方紛失（現金3,000円デポジット＆2枚1組リセット）
-TAG: カードキー, 紛失, セキュリティ
-IDIOMS: walk you through = 順を追って丁寧に説明する | up front = 前払いで・事前に | turn up = ひょっこり見つかる | double-check = 念のため再確認する | wipe out = 旧設定を完全にリセットする | swap out = 新しいものと交換する | hang on to = 大切に保管する
-G: Ugh, I'm such an idiot—I think I dropped one of my room key cards somewhere on the train or at dinner tonight. My buddy still has the other one upstairs, so can you just print me a quick replacement?
-G_JA: うわ、俺マジでマヌケだわ…今夜電車か飯屋あたりでルームキー1枚落としちゃったみたいなんだよね。相方が上でもう1枚持ってるから、サッと予備を1枚だけ再発行してくれない？
-S: Don't beat yourself up, it happens more often than you'd think—let me walk you through how we handle lost keys. We collect a 3,000-yen cash deposit up front per lost card, which we'll happily refund in full if the missing key turns up before check-out.
-S_JA: あまりお気になさらないでください、意外とよくあることですので紛失時の手続きをご案内しますね。紛失されたカードキー1枚につき現金3,000円をデポジットとして事前にお預かりしており、チェックアウトまでに見つかれば全額ご返金いたします。
-G: Wait, three thousand yen in cash? That's kinda steep, man—what if I tear my bag apart tomorrow and still can't find it? And can't I just tap my credit card instead?
-G_JA: えっ、現金で3,000円？ちょっと高くないか、明日バッグひっくり返して探しても見つからなかったらどうなるんだよ？それにクレジットカード決済じゃダメなの？
-S: I totally understand, though our policy requires cash for lost key deposits specifically. If the card doesn't turn up by the time you check out, we do have to keep that deposit to cover the replacement—so definitely double-check your pockets and bags just in case.
-S_JA: お気持ちはよく分かりますが、鍵のデポジットは規約上現金のみのお預かりとなっております。チェックアウトまでに見つからない場合はそのまま収納させていただく形になりますので、念のためポケットやバッグの中もぜひもう一度ご確認ください。
-G: Fine, here's three thousand yen in cash. Just hand me the single replacement card and I'll head up—no need to mess with my buddy's key since he's already chilling in the room, right?
-G_JA: わかったよ、はい現金3,000円。じゃあ新しいの1枚だけ渡してくれれば部屋戻るわ、相方はもう部屋でのんびりしてるからあっちの鍵はいじらなくて大丈夫だよね？
-S: Actually, because our room keys are programmed as a paired set of two, we need to wipe out the old setup so the lost card can't be used by anyone else. That means I'll reprogram and hand you a brand-new set of two keys right now, so please swap out your friend's old card when you get upstairs and hang on to this deposit receipt.
-S_JA: 実は当館のカードキーは内部設定が2枚1組になっておりまして、紛失した鍵を第三者が使えないよう旧設定をリセットして無効化する必要がございます。ただいま新たに2枚1組を設定し直してお渡ししますので、お部屋へ戻られましたらご同行者様の古い鍵と交換していただき、こちらの預かり証を大切に保管してください。
 ===`;
 
     const KEYS = {
-      SCENARIOS: 'fdrp_scenarios_v3',
-      SETTINGS: 'fdrp_settings_v3',
-      SCORES: 'fdrp_scores_v3',
+      SCENARIOS: 'frontdesk_rp_scenarios_v3',
+      SETTINGS: 'frontdesk_rp_settings_v3',
+      SCORES: 'frontdesk_rp_scores_v3',
     };
 
     const DEFAULT_SETTINGS = {
@@ -1516,6 +1510,7 @@ S_JA: 実は当館のカードキーは内部設定が2枚1組になっており
       perfectMp3Paths: '',
       chimeEnabled: true,
       achievementVoiceEnabled: true,
+      autoPlayGuest: true,
       showIdiomJa: true,
       staffVoiceURI: 'auto_male',
       guestVoiceURI: 'auto',
@@ -1523,7 +1518,7 @@ S_JA: 実は当館のカードキーは内部設定が2枚1組になっており
     };
 
     /* =========================================================================
-       3. STATE & STORAGE HELPERS
+       3. APP STATE & STORAGE UTILITIES
        ========================================================================= */
     const state = {
       tab: 'scenarios',
@@ -1615,7 +1610,7 @@ S_JA: 実は当館のカードキーは内部設定が2枚1組になっており
     }
 
     /* =========================================================================
-       4. IDIOM NORMALIZATION, PARSER & SERIALIZER (with G_AUDIO / S_AUDIO arrays)
+       4. IDIOM NORMALIZER, SCENARIO PARSER & SERIALIZER
        ========================================================================= */
     function lookupIdiomJa(en) {
       const key = String(en || '')
@@ -1640,7 +1635,6 @@ S_JA: 実は当館のカードキーは内部設定が2枚1組になっており
 
       let en = str;
       let ja = '';
-
       const mEq = str.match(/^([^=＝]+?)\s*[=＝]\s*(.+)$/);
       if (mEq) {
         en = mEq[1].trim();
@@ -1822,15 +1816,20 @@ S_JA: 実は当館のカードキーは内部設定が2枚1組になっており
       return sc.turns.reduce((max, t) => Math.max(max, (t.gAudio || []).length), 0);
     }
 
+    function scenarioHasAnyMp3(sc) {
+      if (!sc || !Array.isArray(sc.turns)) return false;
+      return sc.turns.some((t) => (t.gAudio && t.gAudio.length > 0) || (t.sAudio && t.sAudio.length > 0));
+    }
+
     /* =========================================================================
-       5. AUTO-MIGRATION OF EXISTING LOCALSTORAGE DATA
+       5. SEAMLESS LOCALSTORAGE MIGRATION (Never lose existing 25 scenarios)
        ========================================================================= */
     function loadAndMigrateData() {
-      // Settings
+      // Settings migration
       let savedSettings = safeRead(KEYS.SETTINGS, null);
       if (!savedSettings) {
-        const legacySettingKeys = ['fdrp_settings_v2', 'fdrp_settings_v1', 'fdrp_settings', 'fd_rp_settings_v1'];
-        for (const k of legacySettingKeys) {
+        const legacyKeys = ['fdrp_settings_v3', 'fdrp_settings_v2', 'fdrp_settings_v1', 'fdrp_settings', 'fd_rp_settings_v1'];
+        for (const k of legacyKeys) {
           const old = safeRead(k, null);
           if (old && typeof old === 'object') {
             savedSettings = {
@@ -1838,6 +1837,7 @@ S_JA: 実は当館のカードキーは内部設定が2枚1組になっており
               perfectMp3Paths: old.perfectMp3Paths || old.perfectUrl || old.feedbackCustomPerfectUrl || '',
               chimeEnabled: old.chimeEnabled !== undefined ? !!old.chimeEnabled : (old.feedbackSeEnabled !== undefined ? !!old.feedbackSeEnabled : true),
               achievementVoiceEnabled: old.achievementVoiceEnabled !== undefined ? !!old.achievementVoiceEnabled : (old.feedbackVoiceEnabled !== undefined ? !!old.feedbackVoiceEnabled : true),
+              autoPlayGuest: old.autoPlayGuest !== undefined ? !!old.autoPlayGuest : true,
               showIdiomJa: old.showIdiomJa !== undefined ? !!old.showIdiomJa : true,
               staffVoiceURI: old.staffVoiceURI || 'auto_male',
               guestVoiceURI: old.guestVoiceURI || 'auto',
@@ -1850,11 +1850,11 @@ S_JA: 実は当館のカードキーは内部設定が2枚1組になっており
       state.settings = { ...DEFAULT_SETTINGS, ...(savedSettings || {}) };
       safeWrite(KEYS.SETTINGS, state.settings);
 
-      // Best scores
+      // Best scores migration
       let savedScores = safeRead(KEYS.SCORES, null);
       if (!savedScores) {
         savedScores = {};
-        ['fdrp_scores_v2', 'fdrp_scores_v1', 'fdrp_scores', 'fd_rp_best_scores_v1'].forEach((k) => {
+        ['fdrp_scores_v3', 'fdrp_scores_v2', 'fdrp_scores_v1', 'fdrp_scores', 'fd_rp_best_scores_v1'].forEach((k) => {
           const old = safeRead(k, null);
           if (old && typeof old === 'object') Object.assign(savedScores, old);
         });
@@ -1862,55 +1862,66 @@ S_JA: 実は当館のカードキーは内部設定が2枚1組になっており
       state.bestScores = savedScores || {};
       safeWrite(KEYS.SCORES, state.bestScores);
 
-      // Scenarios (primary key v3 -> scan legacy keys -> fallback prebuilt 6)
-      const currentV3 = safeRead(KEYS.SCENARIOS, null);
-      if (Array.isArray(currentV3) && currentV3.length > 0) {
-        state.scenarios = currentV3.map(normalizeScenario).filter(Boolean);
+      // Scenarios migration: check primary key first, then scan legacy / any scenario array
+      const primary = safeRead(KEYS.SCENARIOS, null);
+      if (Array.isArray(primary) && primary.length > 0) {
+        state.scenarios = primary.map(normalizeScenario).filter(Boolean);
         safeWrite(KEYS.SCENARIOS, state.scenarios);
         return;
       }
 
-      const migratedMap = new Map();
-      const keyHints = ['scenario', 'roleplay', 'fdrp', 'frontdesk'];
+      const candidateKeys = [
+        'fdrp_scenarios_v3',
+        'fdrp_scenarios_v2',
+        'fdrp_scenarios_v1',
+        'fdrp_scenarios',
+        'frontdesk_scenarios',
+        'roleplay_scenarios',
+      ];
+
       try {
-        // Prioritize known recent keys first, then scan all localStorage keys matching hints
-        const candidateKeys = ['fdrp_scenarios_v2', 'fdrp_scenarios_v1', 'fdrp_scenarios', 'frontdesk_scenarios', 'roleplay_scenarios'];
         for (let i = 0; i < localStorage.length; i++) {
           const k = localStorage.key(i);
-          if (!k || k === KEYS.SCENARIOS) continue;
-          const lower = k.toLowerCase();
-          if (keyHints.some((h) => lower.includes(h)) && !candidateKeys.includes(k)) {
+          if (k && k !== KEYS.SCENARIOS && !candidateKeys.includes(k)) {
             candidateKeys.push(k);
           }
         }
-        for (const k of candidateKeys) {
-          const arr = safeRead(k, null);
-          if (!Array.isArray(arr) || arr.length === 0) continue;
-          const looksValid = arr.some((item) => item && typeof item.title === 'string' && Array.isArray(item.turns));
-          if (!looksValid) continue;
-          for (const rawSc of arr) {
-            const norm = normalizeScenario(rawSc);
-            if (!norm) continue;
-            const titleKey = norm.title.toLowerCase();
-            if (!migratedMap.has(titleKey)) migratedMap.set(titleKey, norm);
+      } catch (e) {}
+
+      // Pick the richest/most recent valid scenario array & merge unique titles
+      const migratedMap = new Map();
+      for (const k of candidateKeys) {
+        const parsed = safeRead(k, null);
+        if (!Array.isArray(parsed) || parsed.length === 0) continue;
+        const looksLikeScenarios = parsed.some(
+          (item) => item && typeof item === 'object' && typeof item.title === 'string' && Array.isArray(item.turns)
+        );
+        if (!looksLikeScenarios) continue;
+
+        for (const rawSc of parsed) {
+          const norm = normalizeScenario(rawSc);
+          if (!norm) continue;
+          const titleKey = norm.title.toLowerCase();
+          if (!migratedMap.has(titleKey)) {
+            migratedMap.set(titleKey, norm);
           }
         }
-      } catch (e) {}
+      }
 
       if (migratedMap.size > 0) {
         state.scenarios = Array.from(migratedMap.values());
         safeWrite(KEYS.SCENARIOS, state.scenarios);
         setTimeout(() => {
-          showToast(`既存 ${state.scenarios.length} シナリオを自動移行し日本語訳イディオムを補完しました`, 'success');
+          showToast(`既存 ${state.scenarios.length} シナリオを自動移行しました`, 'success');
         }, 300);
       } else {
-        state.scenarios = parseScenariosText(PREBUILT_SCENARIOS_TEXT);
+        state.scenarios = parseScenariosText(DEFAULT_SCENARIOS_TEXT);
         safeWrite(KEYS.SCENARIOS, state.scenarios);
       }
     }
 
     /* =========================================================================
-       6. WEB AUDIO CHIMES, DEDICATED <audio> PLAYER & MALE-PRIORITY TTS
+       6. AUDIO ENGINE: CHIMES (Web Audio), MP3 PLAYER (<audio>) & MALE TTS
        ========================================================================= */
     const ANDROID_MALE_IDS = [
       'en-us-x-iom', 'en-us-x-iol', 'en-us-x-tpd', 'en-us-x-tpc',
@@ -1984,6 +1995,7 @@ S_JA: 実は当館のカードキーは内部設定が2枚1組になっており
 
     let availableVoices = [];
     let playToken = 0;
+    let activeAudioRole = null; // 'guest' | 'staff' | 'praise' | null
     let achievementTimer = null;
 
     function loadVoices() {
@@ -2015,17 +2027,14 @@ S_JA: 実は当館のカードキーは内部設定が2枚1組になっており
         const exact = availableVoices.find((v) => v.voiceURI === voiceURI);
         if (exact) return { voice: exact, pitch: 1.0, label: `${exact.name} (${exact.lang})` };
       }
-
       const usMales = availableVoices.filter((v) => /en[-_]US/i.test(v.lang) && isMaleVoice(v));
       if (usMales.length > 0) {
         return { voice: usMales[0], pitch: 0.96, label: `${usMales[0].name} (${usMales[0].lang}) [男性優先]` };
       }
-
       const anyMales = availableVoices.filter((v) => isMaleVoice(v));
       if (anyMales.length > 0) {
         return { voice: anyMales[0], pitch: 0.96, label: `${anyMales[0].name} (${anyMales[0].lang}) [男性優先]` };
       }
-
       const googleUs = availableVoices.find((v) => /en[-_]US/i.test(v.lang) && /google us english/i.test(v.name));
       const anyUs = availableVoices.find((v) => /en[-_]US/i.test(v.lang));
       const chosen = googleUs || anyUs || availableVoices[0] || null;
@@ -2049,22 +2058,36 @@ S_JA: 実は当館のカードキーは内部設定が2枚1組になっており
       );
     }
 
-    function setGuestStatus(text, isActive = false) {
-      const el = document.getElementById('rp-guest-audio-status');
-      if (!el) return;
-      el.textContent = text;
-      el.style.color = isActive ? 'var(--sky)' : 'var(--text-muted)';
+    function updateGuestPlayUI(playing, labelText = '待機中') {
+      const st = document.getElementById('rp-guest-audio-status');
+      const btn = document.getElementById('btn-play-guest');
+      if (st) {
+        st.textContent = labelText;
+        st.style.color = playing ? 'var(--blue-light)' : 'var(--text-muted)';
+      }
+      if (btn) {
+        btn.textContent = playing ? '⏹ 停止' : '🔊 再生';
+        btn.className = playing ? 'btn btn-red btn-sm' : 'btn btn-blue btn-sm';
+      }
+    }
+
+    function updateStaffPlayUI(playing) {
+      const btn = document.getElementById('btn-play-staff');
+      if (!btn) return;
+      btn.textContent = playing ? '⏹ 停止' : '🔊 お手本';
+      btn.className = playing ? 'btn btn-red-soft btn-sm' : 'btn btn-amber-soft btn-sm';
     }
 
     function stopAllAudio(keepChime = false) {
       playToken++;
+      activeAudioRole = null;
       if (achievementTimer) {
         clearTimeout(achievementTimer);
         achievementTimer = null;
       }
       if (!keepChime) chimePlayer.stop();
 
-      // Safely detach handlers BEFORE resetting audioPlayer so no spurious onerror fires
+      // Detach handlers first to avoid spurious error events when resetting src/currentTime
       audioPlayer.onended = null;
       audioPlayer.onerror = null;
       try {
@@ -2075,70 +2098,62 @@ S_JA: 実は当館のカードキーは内部設定が2枚1組になっており
       if ('speechSynthesis' in window) {
         try { window.speechSynthesis.cancel(); } catch (e) {}
       }
-      setGuestStatus('待機中', false);
+      updateGuestPlayUI(false, '待機中');
+      updateStaffPlayUI(false);
     }
 
-    function speakTTS(text, { role = 'staff', rate = state.settings.playbackSpeed, token = playToken, onDone = null } = {}) {
+    function speakTTS(text, { role = 'staff', rate = state.settings.playbackSpeed, token = playToken } = {}) {
       if (!text) return;
       if (!('speechSynthesis' in window)) {
         showToast('このブラウザはTTS読み上げに非対応です', 'warn');
         return;
       }
-      try {
-        window.speechSynthesis.cancel();
-      } catch (e) {}
+      try { window.speechSynthesis.cancel(); } catch (e) {}
 
       const utter = new SpeechSynthesisUtterance(text);
+      activeAudioRole = role;
+
       if (role === 'guest') {
         const v = resolveGuestVoice();
-        if (v) {
-          utter.voice = v;
-          utter.lang = v.lang;
-        } else {
-          utter.lang = 'en-US';
-        }
+        utter.voice = v || null;
+        utter.lang = v ? v.lang : 'en-US';
         utter.pitch = 1.0;
-        setGuestStatus('🔊 TTS再生中', true);
+        updateGuestPlayUI(true, '🔊 TTS再生中');
       } else {
         const resolved = resolveMaleStaffVoice();
-        if (resolved.voice) {
-          utter.voice = resolved.voice;
-          utter.lang = resolved.voice.lang;
-        } else {
-          utter.lang = 'en-US';
-        }
+        utter.voice = resolved.voice || null;
+        utter.lang = resolved.voice ? resolved.voice.lang : 'en-US';
         utter.pitch = resolved.pitch;
+        if (role === 'staff') updateStaffPlayUI(true);
       }
+
       utter.rate = Math.max(0.65, Math.min(1.4, Number(rate) || 1.0));
 
-      utter.onend = () => {
-        if (token === playToken) {
-          if (role === 'guest') setGuestStatus('待機中', false);
-          if (typeof onDone === 'function') onDone();
-        }
+      const clearStatus = () => {
+        if (token !== playToken) return;
+        activeAudioRole = null;
+        updateGuestPlayUI(false, '待機中');
+        updateStaffPlayUI(false);
       };
-      utter.onerror = () => {
-        if (token === playToken && role === 'guest') setGuestStatus('待機中', false);
-      };
+      utter.onend = clearStatus;
+      utter.onerror = clearStatus;
 
       window.speechSynthesis.speak(utter);
     }
 
-    /**
-     * Play MP3 via dedicated <audio> instance at configured playbackRate.
-     * Seamlessly falls back to Web Speech API if path is empty or fails to load/play.
-     */
-    function playMp3OrFallback({ mp3Url, fallbackText, role = 'guest', rate = state.settings.playbackSpeed, keepChime = false, silentFallbackToast = false }) {
+    function playMp3OrFallback({ mp3Url, fallbackText, role = 'guest', rate = state.settings.playbackSpeed, keepChime = false, silentFallback = false }) {
       stopAllAudio(keepChime);
       const myToken = playToken;
 
-      const triggerFallback = (reasonText) => {
+      const triggerFallback = (msg) => {
         if (myToken !== playToken) return;
-        if (reasonText && !silentFallbackToast) {
-          showToast(reasonText, 'info');
-        }
+        if (msg && !silentFallback) showToast(msg, 'info');
         if (fallbackText) {
           speakTTS(fallbackText, { role, rate, token: myToken });
+        } else {
+          activeAudioRole = null;
+          updateGuestPlayUI(false, '待機中');
+          updateStaffPlayUI(false);
         }
       };
 
@@ -2147,34 +2162,36 @@ S_JA: 実は当館のカードキーは内部設定が2枚1組になっており
         return;
       }
 
-      if (role === 'guest') setGuestStatus('🎵 MP3再生中', true);
+      activeAudioRole = role;
+      if (role === 'guest') updateGuestPlayUI(true, '🎵 MP3再生中');
+      if (role === 'staff') updateStaffPlayUI(true);
 
-      let handledFailure = false;
-      const failOnce = () => {
-        if (handledFailure || myToken !== playToken) return;
-        handledFailure = true;
+      let failed = false;
+      const onFail = () => {
+        if (failed || myToken !== playToken) return;
+        failed = true;
         audioPlayer.onended = null;
         audioPlayer.onerror = null;
-        triggerFallback('MP3読込失敗のためTTS音声で再生します');
+        triggerFallback('MP3読込不可のためTTS音声で再生します');
       };
 
       audioPlayer.onended = () => {
         if (myToken !== playToken) return;
         audioPlayer.onended = null;
         audioPlayer.onerror = null;
-        if (role === 'guest') setGuestStatus('待機中', false);
+        activeAudioRole = null;
+        updateGuestPlayUI(false, '待機中');
+        updateStaffPlayUI(false);
       };
-      audioPlayer.onerror = failOnce;
+      audioPlayer.onerror = onFail;
 
       try {
         audioPlayer.src = mp3Url;
         audioPlayer.playbackRate = Math.max(0.5, Math.min(2.0, Number(rate) || 1.0));
-        const playPromise = audioPlayer.play();
-        if (playPromise && typeof playPromise.catch === 'function') {
-          playPromise.catch(() => failOnce());
-        }
+        const p = audioPlayer.play();
+        if (p && typeof p.catch === 'function') p.catch(() => onFail());
       } catch (err) {
-        failOnce();
+        onFail();
       }
     }
 
@@ -2201,23 +2218,23 @@ S_JA: 実は当館のカードキーは内部設定が2枚1組になっており
 
       const chosenMp3 = pickRandomFromPipe(isPerfect ? cfg.perfectMp3Paths : cfg.greatMp3Paths);
       const fallbackText = isPerfect ? 'Perfect! Spot on!' : 'Great job!';
-      const delay = cfg.chimeEnabled ? 230 : 10;
+      const delay = cfg.chimeEnabled ? 240 : 10;
 
       achievementTimer = setTimeout(() => {
         if (myToken !== playToken) return;
         playMp3OrFallback({
           mp3Url: chosenMp3,
           fallbackText,
-          role: 'staff',
+          role: 'praise',
           rate: 1.0,
           keepChime: true,
-          silentFallbackToast: !chosenMp3,
+          silentFallback: !chosenMp3,
         });
       }, delay);
     }
 
     /* =========================================================================
-       7. SPEECH SCORING & WORD / IDIOM MATCHING ENGINE
+       7. FLOWING PROSE TOKENIZER, IDIOM DETECTOR & SPEECH SCORING ENGINE
        ========================================================================= */
     const CONTRACTIONS = {
       "i'm": 'i am', "i'll": 'i will', "i've": 'i have', "i'd": 'i would',
@@ -2297,96 +2314,156 @@ S_JA: 実は当館のカードキーは内部設定が2枚1組になっており
       return matched;
     }
 
-    function buildWordPlan(modelText, turnIdioms) {
-      const displayWords = String(modelText || '').replace(/—/g, ' — ').split(/\s+/).filter(Boolean);
+    /**
+     * Tokenizes prose while preserving exact spaces and punctuation so
+     * STAFF model text always renders as natural flowing paragraphs.
+     */
+    function analyzeStaffProse(modelText, turnIdioms) {
+      const pieces = String(modelText || '').match(/(\s+|[^\s]+)/g) || [];
       const modelToks = [];
-      const mapping = [];
+      const segments = [];
 
-      for (const dw of displayWords) {
-        const toks = wordToTokens(dw);
-        const start = modelToks.length;
-        toks.forEach((t) => modelToks.push(t));
-        const cleanSpeak = dw.replace(/[^a-zA-Z0-9'-]/g, '');
-        mapping.push({
-          display: dw,
-          tokens: toks,
-          start,
-          end: modelToks.length,
-          speak: cleanSpeak || dw,
-          isIdiom: false,
-        });
+      for (const piece of pieces) {
+        if (/^\s+$/.test(piece)) {
+          segments.push({ type: 'space', text: piece });
+          continue;
+        }
+        // Keep em-dash / punctuation intact while extracting normalized tokens for scoring
+        const subParts = piece.match(/([A-Za-z0-9'’-]+|[^A-Za-z0-9'’-]+)/g) || [piece];
+        for (const sub of subParts) {
+          const toks = wordToTokens(sub);
+          if (toks.length === 0) {
+            segments.push({ type: 'punct', text: sub });
+          } else {
+            const start = modelToks.length;
+            toks.forEach((t) => modelToks.push(t));
+            segments.push({
+              type: 'word',
+              text: sub,
+              start,
+              end: modelToks.length,
+              isIdiom: false,
+            });
+          }
+        }
       }
 
-      const idiomIdx = new Set();
+      // Mark token spans belonging to target idioms
+      const idiomTokIdx = new Set();
       for (const item of turnIdioms || []) {
         const iToks = textToTokens(item.en);
         if (iToks.length === 0) continue;
         for (let i = 0; i <= modelToks.length - iToks.length; i++) {
-          let ok = true;
+          let match = true;
           for (let k = 0; k < iToks.length; k++) {
             if (modelToks[i + k] !== iToks[k]) {
-              ok = false;
+              match = false;
               break;
             }
           }
-          if (ok) {
-            for (let k = 0; k < iToks.length; k++) idiomIdx.add(i + k);
+          if (match) {
+            for (let k = 0; k < iToks.length; k++) idiomTokIdx.add(i + k);
           }
         }
       }
 
-      mapping.forEach((m) => {
-        for (let k = m.start; k < m.end; k++) {
-          if (idiomIdx.has(k)) {
-            m.isIdiom = true;
+      for (const seg of segments) {
+        if (seg.type !== 'word') continue;
+        for (let k = seg.start; k < seg.end; k++) {
+          if (idiomTokIdx.has(k)) {
+            seg.isIdiom = true;
             break;
           }
         }
-      });
+      }
 
-      return { modelToks, mapping };
+      return { modelToks, segments };
+    }
+
+    /**
+     * Renders clean flowing HTML for the STAFF model paragraph.
+     * Pre-scoring: groups contiguous idiom words into subtle amber inline highlights.
+     * Post-scoring: colors matched/missed words inline with zero boxes/pills.
+     */
+    function buildStaffProseHtml(modelText, turnIdioms, matchedIdxSet = null) {
+      const { segments } = analyzeStaffProse(modelText, turnIdioms);
+
+      if (!matchedIdxSet) {
+        // Pre-scoring: merge adjacent idiom words + spaces between them into one clean inline span
+        let html = '';
+        let i = 0;
+        while (i < segments.length) {
+          const seg = segments[i];
+          if (seg.type === 'word' && seg.isIdiom) {
+            let chunk = esc(seg.text);
+            let j = i + 1;
+            while (j < segments.length) {
+              if (segments[j].type === 'word' && segments[j].isIdiom) {
+                chunk += esc(segments[j].text);
+                j++;
+              } else if (
+                (segments[j].type === 'space' || segments[j].type === 'punct') &&
+                j + 1 < segments.length &&
+                segments[j + 1].type === 'word' &&
+                segments[j + 1].isIdiom
+              ) {
+                chunk += esc(segments[j].text);
+                j++;
+              } else {
+                break;
+              }
+            }
+            html += `<span class="prose-idiom">${chunk}</span>`;
+            i = j;
+          } else {
+            html += esc(seg.text);
+            i++;
+          }
+        }
+        return html;
+      }
+
+      // Post-scoring: clean inline green/red word coloring inside flowing paragraph
+      let html = '';
+      for (const seg of segments) {
+        if (seg.type !== 'word') {
+          html += esc(seg.text);
+          continue;
+        }
+        let hitCount = 0;
+        for (let k = seg.start; k < seg.end; k++) {
+          if (matchedIdxSet.has(k)) hitCount++;
+        }
+        const isHit = hitCount === (seg.end - seg.start);
+        const cls = (isHit ? 'prose-hit' : 'prose-miss') + (seg.isIdiom ? ' prose-idiom-scored' : '');
+        html += `<span class="${cls}">${esc(seg.text)}</span>`;
+      }
+      return html;
     }
 
     function getTurnIdioms(staffText, allIdioms) {
       const list = (allIdioms || []).map(normalizeIdiom).filter(Boolean);
       if (list.length === 0) return [];
       const staffNorm = ` ${textToTokens(staffText).join(' ')} `;
-      const found = list.filter((i) => {
+      const matched = list.filter((i) => {
         const toks = textToTokens(i.en);
         return toks.length > 0 && staffNorm.includes(` ${toks.join(' ')} `);
       });
-      return found.length > 0 ? found : list;
+      return matched.length > 0 ? matched : list;
     }
 
     function evaluateUtterance(modelText, spokenText, turnIdioms) {
-      const { modelToks, mapping } = buildWordPlan(modelText, turnIdioms);
+      const { modelToks } = analyzeStaffProse(modelText, turnIdioms);
       const spokenToks = textToTokens(spokenText);
       const matchedIdx = lcsMatchedSet(modelToks, spokenToks);
 
-      const words = mapping.map((m) => {
-        if (m.tokens.length === 0) {
-          return { display: m.display, status: 'punct', speak: '', isIdiom: false };
-        }
-        let hit = 0;
-        for (let k = m.start; k < m.end; k++) {
-          if (matchedIdx.has(k)) hit++;
-        }
-        return {
-          display: m.display,
-          status: hit === m.tokens.length ? 'matched' : 'missed',
-          speak: m.speak,
-          isIdiom: m.isIdiom,
-        };
-      });
-
-      // Match ONLY normalized English phrase for idioms
+      // Check ONLY English phrases for target idioms
       const spokenJoined = ` ${spokenToks.join(' ')} `;
       let hitIdiomsCount = 0;
       const hitIdioms = [];
       for (const item of turnIdioms || []) {
         const iToks = textToTokens(item.en);
-        const hit = iToks.length > 0 && spokenJoined.includes(` ${iToks.join(' ')} `);
-        if (hit) {
+        if (iToks.length > 0 && spokenJoined.includes(` ${iToks.join(' ')} `)) {
           hitIdiomsCount++;
           hitIdioms.push(item.en.toLowerCase());
         }
@@ -2399,12 +2476,16 @@ S_JA: 実は当館のカードキーは内部設定が2枚1組になっており
         score = Math.min(100, Math.round(base + bonus));
       }
 
-      const missedWords = words.filter((w) => w.status === 'missed' && w.speak).map((w) => w.speak);
-      return { score, words, hitIdioms, missedWords, spokenText: spokenText.trim() };
+      return {
+        score,
+        matchedIdx,
+        hitIdioms,
+        spokenText: spokenText.trim(),
+      };
     }
 
     /* =========================================================================
-       8. SPEECH RECOGNITION CONTROLLER (continuous=true, interimResults=true)
+       8. WEB SPEECH API RECOGNITION (Instant Interrupt on Mic Press)
        ========================================================================= */
     const SpeechRecClass = window.SpeechRecognition || window.webkitSpeechRecognition || null;
     let recognition = null;
@@ -2418,7 +2499,7 @@ S_JA: 実は当館のカードキーは内部設定が2枚1組になっており
       const txt = document.getElementById('mic-btn-text');
       const box = document.getElementById('rp-transcript-box');
       btn.classList.toggle('recording', isRecording);
-      txt.textContent = isRecording ? '⏹ 停止して判定' : '🎤 話す';
+      txt.textContent = isRecording ? '⏹ 停止' : '🎤 話す';
       box.classList.toggle('live', isRecording);
     }
 
@@ -2460,7 +2541,7 @@ S_JA: 実は当館のカードキーは内部設定が2枚1組になっており
         return;
       }
 
-      // Immediately interrupt any playing MP3/TTS/chime
+      // Immediately cancel any speechSynthesis and pause/reset any playing HTMLAudioElement
       stopAllAudio(false);
 
       try {
@@ -2476,7 +2557,7 @@ S_JA: 実は当館のカードキーは内部設定が2枚1組になっており
 
         const box = document.getElementById('rp-transcript-box');
         box.classList.remove('hidden');
-        document.getElementById('rp-transcript-label').textContent = '🔴 聞き取り中...（停止ボタンで判定）';
+        document.getElementById('rp-transcript-label').textContent = '🔴 聞き取り中...（停止で判定）';
         document.getElementById('rp-transcript-text').textContent = 'お話しください...';
         document.getElementById('rp-score-pill').classList.add('hidden');
         document.getElementById('rp-score-bar-wrap').classList.add('hidden');
@@ -2539,7 +2620,7 @@ S_JA: 実は当館のカードキーは内部設定が2枚1組になっており
     }
 
     /* =========================================================================
-       9. TAB NAVIGATION & SCENARIOS TAB RENDERING
+       9. TAB NAVIGATION & SCENARIO LIST RENDERING
        ========================================================================= */
     function switchTab(tabName) {
       stopAllAudio(false);
@@ -2611,6 +2692,7 @@ S_JA: 実は当館のカードキーは内部設定が2枚1組になっており
 
       filtered.forEach((sc) => {
         const maxVar = getScenarioMaxGuestVariants(sc);
+        const hasAudio = scenarioHasAnyMp3(sc);
         const best = state.bestScores[sc.id];
         let bestHtml = '<span class="badge badge-slate">未挑戦</span>';
         if (best !== undefined) {
@@ -2619,8 +2701,8 @@ S_JA: 実は当館のカードキーは内部設定が2枚1組になっており
           else bestHtml = `<span class="badge badge-slate">Best ${best}%</span>`;
         }
 
-        const mp3Badge = maxVar > 0
-          ? `<span class="badge badge-sky">🎵 MP3${maxVar > 1 ? ` (${maxVar}声)` : ''}</span>`
+        const mp3Badge = hasAudio
+          ? `<span class="badge badge-blue">🎵 MP3${maxVar > 1 ? ` (${maxVar}声)` : ''}</span>`
           : '';
         const tagsHtml = (sc.tags || []).map((t) => `<span class="badge badge-slate">${esc(t)}</span>`).join('');
 
@@ -2637,7 +2719,7 @@ S_JA: 実は当館のカードキーは内部設定が2枚1組になっており
             ${mp3Badge}
           </div>
           <div class="row">
-            <button type="button" data-act="play" class="btn btn-sky" style="flex:1;">▶ 練習</button>
+            <button type="button" data-act="play" class="btn btn-blue" style="flex:1;">▶ 練習する</button>
             <button type="button" data-act="edit" class="btn btn-ghost">✎ 編集</button>
             <button type="button" data-act="del" class="btn btn-red-soft">🗑 削除</button>
           </div>
@@ -2673,7 +2755,7 @@ S_JA: 実は当館のカードキーは内部設定が2枚1組になっており
     }
 
     /* =========================================================================
-       10. PRACTICE / ROLEPLAY SESSION LOGIC
+       10. PRACTICE SESSION LOGIC
        ========================================================================= */
     function startScenario(scenarioId) {
       const sc = state.scenarios.find((s) => s.id === scenarioId);
@@ -2698,12 +2780,13 @@ S_JA: 実は当館のカードキーは内部設定が2枚1組になっており
           bestScore: null,
           lastEval: null,
           hitIdioms: new Set(),
-          missedWords: new Set(),
         })),
       };
 
       switchTab('practice');
-      playCurrentGuestAudio();
+      if (state.settings.autoPlayGuest) {
+        playCurrentGuestAudio();
+      }
     }
 
     function getActiveScenario() {
@@ -2730,6 +2813,11 @@ S_JA: 実は当館のカードキーは内部設定が2枚1組になっており
       const turn = sc.turns[sess.turnIdx];
       if (!turn) return;
 
+      if (activeAudioRole === 'guest') {
+        stopAllAudio(false);
+        return;
+      }
+
       stopRecognition(false);
       const mp3Url = getSelectedGuestMp3(turn, sess.activeGuestVoiceIdx);
       playMp3OrFallback({
@@ -2747,6 +2835,11 @@ S_JA: 実は当館のカードキーは内部設定が2枚1組になっており
       const turn = sc.turns[sess.turnIdx];
       if (!turn) return;
 
+      if (activeAudioRole === 'staff') {
+        stopAllAudio(false);
+        return;
+      }
+
       stopRecognition(false);
       const mp3Url = getSelectedStaffMp3(turn, sess.activeGuestVoiceIdx);
       playMp3OrFallback({
@@ -2757,27 +2850,22 @@ S_JA: 実は当館のカードキーは内部設定が2枚1組になっており
       });
     }
 
-    function speakWordOrPhraseMale(text) {
-      if (!text) return;
+    function speakIdiomEnglishMale(enPhrase) {
+      if (!enPhrase) return;
       chimePlayer.unlock();
       stopRecognition(false);
       stopAllAudio(false);
-      speakTTS(text, {
-        role: 'staff',
-        rate: Math.max(0.75, state.settings.playbackSpeed - 0.05),
+      speakTTS(enPhrase, {
+        role: 'praise',
+        rate: Math.max(0.75, Number(state.settings.playbackSpeed) - 0.05),
         token: playToken,
       });
     }
 
     function rerollGuestVoice() {
       const sess = state.session;
-      if (!sess || sess.maxVariants <= 0) return;
+      if (!sess || sess.maxVariants <= 1) return;
       stopAllAudio(false);
-
-      if (sess.maxVariants === 1) {
-        showToast('このシナリオのMP3音声は1パターンのみです', 'info');
-        return;
-      }
 
       let nextIdx = sess.activeGuestVoiceIdx;
       while (nextIdx === sess.activeGuestVoiceIdx) {
@@ -2791,19 +2879,52 @@ S_JA: 実は当館のカードキーは内部設定が2枚1組になっており
     function retryCurrentTurn() {
       const sess = state.session;
       if (!sess || sess.phase !== 'active') return;
-
       stopRecognition(false);
       stopAllAudio(false);
-
       sess.records[sess.turnIdx] = {
         bestScore: null,
         lastEval: null,
         hitIdioms: new Set(),
-        missedWords: new Set(),
       };
       document.getElementById('rp-manual-input').value = '';
       renderPracticeView();
       showToast('このターンの結果をリセットしました', 'info');
+    }
+
+    function goPrevTurn() {
+      const sess = state.session;
+      if (!sess || sess.turnIdx <= 0) return;
+      stopAllAudio(false);
+      stopRecognition(false);
+      sess.turnIdx--;
+      document.getElementById('rp-manual-input').value = '';
+      renderPracticeView();
+      if (state.settings.autoPlayGuest) playCurrentGuestAudio();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goNextTurn() {
+      const sc = getActiveScenario();
+      const sess = state.session;
+      if (!sc || !sess) return;
+      chimePlayer.unlock();
+      stopAllAudio(false);
+      stopRecognition(false);
+
+      if (sess.turnIdx < sc.turns.length - 1) {
+        sess.turnIdx++;
+        document.getElementById('rp-manual-input').value = '';
+        renderPracticeView();
+        if (state.settings.autoPlayGuest) playCurrentGuestAudio();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        sess.phase = 'summary';
+        renderPracticeView();
+        const scores = sess.records.map((r) => (r.bestScore !== null ? r.bestScore : 0));
+        const avg = scores.length > 0 ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : 0;
+        playAchievementFeedback(avg);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     }
 
     function renderPracticeView() {
@@ -2839,36 +2960,29 @@ S_JA: 実は当館のカードキーは内部設定が2枚1組になっており
 
       // Header & Progress
       document.getElementById('rp-title').textContent = sc.title;
-      document.getElementById('rp-turn-label').textContent = `${sess.turnIdx + 1} / ${sc.turns.length}`;
+      document.getElementById('rp-turn-label').textContent = `Turn ${sess.turnIdx + 1}/${sc.turns.length}`;
       document.getElementById('rp-progress-fill').style.width = `${((sess.turnIdx + 1) / sc.turns.length) * 100}%`;
 
-      // Speed Chips
-      document.querySelectorAll('.speed-chip').forEach((chip) => {
-        const val = parseFloat(chip.dataset.speed);
-        chip.classList.toggle('active', Math.abs(val - Number(state.settings.playbackSpeed)) < 0.03);
-      });
-
-      // MP3 Voice Variant Bar
+      // MP3 Voice Variant Bar (Shown when multiple G_AUDIO MP3 paths exist)
       const mp3Bar = document.getElementById('rp-mp3-bar');
-      if (sess.maxVariants > 0) {
+      if (sess.maxVariants > 1) {
         mp3Bar.classList.remove('hidden');
         document.getElementById('rp-mp3-badge').textContent = `🎵 MP3 声 #${sess.activeGuestVoiceIdx + 1}/${sess.maxVariants}`;
       } else {
         mp3Bar.classList.add('hidden');
       }
 
-      // Guest Card
+      // GUEST Card
       document.getElementById('rp-guest-en').textContent = turn.guest || '';
       const gJa = document.getElementById('rp-guest-ja');
       gJa.textContent = turn.guestJa || '';
       gJa.classList.toggle('hidden', !sess.showGuestJa || !turn.guestJa);
       document.getElementById('btn-toggle-guest-ja').textContent = sess.showGuestJa ? '訳を隠す' : '訳を表示';
 
-      // Idiom Card (2-Row Chips + 日本語訳 ON/OFF)
+      // Target Idioms Card (2-line clickable chips + 日本語訳 ON/OFF toggle)
       const idiomCard = document.getElementById('rp-idiom-card');
       const idiomGrid = document.getElementById('rp-idiom-grid');
-      const jaToggleBtn = document.getElementById('btn-toggle-idiom-ja');
-      jaToggleBtn.textContent = state.settings.showIdiomJa ? '日本語訳 ON' : '日本語訳 OFF';
+      document.getElementById('btn-toggle-idiom-ja').textContent = state.settings.showIdiomJa ? '日本語訳 ON' : '日本語訳 OFF';
 
       if (turnIdioms.length === 0) {
         idiomCard.classList.add('hidden');
@@ -2897,7 +3011,7 @@ S_JA: 実は当館のカードキーは内部設定が2枚1組になっており
             chip.appendChild(jaEl);
           }
 
-          chip.addEventListener('click', () => speakWordOrPhraseMale(item.en));
+          chip.addEventListener('click', () => speakIdiomEnglishMale(item.en));
           idiomGrid.appendChild(chip);
         });
 
@@ -2906,61 +3020,39 @@ S_JA: 実は当館のカードキーは内部設定が2枚1組になっており
         cntBadge.className = `badge ${hitCount === turnIdioms.length && turnIdioms.length > 0 ? 'badge-emerald' : 'badge-slate'}`;
       }
 
-      // Staff Model Card (Word-clickable spans)
-      const wordsBox = document.getElementById('rp-staff-words');
-      wordsBox.innerHTML = '';
-      wordsBox.classList.toggle('blind-blur', sess.hideModel);
+      // STAFF お手本 Card (CLEAN FLOWING PROSE — NO word boxes or clickable word buttons)
+      const proseBox = document.getElementById('rp-staff-prose-box');
+      const proseEl = document.getElementById('rp-staff-prose');
+      proseBox.classList.toggle('blind-blur', sess.hideModel);
       document.getElementById('btn-toggle-model-hide').textContent = sess.hideModel ? '👁 表示' : '🙈 隠す';
+
+      proseEl.innerHTML = buildStaffProseHtml(
+        turn.staff,
+        turnIdioms,
+        rec.lastEval ? rec.lastEval.matchedIdx : null
+      );
+      document.getElementById('rp-prose-legend').classList.toggle('hidden', !rec.lastEval);
 
       const sJa = document.getElementById('rp-staff-ja');
       sJa.textContent = turn.staffJa || '';
       sJa.classList.toggle('hidden', !sess.showStaffJa || !turn.staffJa);
       document.getElementById('btn-toggle-staff-ja').textContent = sess.showStaffJa ? '訳を隠す' : '訳を表示';
 
-      const wordItems = rec.lastEval
-        ? rec.lastEval.words
-        : buildWordPlan(turn.staff, turnIdioms).mapping.map((m) => ({
-            display: m.display,
-            status: m.tokens.length === 0 ? 'punct' : 'idle',
-            speak: m.speak,
-            isIdiom: m.isIdiom,
-          }));
-
-      document.getElementById('rp-word-legend').classList.toggle('hidden', !rec.lastEval);
-
-      wordItems.forEach((w) => {
-        if (w.status === 'punct') {
-          const sp = document.createElement('span');
-          sp.className = 'word-punct';
-          sp.textContent = w.display;
-          wordsBox.appendChild(sp);
-          return;
-        }
-        const span = document.createElement('span');
-        span.role = 'button';
-        span.tabIndex = 0;
-        let cls = 'word-token';
-        if (w.status === 'matched') cls += ' matched';
-        else if (w.status === 'missed') cls += ' missed';
-        else if (w.isIdiom) cls += ' idiom-hl';
-        span.className = cls;
-        span.textContent = w.display;
-        span.addEventListener('click', () => speakWordOrPhraseMale(w.speak));
-        wordsBox.appendChild(span);
-      });
-
       // SpeechRecognition capability notice
       document.getElementById('sr-unsupported-note').classList.toggle('hidden', !!SpeechRecClass);
 
-      // Evaluation Result Box
+      // Score UI
       renderTurnScoreUI(rec.lastEval);
 
-      // Prev / Next / Finish buttons
-      const prevBtn = document.getElementById('btn-prev-turn');
-      const nextBtn = document.getElementById('btn-next-turn');
-      prevBtn.disabled = sess.turnIdx === 0;
-      prevBtn.style.opacity = sess.turnIdx === 0 ? '0.45' : '1';
-      nextBtn.textContent = sess.turnIdx === sc.turns.length - 1 ? '完了 🏁' : '次のターン →';
+      // Prev / Next Turn buttons (top & bottom)
+      const isFirst = sess.turnIdx === 0;
+      const isLast = sess.turnIdx === sc.turns.length - 1;
+      [document.getElementById('btn-prev-turn'), document.getElementById('btn-top-prev')].forEach((b) => {
+        b.disabled = isFirst;
+        b.style.opacity = isFirst ? '0.45' : '1';
+      });
+      document.getElementById('btn-next-turn').textContent = isLast ? '完了 🏁' : '次のターン →';
+      document.getElementById('btn-top-next').textContent = isLast ? '完了 🏁' : '次 →';
 
       updateMicUI();
     }
@@ -3008,7 +3100,7 @@ S_JA: 実は当館のカードキーは内部設定が2枚1組になっており
       } else {
         banner.classList.add('keep-going');
         titleEl.textContent = `💪 あと少し！ (${evalData.score}%)`;
-        subEl.textContent = '赤い単語をタップして発音確認し、↺ やり直しで80%以上を狙いましょう。';
+        subEl.textContent = '赤の点線箇所を確認し、↺ やり直しで80%以上を狙いましょう。';
       }
     }
 
@@ -3025,7 +3117,16 @@ S_JA: 実は当館のカードキーは内部設定が2枚1組になっており
       rec.lastEval = res;
       if (rec.bestScore === null || res.score > rec.bestScore) rec.bestScore = res.score;
       res.hitIdioms.forEach((k) => rec.hitIdioms.add(k));
-      res.missedWords.forEach((w) => rec.missedWords.add(w));
+
+      // Save per-turn / scenario progress best score right away if all turns scored or improved
+      const scoredTurns = sess.records.map((r) => r.bestScore).filter((v) => v !== null);
+      if (scoredTurns.length === sc.turns.length) {
+        const avgNow = Math.round(scoredTurns.reduce((a, b) => a + b, 0) / sc.turns.length);
+        if (state.bestScores[sc.id] === undefined || avgNow > state.bestScores[sc.id]) {
+          state.bestScores[sc.id] = avgNow;
+          safeWrite(KEYS.SCORES, state.bestScores);
+        }
+      }
 
       renderPracticeView();
       playAchievementFeedback(res.score);
@@ -3045,7 +3146,7 @@ S_JA: 実は当館のカードキーは内部設定が2枚1組になっており
       document.getElementById('summary-title').textContent = sc.title;
       document.getElementById('summary-avg').textContent = `${avg}%`;
       document.getElementById('summary-avg').style.color =
-        avg >= 95 ? 'var(--amber-light)' : avg >= 80 ? 'var(--emerald-light)' : 'var(--sky)';
+        avg >= 95 ? 'var(--amber-light)' : avg >= 80 ? 'var(--emerald-light)' : 'var(--blue-light)';
       document.getElementById('summary-best-flag').classList.toggle('hidden', !isNewBest);
 
       const sumBadge = document.getElementById('summary-badge');
@@ -3067,16 +3168,12 @@ S_JA: 実は当館のカードキーは内部設定が2枚1組になっており
         const div = document.createElement('div');
         div.className = 'row-between';
         div.style.cssText = 'padding:8px 11px;border-radius:9px;background:var(--bg-deep);border:1px solid var(--border);font-size:13px;font-weight:800;';
-        div.innerHTML = `<span>ターン ${idx + 1}</span><span style="color:${s >= 95 ? 'var(--amber-light)' : s >= 80 ? 'var(--emerald-light)' : 'var(--red-light)'};">${s}%</span>`;
+        div.innerHTML = `<span>Turn ${idx + 1}</span><span style="color:${s >= 95 ? 'var(--amber-light)' : s >= 80 ? 'var(--emerald-light)' : 'var(--red-light)'};">${s}%</span>`;
         turnsEl.appendChild(div);
       });
 
       const hitAll = new Set();
-      const missAll = new Set();
-      sess.records.forEach((r) => {
-        r.hitIdioms.forEach((x) => hitAll.add(x));
-        r.missedWords.forEach((w) => missAll.add(w));
-      });
+      sess.records.forEach((r) => r.hitIdioms.forEach((x) => hitAll.add(x)));
 
       const idiomsEl = document.getElementById('summary-idioms');
       idiomsEl.innerHTML = '';
@@ -3089,29 +3186,14 @@ S_JA: 実は当館のカードキーは内部設定が2枚1組になっており
           chip.type = 'button';
           chip.className = `idiom-chip${ok ? ' hit' : ''}`;
           chip.innerHTML = `<span class="idiom-en">${ok ? '✓ ' : '✗ '}${esc(item.en)}</span>${item.ja ? `<span class="idiom-ja">${esc(item.ja)}</span>` : ''}`;
-          chip.addEventListener('click', () => speakWordOrPhraseMale(item.en));
+          chip.addEventListener('click', () => speakIdiomEnglishMale(item.en));
           idiomsEl.appendChild(chip);
-        });
-      }
-
-      const missEl = document.getElementById('summary-missed');
-      missEl.innerHTML = '';
-      if (missAll.size === 0) {
-        missEl.innerHTML = '<span style="font-size:12.5px;font-weight:700;color:var(--emerald-light);">引っかかった単語はありません！</span>';
-      } else {
-        missAll.forEach((w) => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'btn btn-red-soft btn-xs';
-          btn.textContent = `🔊 ${w}`;
-          btn.addEventListener('click', () => speakWordOrPhraseMale(w));
-          missEl.appendChild(btn);
         });
       }
     }
 
     /* =========================================================================
-       11. IMPORT, EXPORT, PRESETS & 14-POLICY AI PROMPT
+       11. IMPORT / EXPORT / 14-POLICY AI PROMPT
        ========================================================================= */
     function runBulkImport() {
       const raw = document.getElementById('import-textarea').value;
@@ -3152,12 +3234,12 @@ S_JA: 実は当館のカードキーは内部設定が2枚1組になっており
 
     function buildAiPrompt(themeInput) {
       const theme = (themeInput || '').trim() || '（希望テーマ：例 レイトチェックアウト交渉＋宿泊税＋荷物預かり）';
-      return `リアルな米国本土ネイティブ口語・スラングを話す外国人ゲストと、洗練された慣用表現・句動詞で対応するホテルレセプションスタッフの3ターン（3往復）ロールプレイ教材を作成してください。
+      return `リアルな米国本土ネイティブ口語・スラングを話す外国人ゲストと、洗練された慣用表現・句動詞で対応するホテルレセプションスタッフの3ターン（3往復・各ターン2〜3文）ロールプレイ教材を作成してください。
 
 【テーマ】
 ${theme}
 
-【当ホテル基本オペレーション＆ポリシー全14項目（必ず厳守）】
+【当ホテル基本オペレーション＆マスターポリシー全14項目（必ず厳守）】
 1. チェックイン：通常16:00（入室同様）。アーリーチェックインは前日稼働・清掃状況次第で早くとも正午前後〜。16:00基準で1時間1,000円（前払い）。
 2. 禁煙＆違反金：指定喫煙所（本館1Fロビー左奥の喫煙ルーム／別館入口付近）以外は館内禁煙。客室・浴室で喫煙痕跡や強い臭気滞留がある場合は迷惑料・特殊清掃費として15,000円請求。
 3. 無料Wi-Fi：本館はチェックイン時のホテルポリシー用紙記載＋室内QRコード。別館はQR対象外で客室テーブル上の別案内。
@@ -3213,7 +3295,7 @@ S_JA: スタッフ日本語訳3
     }
 
     function restoreMissingPresets() {
-      const presets = parseScenariosText(PREBUILT_SCENARIOS_TEXT);
+      const presets = parseScenariosText(DEFAULT_SCENARIOS_TEXT);
       const existing = new Set(state.scenarios.map((s) => s.title.toLowerCase()));
       const missing = presets.filter((p) => !existing.has(p.title.toLowerCase()));
       if (missing.length === 0) {
@@ -3248,10 +3330,9 @@ S_JA: スタッフ日本語訳3
       });
 
       sorted.forEach((v) => {
-        const label = `${v.name} (${v.lang})${isMaleVoice(v) ? ' [男性候補]' : ''}`;
         const o1 = document.createElement('option');
         o1.value = v.voiceURI;
-        o1.textContent = label;
+        o1.textContent = `${v.name} (${v.lang})${isMaleVoice(v) ? ' [男性候補]' : ''}`;
         staffSel.appendChild(o1);
 
         const o2 = document.createElement('option');
@@ -3273,6 +3354,7 @@ S_JA: スタッフ日本語訳3
       document.getElementById('set-perfect-mp3').value = s.perfectMp3Paths || '';
       document.getElementById('set-chime-on').checked = !!s.chimeEnabled;
       document.getElementById('set-ach-voice-on').checked = !!s.achievementVoiceEnabled;
+      document.getElementById('set-autoplay-guest').checked = !!s.autoPlayGuest;
       document.getElementById('set-tts-speed').value = s.playbackSpeed || 1.0;
       document.getElementById('set-tts-speed-val').textContent = `${Number(s.playbackSpeed || 1.0).toFixed(2)}x`;
       populateVoiceSelects();
@@ -3285,6 +3367,7 @@ S_JA: スタッフ日本語訳3
         perfectMp3Paths: document.getElementById('set-perfect-mp3').value.trim(),
         chimeEnabled: document.getElementById('set-chime-on').checked,
         achievementVoiceEnabled: document.getElementById('set-ach-voice-on').checked,
+        autoPlayGuest: document.getElementById('set-autoplay-guest').checked,
         staffVoiceURI: document.getElementById('set-staff-voice').value || 'auto_male',
         guestVoiceURI: document.getElementById('set-guest-voice').value || 'auto',
         playbackSpeed: parseFloat(document.getElementById('set-tts-speed').value) || 1.0,
@@ -3292,7 +3375,7 @@ S_JA: スタッフ日本語訳3
     }
 
     /* =========================================================================
-       13. EVENT LISTENERS & BOOTSTRAP
+       13. EVENT BINDINGS & INIT
        ========================================================================= */
     function bindEvents() {
       // Bottom 4-Tab Nav
@@ -3309,14 +3392,11 @@ S_JA: スタッフ日本語訳3
       document.getElementById('btn-go-import').addEventListener('click', () => switchTab('import'));
       document.getElementById('btn-empty-pick').addEventListener('click', () => switchTab('scenarios'));
 
-      // Roleplay Controls
-      document.querySelectorAll('.speed-chip').forEach((chip) => {
-        chip.addEventListener('click', () => {
-          state.settings.playbackSpeed = parseFloat(chip.dataset.speed) || 1.0;
-          safeWrite(KEYS.SETTINGS, state.settings);
-          renderPracticeView();
-        });
-      });
+      // Practice Screen Controls
+      document.getElementById('btn-top-prev').addEventListener('click', goPrevTurn);
+      document.getElementById('btn-top-next').addEventListener('click', goNextTurn);
+      document.getElementById('btn-prev-turn').addEventListener('click', goPrevTurn);
+      document.getElementById('btn-next-turn').addEventListener('click', goNextTurn);
 
       document.getElementById('btn-reroll-voice').addEventListener('click', () => {
         chimePlayer.unlock();
@@ -3369,45 +3449,11 @@ S_JA: スタッフ日本語訳3
         }
         applyTurnEvaluation(text);
       });
+
       document.getElementById('rp-manual-input').addEventListener('keydown', (e) => {
         if (e.key === 'Enter') {
           e.preventDefault();
           document.getElementById('btn-manual-score').click();
-        }
-      });
-
-      document.getElementById('btn-prev-turn').addEventListener('click', () => {
-        const sess = state.session;
-        if (!sess || sess.turnIdx <= 0) return;
-        stopAllAudio(false);
-        stopRecognition(false);
-        sess.turnIdx--;
-        document.getElementById('rp-manual-input').value = '';
-        renderPracticeView();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
-
-      document.getElementById('btn-next-turn').addEventListener('click', () => {
-        const sc = getActiveScenario();
-        const sess = state.session;
-        if (!sc || !sess) return;
-        chimePlayer.unlock();
-        stopAllAudio(false);
-        stopRecognition(false);
-
-        if (sess.turnIdx < sc.turns.length - 1) {
-          sess.turnIdx++;
-          document.getElementById('rp-manual-input').value = '';
-          renderPracticeView();
-          playCurrentGuestAudio();
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        } else {
-          sess.phase = 'summary';
-          renderPracticeView();
-          const scores = sess.records.map((r) => (r.bestScore !== null ? r.bestScore : 0));
-          const avg = scores.length > 0 ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : 0;
-          playAchievementFeedback(avg);
-          window.scrollTo({ top: 0, behavior: 'smooth' });
         }
       });
 
@@ -3424,7 +3470,7 @@ S_JA: スタッフ日本語訳3
         document.getElementById('import-textarea').value = `===
 TITLE: 複数MP3サンプル（レイトチェックアウト10時・最大14時）
 TAG: チェックアウト, MP3サンプル
-IDIOMS: walk you through = 順を追って丁寧に説明する | max out = 最大〜までとなる | work out = 結果的に〜になる | hold on to = お預かりする・保管する
+IDIOMS: walk you through = 順を追って丁寧に説明する | max out = 上限に達する・最大〜までとなる | work out = （結果的に）〜という計算になる | hold on to = しっかりお預かりする・保管する
 G: Hey, is check-out seriously at 10 AM sharp? Any chance I can push it to 6 PM for my late-night flight?
 G_AUDIO: ./audio/s01_1_a.mp3 | ./audio/s01_1_b.mp3 | ./audio/s01_1_c.mp3
 G_JA: ねえ、チェックアウトってマジで朝10時きっかりなの？深夜便だから夕方6時まで伸ばせない？
@@ -3445,12 +3491,15 @@ S_JA: もちろんです、単発のご予約でも当日夜12時までのお引
       });
 
       document.getElementById('btn-copy-ai-prompt').addEventListener('click', async () => {
-        const prompt = buildAiPrompt(document.getElementById('ai-theme-input').value);
-        const ok = await copyText(prompt);
+        const ok = await copyText(buildAiPrompt(document.getElementById('ai-theme-input').value));
         showToast(ok ? '14ポリシー入りAIプロンプトをコピーしました！' : 'コピーに失敗しました', ok ? 'success' : 'error');
       });
 
       document.getElementById('btn-export-txt').addEventListener('click', exportAllTxt);
+      document.getElementById('btn-copy-all-txt').addEventListener('click', async () => {
+        const ok = await copyText(serializeAllScenarios(state.scenarios));
+        showToast(ok ? '全シナリオのテキストをコピーしました！' : 'コピーに失敗しました', ok ? 'success' : 'error');
+      });
       document.getElementById('btn-load-txt').addEventListener('click', () => {
         document.getElementById('file-import-input').click();
       });
@@ -3460,7 +3509,7 @@ S_JA: もちろんです、単発のご予約でも当日夜12時までのお引
         const reader = new FileReader();
         reader.onload = () => {
           document.getElementById('import-textarea').value = String(reader.result || '');
-          showToast(`${file.name} を読み込みました。「取り込む」を押して反映してください`, 'info');
+          showToast(`${file.name} を読み込みました。「取り込む」を押してください`, 'info');
         };
         reader.onerror = () => showToast('ファイルの読み込みに失敗しました', 'error');
         reader.readAsText(file, 'utf-8');
@@ -3495,8 +3544,8 @@ S_JA: もちろんです、単発のご予約でも当日夜12時までのお引
         const draft = readDraftSettings();
         state.settings.staffVoiceURI = draft.staffVoiceURI;
         stopAllAudio(false);
-        speakTTS("Let me walk you through how our key card system works.", {
-          role: 'staff',
+        speakTTS('Let me walk you through how our key card system works.', {
+          role: 'praise',
           rate: draft.playbackSpeed,
           token: playToken,
         });
@@ -3507,7 +3556,7 @@ S_JA: もちろんです、単発のご予約でも当日夜12時までのお引
         const draft = readDraftSettings();
         state.settings.guestVoiceURI = draft.guestVoiceURI;
         stopAllAudio(false);
-        speakTTS("Hey, any chance you can hook me up with an early check-in?", {
+        speakTTS('Hey, any chance you can hook me up with an early check-in?', {
           role: 'guest',
           rate: draft.playbackSpeed,
           token: playToken,
