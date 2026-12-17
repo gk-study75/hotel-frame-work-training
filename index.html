@@ -6,15 +6,15 @@
   <title>FrontDesk Framework Trainer</title>
   <style>
     /* =========================================================================
-       1. DESIGN TOKENS & MOBILE-FIRST DARK THEME (100% Offline / Zero CDNs)
+       1. DESIGN TOKENS & MOBILE-FIRST DARK THEME (100% Standalone / Zero CDNs)
        ========================================================================= */
     :root {
-      --bg: #0b1120;
-      --bg-deep: #070c17;
-      --card: #111827;
-      --card-elev: #1e293b;
-      --border: #263449;
-      --border-strong: #364966;
+      --bg: #0f172a;
+      --bg-deep: #090f1d;
+      --card: #1e293b;
+      --card-elev: #273549;
+      --border: #334155;
+      --border-strong: #475569;
 
       --text: #f1f5f9;
       --text-sub: #cbd5e1;
@@ -38,6 +38,10 @@
       --rose-light: #fda4af;
       --rose-bg: rgba(244, 63, 94, 0.15);
       --rose-bd: rgba(244, 63, 94, 0.48);
+
+      --violet: #a78bfa;
+      --violet-bg: rgba(167, 139, 250, 0.15);
+      --violet-bd: rgba(167, 139, 250, 0.48);
 
       --radius: 14px;
       --radius-sm: 10px;
@@ -70,6 +74,7 @@
     button, input, select, textarea { font: inherit; color: inherit; }
     button { cursor: pointer; border: none; background: none; touch-action: manipulation; }
     button:active { transform: scale(0.97); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
     code {
       font-family: var(--font-mono);
       font-size: 0.84em;
@@ -103,7 +108,7 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(11, 17, 32, 0.94);
+      background: rgba(15, 23, 42, 0.94);
       border-bottom: 1px solid var(--border);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
@@ -118,7 +123,7 @@
     .brand-logo {
       width: 36px; height: 36px; border-radius: 10px;
       background: linear-gradient(135deg, var(--amber-light), var(--amber));
-      color: #0b1120; display: flex; align-items: center; justify-content: center;
+      color: #0f172a; display: flex; align-items: center; justify-content: center;
       font-weight: 900; font-size: 13px; letter-spacing: -0.02em; flex-shrink: 0;
       box-shadow: 0 3px 10px rgba(245, 158, 11, 0.28);
     }
@@ -141,7 +146,7 @@
 
     .bottom-nav {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
-      background: rgba(11, 17, 32, 0.97);
+      background: rgba(15, 23, 42, 0.97);
       border-top: 1px solid var(--border);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
@@ -172,13 +177,14 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 14px;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
     }
     .card-elev { background: var(--card-elev); }
     .card-amber { border-color: var(--amber-bd); }
     .card-emerald { border-color: var(--emerald-bd); }
     .card-sky { border-color: var(--sky-bd); }
     .card-rose { border-color: var(--rose-bd); }
+    .card-violet { border-color: var(--violet-bd); }
 
     .card-title { font-size: 14.5px; font-weight: 800; color: #fff; line-height: 1.35; }
     .card-desc { margin-top: 4px; font-size: 12.5px; color: var(--text-muted); line-height: 1.55; }
@@ -213,6 +219,11 @@
     .textarea { line-height: 1.55; resize: vertical; }
     .textarea-mono { font-family: var(--font-mono); font-size: 12px; min-height: 200px; }
 
+    .input-pw-wrap {
+      display: flex; align-items: center; gap: 6px;
+    }
+    .input-pw-wrap .input { flex: 1; min-width: 0; }
+
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 5px;
       min-height: 44px; padding: 9px 13px; border-radius: var(--radius-sm);
@@ -223,7 +234,7 @@
     .btn-xs { min-height: 34px; padding: 5px 10px; font-size: 11.5px; border-radius: 8px; }
     .btn-full { width: 100%; }
 
-    .btn-amber { background: var(--amber); color: #0b1120; }
+    .btn-amber { background: var(--amber); color: #0f172a; }
     .btn-amber-soft { background: var(--amber-bg); border: 1px solid var(--amber-bd); color: var(--amber-light); }
     .btn-emerald { background: var(--emerald); color: #052e16; }
     .btn-emerald-soft { background: var(--emerald-bg); border: 1px solid var(--emerald-bd); color: var(--emerald-light); }
@@ -231,6 +242,8 @@
     .btn-sky-soft { background: var(--sky-bg); border: 1px solid var(--sky-bd); color: var(--sky); }
     .btn-rose { background: var(--rose); color: #fff; }
     .btn-rose-soft { background: var(--rose-bg); border: 1px solid var(--rose-bd); color: var(--rose-light); }
+    .btn-violet { background: #7c3aed; color: #fff; }
+    .btn-violet-soft { background: var(--violet-bg); border: 1px solid var(--violet-bd); color: var(--violet); }
     .btn-ghost { background: var(--card-elev); border: 1px solid var(--border); color: var(--text-sub); }
     .btn-deep { background: var(--bg-deep); border: 1px solid var(--border); color: var(--text-sub); }
 
@@ -244,6 +257,7 @@
     .badge-emerald { background: var(--emerald-bg); border: 1px solid var(--emerald-bd); color: var(--emerald-light); }
     .badge-sky { background: var(--sky-bg); border: 1px solid var(--sky-bd); color: var(--sky); }
     .badge-rose { background: var(--rose-bg); border: 1px solid var(--rose-bd); color: var(--rose-light); }
+    .badge-violet { background: var(--violet-bg); border: 1px solid var(--violet-bd); color: var(--violet); }
 
     .scroll-row {
       display: flex; gap: 6px; overflow-x: auto;
@@ -436,6 +450,33 @@
       margin-top: 6px; word-break: break-word;
     }
 
+    /* In-App AI Feedback Panel */
+    .ai-feedback-panel {
+      background: var(--bg-deep);
+      border: 1px solid var(--violet-bd);
+      border-radius: 12px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      animation: fadeSlide 0.22s ease;
+    }
+    .ai-fb-section-title {
+      font-size: 12.5px; font-weight: 800; color: var(--violet);
+      margin-bottom: 4px;
+    }
+    .ai-fb-list {
+      margin: 0; padding-left: 18px;
+      font-size: 13px; color: var(--text-sub); line-height: 1.6;
+      display: flex; flex-direction: column; gap: 5px;
+    }
+    .ai-fb-polished-box {
+      background: rgba(16, 185, 129, 0.09);
+      border: 1px solid var(--emerald-bd);
+      border-radius: 10px;
+      padding: 11px 12px;
+    }
+
     /* =========================================================================
        5. SCENARIOS LIBRARY, PROGRESS & MODALS
        ========================================================================= */
@@ -469,6 +510,13 @@
       font-size: 12px;
       color: var(--text-sub);
       line-height: 1.55;
+    }
+
+    .stat-pill-box {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: var(--bg-deep); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 9px 12px;
+      font-size: 12.5px; color: var(--text-sub);
     }
 
     .modal-backdrop {
@@ -538,6 +586,7 @@
           <div class="progress-bar-track">
             <div id="lib-progress-fill" class="progress-bar-fill" style="width:0%;"></div>
           </div>
+          <button id="btn-lib-random" type="button" class="btn btn-amber btn-full">🎲 ランダム出題で練習を始める</button>
           <div class="hint">型バッジをタップすると対象シナリオだけ絞り込めます</div>
           <div id="lib-fw-mini-grid" class="fw-mini-grid"></div>
         </div>
@@ -584,7 +633,7 @@
           <div class="row-between">
             <div class="row-wrap" style="gap:6px;">
               <span class="badge badge-sky">STEP 1 · GUEST</span>
-              <span id="p-voice-label" class="badge badge-slate">🔊 TTS #1</span>
+              <span id="p-voice-label" class="badge badge-slate">🔊 Browser TTS</span>
             </div>
             <div class="speed-group" role="group" aria-label="再生速度">
               <button type="button" class="speed-btn" data-speed="0.85">0.85x</button>
@@ -602,8 +651,8 @@
           <p id="p-guest-ja" class="sub-ja hidden"></p>
 
           <div class="row-wrap">
-            <button id="btn-toggle-guest-en" type="button" class="btn btn-deep btn-xs">英文を表示</button>
-            <button id="btn-toggle-guest-ja" type="button" class="btn btn-deep btn-xs">日本語訳を表示</button>
+            <button id="btn-toggle-guest-en" type="button" class="btn btn-deep btn-xs">🙈 英文を隠す</button>
+            <button id="btn-toggle-guest-ja" type="button" class="btn btn-deep btn-xs">🇯🇵 日本語訳を表示</button>
           </div>
         </div>
 
@@ -655,7 +704,7 @@
               ✅ STAFF お手本と答え合わせ
             </button>
             <div class="grid-2">
-              <button id="btn-copy-ai-compose" type="button" class="btn btn-amber-soft btn-sm">🤖 AI添削プロンプト</button>
+              <button id="btn-copy-ai-compose" type="button" class="btn btn-amber-soft btn-sm">📋 AI添削プロンプト</button>
               <button id="btn-clear-compose" type="button" class="btn btn-ghost btn-sm">🧹 入力クリア</button>
             </div>
           </div>
@@ -673,6 +722,17 @@
           <div>
             <div class="label">あなたの回答（一致した狙いイディオムを緑ハイライト）</div>
             <div id="p-user-answer-view" class="prose-box" style="font-size:15.5px;line-height:1.72;"></div>
+          </div>
+
+          <!-- In-App AI Correction Controls -->
+          <div class="stack" style="gap:8px;">
+            <button id="btn-run-gemini" type="button" class="btn btn-violet btn-full" style="min-height:46px;">
+              ✨ アプリ内で即AI添削
+            </button>
+            <button id="btn-copy-ai-result" type="button" class="btn btn-amber-soft btn-full btn-sm">
+              📋 AI添削プロンプトコピー
+            </button>
+            <div id="p-ai-feedback-box" class="ai-feedback-panel hidden"></div>
           </div>
 
           <!-- STAFF Model Answer -->
@@ -700,10 +760,6 @@
 
             <p id="model-ja-text" class="sub-ja hidden"></p>
           </div>
-
-          <button id="btn-copy-ai-result" type="button" class="btn btn-amber-soft btn-full">
-            🤖 AI添削プロンプトをコピー
-          </button>
 
           <button id="btn-toggle-mastered" type="button" class="btn btn-emerald-soft btn-full">
             ✅ このシナリオを習得済みにする
@@ -786,9 +842,102 @@
       </section>
 
       <!-- =====================================================================
-           TAB 4: ⚙️ 設定 (Settings)
+           TAB 4: ⚙️ 設定 (Settings: Azure AI Speech, Gemini API, Cache & Defaults)
            ===================================================================== -->
       <section id="panel-settings" class="tab-panel hidden">
+        <!-- NEW FEATURE 1: Azure AI Speech (F0) + IndexedDB Cache -->
+        <div class="card card-sky stack">
+          <div class="row-between">
+            <h2 class="card-title">🔊 Azure AI Speech（ネイティブ音声）</h2>
+            <span id="azure-status-badge" class="badge badge-slate">未設定</span>
+          </div>
+          <p class="card-desc" style="margin-top:0;">
+            Azure F0（無料枠：月50万文字）のNeural音声で多国籍ゲスト＆お手本を再生します。再生した音声は端末の <code>IndexedDB</code> に自動キャッシュされるため、2回目以降はAPI消費ゼロで即再生されます。
+          </p>
+
+          <div>
+            <label for="set-azure-engine" class="label">音声エンジン</label>
+            <select id="set-azure-engine" class="select">
+              <option value="azure">Azure AI Speech（自動フォールバック付）</option>
+              <option value="browser">ブラウザ標準TTSのみ</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="set-azure-key" class="label">Azure Speech Key（端末内のみ保存）</label>
+            <div class="input-pw-wrap">
+              <input id="set-azure-key" class="input" type="password" autocomplete="off" placeholder="Azureポータルのキー1またはキー2" />
+              <button id="btn-toggle-azure-key" type="button" class="btn btn-ghost btn-sm">👁</button>
+            </div>
+          </div>
+
+          <div>
+            <label for="set-azure-region" class="label">リージョン（Region）</label>
+            <input id="set-azure-region" class="input" type="text" placeholder="japaneast / eastus" value="japaneast" />
+          </div>
+
+          <div>
+            <label for="set-azure-guest-voice" class="label">ゲスト音声アクセント</label>
+            <select id="set-azure-guest-voice" class="select"></select>
+          </div>
+
+          <div>
+            <label for="set-azure-staff-voice" class="label">スタッフお手本・イディオム音声</label>
+            <select id="set-azure-staff-voice" class="select"></select>
+          </div>
+
+          <div>
+            <div class="row-between" style="margin-bottom:4px;">
+              <label for="set-tts-rate" class="label" style="margin-bottom:0;">デフォルト再生スピード</label>
+              <span id="set-tts-rate-val" style="font-size:13px;font-weight:800;color:var(--sky);">1.00x</span>
+            </div>
+            <input id="set-tts-rate" type="range" min="0.8" max="1.2" step="0.05" value="1.0" style="width:100%;accent-color:var(--sky);" />
+          </div>
+
+          <button id="btn-test-azure" type="button" class="btn btn-sky btn-full">🔊 Azure接続テスト</button>
+
+          <div class="stat-pill-box">
+            <span>📦 音声キャッシュ：<strong id="cache-stats-text" style="color:#fff;">0件 (0 KB)</strong></span>
+            <button id="btn-clear-cache" type="button" class="btn btn-rose-soft btn-xs">🗑️ 音声キャッシュ全消去</button>
+          </div>
+        </div>
+
+        <!-- NEW FEATURE 2: Optional In-App AI Correction (Gemini API) -->
+        <div class="card card-violet stack">
+          <div class="row-between">
+            <h2 class="card-title">🤖 アプリ内AI添削（Gemini API・任意）</h2>
+            <span id="gemini-status-badge" class="badge badge-slate">未設定</span>
+          </div>
+          <p class="card-desc" style="margin-top:0;">
+            Google AI Studio の無料APIキーを設定すると、Step 4で「✨ アプリ内で即AI添削」ボタンから3つ星ホテル基準の添削＆ネイティブ仕上げ例の音声再生が利用できます。
+          </p>
+
+          <div>
+            <label for="set-gemini-key" class="label">Gemini API Key（端末内のみ保存）</label>
+            <div class="input-pw-wrap">
+              <input id="set-gemini-key" class="input" type="password" autocomplete="off" placeholder="AIza..." />
+              <button id="btn-toggle-gemini-key" type="button" class="btn btn-ghost btn-sm">👁</button>
+            </div>
+          </div>
+
+          <div>
+            <label for="set-gemini-model" class="label">使用モデル</label>
+            <select id="set-gemini-model" class="select">
+              <option value="gemini-2.5-flash">gemini-2.5-flash（標準・おすすめ）</option>
+              <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite（高速・軽量）</option>
+              <option value="custom">カスタムモデル名を入力...</option>
+            </select>
+          </div>
+
+          <div id="gemini-custom-model-wrap" class="hidden">
+            <label for="set-gemini-custom-model" class="label">カスタムモデル名</label>
+            <input id="set-gemini-custom-model" class="input" type="text" placeholder="例: gemini-2.5-pro" />
+          </div>
+
+          <button id="btn-test-gemini" type="button" class="btn btn-violet-soft btn-full">🧪 Gemini接続テスト</button>
+        </div>
+
+        <!-- Display & Training Defaults -->
         <div class="card stack">
           <h2 class="card-title">🎯 表示・練習デフォルト設定</h2>
           <label class="toggle-row">
@@ -812,26 +961,15 @@
             </div>
             <input id="set-show-idiom-hints" type="checkbox" class="switch" />
           </label>
-        </div>
-
-        <div class="card card-sky stack">
-          <h2 class="card-title">🗣 音声・TTS設定</h2>
           <div>
-            <div class="row-between" style="margin-bottom:4px;">
-              <label for="set-tts-rate" class="label" style="margin-bottom:0;">デフォルト再生スピード</label>
-              <span id="set-tts-rate-val" style="font-size:13px;font-weight:800;color:var(--sky);">1.00x</span>
-            </div>
-            <input id="set-tts-rate" type="range" min="0.75" max="1.25" step="0.05" value="1.0" style="width:100%;accent-color:var(--sky);" />
-          </div>
-          <div>
-            <label for="set-tts-voice" class="label">優先英語ボイス（Web Speech API）</label>
+            <label for="set-tts-voice" class="label">ブラウザ標準TTSフォールバック音声</label>
             <select id="set-tts-voice" class="select">
               <option value="">自動（自然な en-US / en-GB を優先）</option>
             </select>
-            <div class="hint">端末にインストール済みの英語音声から選択できます。</div>
           </div>
         </div>
 
+        <!-- Achievement Voice MP3 -->
         <div class="card card-amber stack">
           <h2 class="card-title">🏆 達成ボイスMP3設定（80%+ / 95%+）</h2>
           <p class="card-desc" style="margin-top:0;">
@@ -853,11 +991,11 @@
           </div>
         </div>
 
-        <button id="btn-save-settings" type="button" class="btn btn-amber btn-full" style="min-height:48px;">設定を保存</button>
+        <button id="btn-save-settings" type="button" class="btn btn-amber btn-full" style="min-height:48px;">設定をすべて保存</button>
 
         <div class="privacy-box">
-          🛡️ <strong>ローカル完結・プライバシー保護について</strong><br />
-          このアプリは外部CDN・外部サーバー通信を一切行いません。取り込んだ独自シナリオや学習履歴・音声パス設定はすべてお使いのブラウザ内の <code>localStorage</code> にのみ保存され、外部へ送信されることはありません。
+          🛡️ <strong>ローカル保存・セキュリティについて</strong><br />
+          APIキー（Azure / Gemini）や独自シナリオ・学習履歴はすべてお使いのブラウザの <code>localStorage</code> / <code>IndexedDB</code> にのみ保存され、GitHubリポジトリには一切含まれません。外部通信は設定したAzure Speech / Gemini APIへの直接リクエストのみです。
         </div>
       </section>
     </main>
@@ -910,7 +1048,7 @@
     'use strict';
 
     /* =========================================================================
-       1. ALL 9 COMMUNICATION FRAMEWORKS
+       1. ALL 9 COMMUNICATION FRAMEWORKS & CURATED AZURE NEURAL VOICES
        ========================================================================= */
     const FRAMEWORKS = {
       PREP: {
@@ -1021,13 +1159,39 @@
 
     const FW_ORDER = ['PREP', 'LEAP', 'Sandwich', 'STAR', 'SDS', 'DESC', 'LAST', 'FAB', '5W1H'];
 
+    // Curated International Guest Voices (Azure Neural TTS)
+    const AZURE_GUEST_VOICES = [
+      { id: 'en-US-AndrewMultilingualNeural', lang: 'en-US', label: '🇺🇸 US Male (Andrew)' },
+      { id: 'en-US-GuyNeural', lang: 'en-US', label: '🇺🇸 US Male (Guy)' },
+      { id: 'en-US-DavisNeural', lang: 'en-US', label: '🇺🇸 US Male (Davis)' },
+      { id: 'en-US-AvaMultilingualNeural', lang: 'en-US', label: '🇺🇸 US Female (Ava)' },
+      { id: 'en-US-JennyNeural', lang: 'en-US', label: '🇺🇸 US Female (Jenny)' },
+      { id: 'en-GB-RyanNeural', lang: 'en-GB', label: '🇬🇧 UK Male (Ryan)' },
+      { id: 'en-GB-SoniaNeural', lang: 'en-GB', label: '🇬🇧 UK Female (Sonia)' },
+      { id: 'en-AU-WilliamNeural', lang: 'en-AU', label: '🇦🇺 AU Male (William)' },
+      { id: 'en-AU-NatashaNeural', lang: 'en-AU', label: '🇦🇺 AU Female (Natasha)' },
+      { id: 'en-IN-PrabhatNeural', lang: 'en-IN', label: '🇮🇳 IN Male (Prabhat)' },
+      { id: 'en-IN-NeerjaNeural', lang: 'en-IN', label: '🇮🇳 IN Female (Neerja)' },
+      { id: 'en-SG-WayneNeural', lang: 'en-SG', label: '🇸🇬 SG Male (Wayne)' },
+      { id: 'en-SG-LunaNeural', lang: 'en-SG', label: '🇸🇬 SG Female (Luna)' },
+      { id: 'en-IE-ConnorNeural', lang: 'en-IE', label: '🇮🇪 IE Male (Connor)' },
+      { id: 'en-CA-LiamNeural', lang: 'en-CA', label: '🇨🇦 CA Male (Liam)' },
+      { id: 'en-NZ-MitchellNeural', lang: 'en-NZ', label: '🇳🇿 NZ Male (Mitchell)' }
+    ];
+
+    const AZURE_STAFF_VOICES = [
+      { id: 'en-US-AndrewMultilingualNeural', lang: 'en-US', label: '🇺🇸 US Male (Andrew・おすすめ)' },
+      { id: 'en-US-GuyNeural', lang: 'en-US', label: '🇺🇸 US Male (Guy)' },
+      { id: 'en-GB-RyanNeural', lang: 'en-GB', label: '🇬🇧 UK Male (Ryan)' },
+      { id: 'en-US-AvaMultilingualNeural', lang: 'en-US', label: '🇺🇸 US Female (Ava)' },
+      { id: 'en-GB-SoniaNeural', lang: 'en-GB', label: '🇬🇧 UK Female (Sonia)' }
+    ];
+
     /* =========================================================================
        2. 12 COMPLETELY ANONYMIZED HIGH-IDIOM-DENSITY PRESETS
-          (Standard International 3-Star Hotel Conventions — Zero Local Leaks)
-          * Check-in 3:00 PM / Check-out 11:00 AM / Ext. 9 / Generic Policies
+          (Generic International 3-Star Hotel Conventions — Zero Local Leaks)
        ========================================================================= */
     const DEFAULT_SCENARIOS = [
-      // 1. [PREP]
       {
         id: 'preset_01',
         title: '宿泊税・事前決済の質問対応',
@@ -1060,7 +1224,6 @@
           }
         ]
       },
-      // 2. [LEAP]
       {
         id: 'preset_02',
         title: '深夜の騒音クレーム初動対応',
@@ -1093,7 +1256,6 @@
           }
         ]
       },
-      // 3. [Sandwich]
       {
         id: 'preset_03',
         title: '満室時のレイトチェックアウトお断りと荷物預かり提案',
@@ -1125,7 +1287,6 @@
           }
         ]
       },
-      // 4. [STAR]
       {
         id: 'preset_04',
         title: '紛失物（客室忘れ物）の調査と経過報告',
@@ -1158,7 +1319,6 @@
           }
         ]
       },
-      // 5. [SDS]
       {
         id: 'preset_05',
         title: 'チェックイン時の館内基本案内まとめ',
@@ -1191,7 +1351,6 @@
           }
         ]
       },
-      // 6. [DESC]
       {
         id: 'preset_06',
         title: '客室内での電子タバコ・喫煙ルール違反への毅然とした対応',
@@ -1225,7 +1384,6 @@
           }
         ]
       },
-      // 7. [LAST]
       {
         id: 'preset_07',
         title: '客室清掃時のアメニティ補充漏れへのスピーディーな対応',
@@ -1258,7 +1416,6 @@
           }
         ]
       },
-      // 8. [FAB]
       {
         id: 'preset_08',
         title: '改装済みフロアへのルームチェンジ／連泊延長のメリット提案',
@@ -1289,7 +1446,6 @@
           }
         ]
       },
-      // 9. [5W1H]
       {
         id: 'preset_09',
         title: '空港向け荷物配送・預かりスケジュールの抜け漏れ確認',
@@ -1322,7 +1478,6 @@
           }
         ]
       },
-      // 10. [Multi-Turn: 5W1H -> PREP -> SDS]
       {
         id: 'preset_10',
         title: '【対話3ターン】到着チェックイン一連の流れ（パスポート→宿泊税→館内案内）',
@@ -1402,7 +1557,6 @@
           }
         ]
       },
-      // 11. [Multi-Turn: LEAP -> FAB -> STAR]
       {
         id: 'preset_11',
         title: '【対話3ターン】客室空調トラブルとリカバリー（共感→改装フロア提案→引継ぎ報告）',
@@ -1482,7 +1636,6 @@
           }
         ]
       },
-      // 12. [Multi-Turn: LAST -> Sandwich -> DESC]
       {
         id: 'preset_12',
         title: '【対話3ターン】深夜フロント複合対応（鍵再発行→部外者入室お断り→廊下騒音注意）',
@@ -1566,9 +1719,14 @@
     ];
 
     /* =========================================================================
-       3. STORAGE & STATE MANAGEMENT (Key: fd_framework_trainer_v1)
+       3. STORAGE & STATE MANAGEMENT
+          * Scenarios & Progress: fd_framework_trainer_v1 (100% compatible)
+          * Azure Config:         fd_framework_azure_v1
+          * Gemini Config:        fd_framework_gemini_v1
        ========================================================================= */
     const STORAGE_KEY = 'fd_framework_trainer_v1';
+    const AZURE_KEY = 'fd_framework_azure_v1';
+    const GEMINI_KEY = 'fd_framework_gemini_v1';
 
     const DEFAULT_SETTINGS = {
       hideGuestEn: false,
@@ -1580,11 +1738,27 @@
       mp3_95: ''
     };
 
+    const DEFAULT_AZURE = {
+      engine: 'azure', // 'azure' | 'browser'
+      key: '',
+      region: 'japaneast',
+      guestVoiceMode: 'RANDOM', // 'RANDOM' or specific voice id
+      staffVoice: 'en-US-AndrewMultilingualNeural'
+    };
+
+    const DEFAULT_GEMINI = {
+      key: '',
+      model: 'gemini-2.5-flash',
+      customModel: ''
+    };
+
     const state = {
       tab: 'practice',
       scenarios: [],
       mastery: {},
       settings: { ...DEFAULT_SETTINGS },
+      azure: { ...DEFAULT_AZURE },
+      gemini: { ...DEFAULT_GEMINI },
 
       // Library filters
       libSearch: '',
@@ -1596,6 +1770,8 @@
       activeScenarioId: null,
       activeTurnIdx: 0,
       guestVoiceIdx: 0,
+      guestAzureVoiceIdx: 0,
+      lastPlaybackSource: '', // 'Azure' | 'Cache' | 'TTS' | 'MP3'
       guestSpeed: 1.0,
       guestEnShown: true,
       guestJaShown: false,
@@ -1607,12 +1783,14 @@
       contText: '',
       evaluated: false,
       modelView: 'steps', // 'steps' | 'prose'
-      modelJaShown: false
+      modelJaShown: false,
+      aiFeedback: null,
+      aiLoading: false
     };
 
-    function loadPersisted() {
+    function loadJsonStorage(key) {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(key);
         if (!raw) return null;
         const parsed = JSON.parse(raw);
         return parsed && typeof parsed === 'object' ? parsed : null;
@@ -1633,10 +1811,27 @@
       }
     }
 
+    function saveApiConfigs() {
+      try {
+        localStorage.setItem(AZURE_KEY, JSON.stringify(state.azure));
+        localStorage.setItem(GEMINI_KEY, JSON.stringify(state.gemini));
+        return true;
+      } catch (e) {
+        showToast('API設定の保存に失敗しました', 'error');
+        return false;
+      }
+    }
+
     function esc(str) {
       return String(str || '')
         .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function xmlEsc(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&apos;');
     }
 
     function uid() {
@@ -1697,19 +1892,124 @@
     }
 
     /* =========================================================================
-       4. AUDIO ENGINE (Local Relative MP3 + Web Speech API + Synthesized Chime)
+       4. INDEXEDDB AUDIO CACHE (fd_framework_audio_cache_v1)
+       ========================================================================= */
+    const IDB_NAME = 'fd_framework_audio_cache_v1';
+    const IDB_STORE = 'clips';
+    let idbPromise = null;
+
+    function openAudioDB() {
+      if (idbPromise) return idbPromise;
+      idbPromise = new Promise((resolve, reject) => {
+        if (!('indexedDB' in window)) { reject(new Error('IndexedDB unavailable')); return; }
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) {
+            db.createObjectStore(IDB_STORE, { keyPath: 'id' });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+      return idbPromise;
+    }
+
+    function hashString(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return 'k_' + (h >>> 0).toString(36) + '_' + str.length;
+    }
+
+    async function idbGetClip(cacheKey) {
+      try {
+        const db = await openAudioDB();
+        return await new Promise((resolve) => {
+          const tx = db.transaction(IDB_STORE, 'readonly');
+          const req = tx.objectStore(IDB_STORE).get(cacheKey);
+          req.onsuccess = () => resolve(req.result ? req.result.blob : null);
+          req.onerror = () => resolve(null);
+        });
+      } catch (e) { return null; }
+    }
+
+    async function idbPutClip(cacheKey, blob) {
+      try {
+        const db = await openAudioDB();
+        await new Promise((resolve) => {
+          const tx = db.transaction(IDB_STORE, 'readwrite');
+          tx.objectStore(IDB_STORE).put({ id: cacheKey, blob, size: blob.size || 0, ts: Date.now() });
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        });
+        refreshCacheStatsUI();
+      } catch (e) {}
+    }
+
+    async function idbGetStats() {
+      try {
+        const db = await openAudioDB();
+        return await new Promise((resolve) => {
+          const tx = db.transaction(IDB_STORE, 'readonly');
+          const req = tx.objectStore(IDB_STORE).getAll();
+          req.onsuccess = () => {
+            const rows = req.result || [];
+            const bytes = rows.reduce((sum, r) => sum + (r.size || (r.blob && r.blob.size) || 0), 0);
+            resolve({ count: rows.length, bytes });
+          };
+          req.onerror = () => resolve({ count: 0, bytes: 0 });
+        });
+      } catch (e) { return { count: 0, bytes: 0 }; }
+    }
+
+    async function idbClearAll() {
+      try {
+        const db = await openAudioDB();
+        await new Promise((resolve) => {
+          const tx = db.transaction(IDB_STORE, 'readwrite');
+          tx.objectStore(IDB_STORE).clear();
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        });
+        refreshCacheStatsUI();
+        return true;
+      } catch (e) { return false; }
+    }
+
+    async function refreshCacheStatsUI() {
+      const el = document.getElementById('cache-stats-text');
+      if (!el) return;
+      const { count, bytes } = await idbGetStats();
+      const sizeStr = bytes >= 1024 * 1024
+        ? `${(bytes / (1024 * 1024)).toFixed(2)} MB`
+        : `${Math.round(bytes / 1024)} KB`;
+      el.textContent = `${count}件 (${sizeStr})`;
+    }
+
+    /* =========================================================================
+       5. AUDIO ENGINE (Azure AI Speech + IndexedDB Cache + Local MP3 + Web Speech)
        ========================================================================= */
     const audioEl = new Audio();
     audioEl.preload = 'auto';
+    let activeBlobUrl = null;
     let englishVoices = [];
     let playToken = 0;
     let activeAudioRole = null;
+
+    function revokeBlobUrl() {
+      if (activeBlobUrl) {
+        try { URL.revokeObjectURL(activeBlobUrl); } catch (e) {}
+        activeBlobUrl = null;
+      }
+    }
 
     function loadEnglishVoices() {
       if (!('speechSynthesis' in window)) return;
       const all = window.speechSynthesis.getVoices() || [];
       const en = all.filter(v => /^en[-_]/i.test(v.lang));
-      // Prefer natural en-US / en-GB voices first
       en.sort((a, b) => {
         const score = (v) => {
           let s = 0;
@@ -1746,7 +2046,7 @@
       setTimeout(loadEnglishVoices, 450);
     }
 
-    function getPreferredStaffVoice() {
+    function getPreferredBrowserVoice() {
       if (englishVoices.length === 0) return null;
       if (state.settings.ttsVoiceURI) {
         const found = englishVoices.find(v => v.voiceURI === state.settings.ttsVoiceURI);
@@ -1755,9 +2055,26 @@
       return englishVoices[0];
     }
 
-    function getGuestTTSVoice(idx = 0) {
+    function getGuestBrowserVoice(idx = 0) {
       if (englishVoices.length === 0) return null;
       return englishVoices[idx % englishVoices.length];
+    }
+
+    function isAzureReady() {
+      return state.azure.engine === 'azure' && Boolean((state.azure.key || '').trim());
+    }
+
+    function getActiveGuestAzureVoice() {
+      if (state.azure.guestVoiceMode && state.azure.guestVoiceMode !== 'RANDOM') {
+        const found = AZURE_GUEST_VOICES.find(v => v.id === state.azure.guestVoiceMode);
+        if (found) return found;
+      }
+      return AZURE_GUEST_VOICES[state.guestAzureVoiceIdx % AZURE_GUEST_VOICES.length];
+    }
+
+    function getActiveStaffAzureVoice() {
+      const found = AZURE_STAFF_VOICES.find(v => v.id === state.azure.staffVoice);
+      return found || AZURE_STAFF_VOICES[0];
     }
 
     function updateAudioUI(role, playing) {
@@ -1778,21 +2095,22 @@
       audioEl.onended = null;
       audioEl.onerror = null;
       try { audioEl.pause(); audioEl.currentTime = 0; } catch (e) {}
+      revokeBlobUrl();
       if ('speechSynthesis' in window) {
         try { window.speechSynthesis.cancel(); } catch (e) {}
       }
       updateAudioUI(null, false);
     }
 
-    function speakTTS(text, role = 'staff', rate = 1.0, token = playToken) {
+    function speakBrowserTTS(text, role = 'staff', rate = 1.0, token = playToken) {
       if (!text || !('speechSynthesis' in window)) return;
       try { window.speechSynthesis.cancel(); } catch (e) {}
       const u = new SpeechSynthesisUtterance(text);
       activeAudioRole = role;
-      const v = role === 'guest' ? getGuestTTSVoice(state.guestVoiceIdx) : getPreferredStaffVoice();
+      const v = role === 'guest' ? getGuestBrowserVoice(state.guestVoiceIdx) : getPreferredBrowserVoice();
       if (v) { u.voice = v; u.lang = v.lang; }
       else { u.lang = 'en-US'; }
-      u.rate = Math.max(0.7, Math.min(1.3, Number(rate) || 1.0));
+      u.rate = Math.max(0.75, Math.min(1.25, Number(rate) || 1.0));
       if (role === 'guest' || role === 'staff') updateAudioUI(role, true);
       const done = () => {
         if (token === playToken) {
@@ -1803,6 +2121,101 @@
       u.onend = done;
       u.onerror = done;
       window.speechSynthesis.speak(u);
+    }
+
+    function playBlobAudio(blob, role, token) {
+      return new Promise((resolve, reject) => {
+        if (token !== playToken) { resolve(); return; }
+        revokeBlobUrl();
+        activeBlobUrl = URL.createObjectURL(blob);
+        activeAudioRole = role;
+        if (role === 'guest' || role === 'staff') updateAudioUI(role, true);
+        audioEl.onended = () => {
+          if (token === playToken) { activeAudioRole = null; updateAudioUI(null, false); }
+          revokeBlobUrl();
+          resolve();
+        };
+        audioEl.onerror = (err) => {
+          if (token === playToken) { activeAudioRole = null; updateAudioUI(null, false); }
+          revokeBlobUrl();
+          reject(err);
+        };
+        audioEl.src = activeBlobUrl;
+        audioEl.playbackRate = 1.0; // Speed is baked into SSML prosody
+        const p = audioEl.play();
+        if (p && typeof p.catch === 'function') p.catch(reject);
+      });
+    }
+
+    async function fetchAzureAudioBlob(text, voiceObj, rate, overrideCfg = null) {
+      const cfg = overrideCfg || state.azure;
+      const key = (cfg.key || '').trim();
+      const region = (cfg.region || 'japaneast').trim() || 'japaneast';
+      if (!key) throw new Error('NO_AZURE_KEY');
+
+      const rateNum = Number(rate) || 1.0;
+      const pct = Math.round((rateNum - 1.0) * 100);
+      const rateStr = `${pct >= 0 ? '+' : ''}${pct}%`;
+      const lang = voiceObj.lang || 'en-US';
+      const ssml = `<speak version='1.0' xml:lang='${lang}'><voice name='${voiceObj.id}'><prosody rate='${rateStr}'>${xmlEsc(text)}</prosody></voice></speak>`;
+
+      const url = `https://${encodeURIComponent(region)}.tts.speech.microsoft.com/cognitiveservices/v1`;
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: {
+          'Ocp-Apim-Subscription-Key': key,
+          'Content-Type': 'application/ssml+xml',
+          'X-Microsoft-OutputFormat': 'audio-24khz-48kbitrate-mono-mp3'
+        },
+        body: ssml
+      });
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
+      }
+      return await res.blob();
+    }
+
+    async function speakWithAzureOrFallback(text, voiceObj, role = 'staff', rate = 1.0) {
+      if (!text) return;
+      stopAllAudio();
+      const myToken = playToken;
+
+      if (!isAzureReady()) {
+        state.lastPlaybackSource = 'Browser TTS';
+        if (role === 'guest') updateGuestVoiceBadge();
+        speakBrowserTTS(text, role, rate, myToken);
+        return;
+      }
+
+      const normRate = Number(rate || 1.0).toFixed(2);
+      const cacheKey = hashString(`${voiceObj.id}|${normRate}|${text}`);
+
+      try {
+        let blob = await idbGetClip(cacheKey);
+        if (myToken !== playToken) return;
+
+        if (blob) {
+          state.lastPlaybackSource = 'Azure Cache';
+          if (role === 'guest') updateGuestVoiceBadge();
+          await playBlobAudio(blob, role, myToken);
+          return;
+        }
+
+        if (role === 'guest' || role === 'staff') updateAudioUI(role, true);
+        blob = await fetchAzureAudioBlob(text, voiceObj, rate);
+        if (myToken !== playToken) return;
+
+        await idbPutClip(cacheKey, blob);
+        state.lastPlaybackSource = 'Azure';
+        if (role === 'guest') updateGuestVoiceBadge();
+        await playBlobAudio(blob, role, myToken);
+      } catch (err) {
+        if (myToken !== playToken) return;
+        state.lastPlaybackSource = 'Browser TTS';
+        if (role === 'guest') updateGuestVoiceBadge();
+        showToast(`Azure音声失敗 (${err.message || '通信エラー'}) → 標準TTSで再生`, 'warn');
+        speakBrowserTTS(text, role, rate, myToken);
+      }
     }
 
     function playMp3OrFallback(mp3Url, fallbackFn, role = 'guest', rate = 1.0) {
@@ -1827,7 +2240,7 @@
       audioEl.onerror = onFail;
       try {
         audioEl.src = mp3Url;
-        audioEl.playbackRate = Math.max(0.7, Math.min(1.3, Number(rate) || 1.0));
+        audioEl.playbackRate = Math.max(0.75, Math.min(1.25, Number(rate) || 1.0));
         const p = audioEl.play();
         if (p && typeof p.catch === 'function') p.catch(onFail);
       } catch (e) { onFail(); }
@@ -1870,7 +2283,7 @@
     }
 
     /* =========================================================================
-       5. SPEECH-TO-TEXT (Web Speech API Dictation)
+       6. SPEECH-TO-TEXT (Web Speech API Dictation)
        ========================================================================= */
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition || null;
     let rec = null;
@@ -1947,7 +2360,7 @@
     }
 
     /* =========================================================================
-       6. FLEXIBLE IDIOM MATCHING, SCORING & CLEAN PROSE HIGHLIGHTING
+       7. FLEXIBLE IDIOM MATCHING, SCORING & CLEAN PROSE HIGHLIGHTING
        ========================================================================= */
     const IRREGULAR_GROUPS = [
       ['take', 'takes', 'taking', 'took', 'taken'],
@@ -2081,7 +2494,151 @@
     }
 
     /* =========================================================================
-       7. TRAINING SCREEN LOGIC & RENDERING
+       8. IN-APP AI CORRECTION (Gemini API)
+       ========================================================================= */
+    function getActiveGeminiModel() {
+      if (state.gemini.model === 'custom') {
+        return (state.gemini.customModel || '').trim() || 'gemini-2.5-flash';
+      }
+      return state.gemini.model || 'gemini-2.5-flash';
+    }
+
+    async function callGeminiCorrection() {
+      const apiKey = (state.gemini.key || '').trim();
+      const box = document.getElementById('p-ai-feedback-box');
+
+      if (!apiKey) {
+        box.classList.remove('hidden');
+        box.innerHTML = `
+          <div style="font-size:13px;font-weight:800;color:var(--amber-light);">🔑 Gemini APIキーが未設定です</div>
+          <div style="font-size:12.5px;color:var(--text-sub);line-height:1.55;">
+            「⚙️ 設定」タブで Google AI Studio の無料APIキーを保存すると、この画面で即座にAI添削＆仕上げ例の音声再生が使えます。キーなしで使う場合は上の「📋 AI添削プロンプトコピー」をご利用ください。
+          </div>
+          <button type="button" id="btn-goto-settings-gemini" class="btn btn-violet-soft btn-xs" style="align-self:flex-start;">⚙️ 設定タブを開く</button>
+        `;
+        const goBtn = document.getElementById('btn-goto-settings-gemini');
+        if (goBtn) goBtn.addEventListener('click', () => switchTab('settings'));
+        return;
+      }
+
+      const sc = getActiveScenario();
+      const turn = getActiveTurn();
+      const ans = getCombinedUserAnswer();
+      if (!turn || !ans) {
+        showToast('先に回答を入力してください', 'warn');
+        return;
+      }
+
+      state.aiLoading = true;
+      const runBtn = document.getElementById('btn-run-gemini');
+      runBtn.disabled = true;
+      runBtn.textContent = '⏳ AIが添削中...';
+      box.classList.remove('hidden');
+      box.innerHTML = '<div style="font-size:13px;color:var(--violet);font-weight:700;">✨ 3つ星ホテルフロント基準で添削しています...</div>';
+
+      const model = getActiveGeminiModel();
+      const prompt = `あなたは国際3つ星ホテルのネイティブ英語フロントトレーナーです。以下のフロントスタッフの英語回答を添削し、必ず指定のJSON形式のみで出力してください。
+
+【シナリオ】${sc.title}
+【ゲスト発言】${turn.g}
+【選んだ型】${state.selectedFw || '未選択'}（推奨: ${turn.bestFw || '自由'}）
+【ユーザーの回答】${ans}
+【参考お手本】${getTurnModelProse(turn)}
+
+出力JSONスキーマ:
+{
+  "good": ["良かった点（型・イディオム・トーン）を日本語で2〜3項目"],
+  "improvements": [
+    {"before": "元の英語表現", "after": "より自然な英語表現", "reason": "簡潔な日本語理由"}
+  ],
+  "polished": "ユーザーの回答をベースに3つ星ホテルのネイティブ基準へ微調整した自然な英語1パラグラフ"
+}
+※ improvementsは最大3点。JSON以外のテキストは出力しないこと。`;
+
+      try {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: {
+              temperature: 0.35,
+              responseMimeType: 'application/json'
+            }
+          })
+        });
+        if (!res.ok) {
+          const errData = await res.json().catch(() => ({}));
+          throw new Error(errData.error?.message || `HTTP ${res.status}`);
+        }
+        const data = await res.json();
+        const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        const cleaned = rawText.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
+        let parsed;
+        try {
+          parsed = JSON.parse(cleaned);
+        } catch (e) {
+          parsed = { good: [rawText], improvements: [], polished: '' };
+        }
+        state.aiFeedback = parsed;
+        renderAiFeedbackBox();
+        showToast('✨ AI添削が完了しました！', 'success');
+      } catch (err) {
+        box.innerHTML = `<div style="font-size:12.5px;color:var(--rose-light);font-weight:700;">❌ AI添削エラー: ${esc(err.message)}</div>`;
+        showToast(`AI添削に失敗しました: ${err.message}`, 'error');
+      } finally {
+        state.aiLoading = false;
+        runBtn.disabled = false;
+        runBtn.textContent = '✨ アプリ内で即AI添削';
+      }
+    }
+
+    function renderAiFeedbackBox() {
+      const box = document.getElementById('p-ai-feedback-box');
+      const fb = state.aiFeedback;
+      if (!fb) {
+        box.classList.add('hidden');
+        return;
+      }
+      box.classList.remove('hidden');
+      const goodHtml = (fb.good || []).map(g => `<li>${esc(g)}</li>`).join('');
+      const impHtml = (fb.improvements || []).map(item => `
+        <li>
+          <span style="color:var(--rose-light);text-decoration:line-through;">${esc(item.before)}</span>
+          → <strong style="color:var(--emerald-light);">${esc(item.after)}</strong>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">${esc(item.reason)}</div>
+        </li>
+      `).join('');
+
+      box.innerHTML = `
+        <div class="row-between">
+          <span class="badge badge-violet">✨ AI添削フィードバック</span>
+        </div>
+        ${goodHtml ? `<div><div class="ai-fb-section-title">👍 良かった点</div><ul class="ai-fb-list">${goodHtml}</ul></div>` : ''}
+        ${impHtml ? `<div><div class="ai-fb-section-title">🔧 ブラッシュアップポイント</div><ul class="ai-fb-list">${impHtml}</ul></div>` : ''}
+        ${fb.polished ? `
+          <div class="ai-fb-polished-box stack" style="gap:8px;">
+            <div class="row-between">
+              <span style="font-size:12px;font-weight:800;color:var(--emerald-light);">🌟 あなたの回答ベースの仕上げ例</span>
+              <button type="button" id="btn-play-ai-polished" class="btn btn-emerald-soft btn-xs">🔊 音声再生</button>
+            </div>
+            <p class="staff-prose" style="font-size:15px;">${esc(fb.polished)}</p>
+          </div>
+        ` : ''}
+      `;
+
+      const playBtn = document.getElementById('btn-play-ai-polished');
+      if (playBtn && fb.polished) {
+        playBtn.addEventListener('click', () => {
+          stopSTT();
+          speakWithAzureOrFallback(fb.polished, getActiveStaffAzureVoice(), 'polished', Number(state.settings.ttsRate) || 1.0);
+        });
+      }
+    }
+
+    /* =========================================================================
+       9. TRAINING SCREEN LOGIC & RENDERING
        ========================================================================= */
     function getActiveScenario() {
       return state.scenarios.find(s => s.id === state.activeScenarioId) || state.scenarios[0] || null;
@@ -2105,6 +2662,30 @@
       return `<span class="badge" style="background:${fw.bg};border:1px solid ${fw.bd};color:${fw.color};">${esc(textOverride || fw.name)}</span>`;
     }
 
+    function updateGuestVoiceBadge() {
+      const turn = getActiveTurn();
+      const voiceLabel = document.getElementById('p-voice-label');
+      if (!turn || !voiceLabel) return;
+      const mp3List = parsePipeList(turn.gAudio);
+      if (mp3List.length > 0) {
+        voiceLabel.textContent = `🎵 MP3 #${(state.guestVoiceIdx % mp3List.length) + 1}/${mp3List.length}`;
+        voiceLabel.className = 'badge badge-amber';
+      } else if (isAzureReady()) {
+        const v = getActiveGuestAzureVoice();
+        const srcTag = state.lastPlaybackSource === 'Azure Cache' ? ' ⚡Cache' : '';
+        voiceLabel.textContent = `${v.label}${srcTag}`;
+        voiceLabel.className = 'badge badge-sky';
+      } else if (englishVoices.length > 0) {
+        const v = getGuestBrowserVoice(state.guestVoiceIdx);
+        const shortName = v ? v.name.split(' ').slice(0, 2).join(' ') : 'Browser';
+        voiceLabel.textContent = `🔊 ${shortName}`;
+        voiceLabel.className = 'badge badge-slate';
+      } else {
+        voiceLabel.textContent = '🔊 Browser TTS';
+        voiceLabel.className = 'badge badge-slate';
+      }
+    }
+
     function loadScenarioTurn(scenarioId, turnIdx = 0) {
       stopAllAudio();
       stopSTT();
@@ -2116,6 +2697,10 @@
       const turn = sc.turns[state.activeTurnIdx];
       const mp3List = parsePipeList(turn.gAudio);
       state.guestVoiceIdx = mp3List.length > 0 ? Math.floor(Math.random() * mp3List.length) : 0;
+      if (state.azure.guestVoiceMode === 'RANDOM') {
+        state.guestAzureVoiceIdx = Math.floor(Math.random() * AZURE_GUEST_VOICES.length);
+      }
+      state.lastPlaybackSource = '';
 
       state.guestSpeed = Number(state.settings.ttsRate) || 1.0;
       state.guestEnShown = !state.settings.hideGuestEn;
@@ -2128,6 +2713,7 @@
       state.evaluated = false;
       state.modelView = 'steps';
       state.modelJaShown = false;
+      state.aiFeedback = null;
 
       renderPracticeScreen();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2166,11 +2752,15 @@
       if (activeAudioRole === 'guest') { stopAllAudio(); return; }
       stopSTT();
       const mp3List = parsePipeList(turn.gAudio);
-      const url = mp3List.length > 0 ? mp3List[state.guestVoiceIdx % mp3List.length] : '';
-      playMp3OrFallback(url, (tok) => {
-        if (url) showToast('MP3読込不可のため英語TTSで再生します', 'info');
-        speakTTS(turn.g, 'guest', state.guestSpeed, tok);
-      }, 'guest', state.guestSpeed);
+      if (mp3List.length > 0) {
+        const url = mp3List[state.guestVoiceIdx % mp3List.length];
+        playMp3OrFallback(url, () => {
+          showToast('MP3読込不可のため音声合成で再生します', 'info');
+          speakWithAzureOrFallback(turn.g, getActiveGuestAzureVoice(), 'guest', state.guestSpeed);
+        }, 'guest', state.guestSpeed);
+      } else {
+        speakWithAzureOrFallback(turn.g, getActiveGuestAzureVoice(), 'guest', state.guestSpeed);
+      }
     }
 
     function playStaffAudio() {
@@ -2179,11 +2769,15 @@
       if (activeAudioRole === 'staff') { stopAllAudio(); return; }
       stopSTT();
       const mp3List = parsePipeList(turn.sAudio);
-      const url = mp3List.length > 0 ? mp3List[0] : '';
       const fullText = getTurnModelProse(turn);
-      playMp3OrFallback(url, (tok) => {
-        speakTTS(fullText, 'staff', Number(state.settings.ttsRate) || 1.0, tok);
-      }, 'staff', Number(state.settings.ttsRate) || 1.0);
+      const rate = Number(state.settings.ttsRate) || 1.0;
+      if (mp3List.length > 0) {
+        playMp3OrFallback(mp3List[0], () => {
+          speakWithAzureOrFallback(fullText, getActiveStaffAzureVoice(), 'staff', rate);
+        }, 'staff', rate);
+      } else {
+        speakWithAzureOrFallback(fullText, getActiveStaffAzureVoice(), 'staff', rate);
+      }
     }
 
     function selectFramework(fwId) {
@@ -2217,7 +2811,6 @@
       const turn = getActiveTurn();
       if (!sc || !turn) return;
 
-      // Scenario Header
       document.getElementById('p-mode-badge').textContent = sc.turns.length > 1
         ? `複数ターン Turn ${state.activeTurnIdx + 1}/${sc.turns.length}`
         : '1問1答';
@@ -2226,18 +2819,7 @@
       document.getElementById('p-topic-tags').innerHTML = (sc.tags || []).map(t => `<span class="badge badge-slate">${esc(t)}</span>`).join('');
       document.getElementById('p-fw-filter').value = state.practiceFilter;
 
-      // Step 1: Guest Prompt
-      const mp3List = parsePipeList(turn.gAudio);
-      const voiceLabel = document.getElementById('p-voice-label');
-      if (mp3List.length > 0) {
-        voiceLabel.textContent = `🎵 MP3 #${(state.guestVoiceIdx % mp3List.length) + 1}/${mp3List.length}`;
-      } else if (englishVoices.length > 0) {
-        const v = getGuestTTSVoice(state.guestVoiceIdx);
-        const shortName = v ? v.name.split(' ').slice(0, 2).join(' ') : 'English';
-        voiceLabel.textContent = `🔊 ${shortName} (${(state.guestVoiceIdx % englishVoices.length) + 1})`;
-      } else {
-        voiceLabel.textContent = '🔊 TTS';
-      }
+      updateGuestVoiceBadge();
 
       document.querySelectorAll('.speed-btn').forEach(btn => {
         const sp = parseFloat(btn.dataset.speed);
@@ -2254,7 +2836,7 @@
       gJa.classList.toggle('hidden', !state.guestJaShown || !turn.gJa);
       document.getElementById('btn-toggle-guest-ja').textContent = state.guestJaShown ? '🇯🇵 日本語訳を隠す' : '🇯🇵 日本語訳を表示';
 
-      // Step 2: 3x3 Framework Selection Grid
+      // Step 2: 3x3 Framework Grid
       const grid = document.getElementById('p-fw-grid');
       grid.innerHTML = '';
       FW_ORDER.forEach(fwId => {
@@ -2284,7 +2866,6 @@
         fwStatus.className = 'badge badge-slate';
         fwFb.classList.add('hidden');
       } else if (!turn.bestFw) {
-        // Legacy scenario without BEST_FW -> flexible framework mode
         fwStatus.textContent = `自由練習 (${state.selectedFw})`;
         fwStatus.className = 'badge badge-amber';
         fwFb.className = 'fw-feedback-box flex';
@@ -2336,7 +2917,6 @@
         if (sw) sw.addEventListener('click', () => selectFramework(turn.bestFw));
       }
 
-      // Step 3: Compose Area
       const composeCard = document.getElementById('p-compose-card');
       if (state.selectedFw) {
         composeCard.classList.remove('hidden');
@@ -2346,7 +2926,6 @@
         composeCard.classList.add('hidden');
       }
 
-      // Step 4: Model Answer & Feedback
       const resCard = document.getElementById('p-result-card');
       if (state.evaluated && state.selectedFw) {
         resCard.classList.remove('hidden');
@@ -2389,9 +2968,7 @@
         `;
         chip.addEventListener('click', () => {
           stopSTT();
-          stopAllAudio();
-          // Speak ONLY the English idiom via TTS
-          speakTTS(item.en, 'idiom', Math.max(0.8, (Number(state.settings.ttsRate) || 1.0) - 0.05), playToken);
+          speakWithAzureOrFallback(item.en, getActiveStaffAzureVoice(), 'idiom', Math.max(0.85, (Number(state.settings.ttsRate) || 1.0) - 0.05));
         });
         grid.appendChild(chip);
       });
@@ -2473,6 +3050,7 @@
         return;
       }
       state.evaluated = true;
+      state.aiFeedback = null;
       renderPracticeScreen();
       const sc = computeScore();
       playAchievementAudio(sc.total);
@@ -2495,7 +3073,8 @@
 
       document.getElementById('p-user-answer-view').innerHTML = highlightIdiomsInProse(ans, idioms, 'user-hit-idiom');
 
-      // Display Toggle: Step Blocks vs Flowing Paragraph
+      renderAiFeedbackBox();
+
       document.getElementById('btn-model-steps').classList.toggle('active', state.modelView === 'steps');
       document.getElementById('btn-model-prose').classList.toggle('active', state.modelView === 'prose');
       document.getElementById('model-steps-wrap').classList.toggle('hidden', state.modelView !== 'steps');
@@ -2558,12 +3137,12 @@ ${modelProse}
 3. 日常でよく使われる自然な句動詞・イディオムを活かした改善版（1パターン）`;
 
       copyText(prompt).then(ok => {
-        showToast(ok ? '🤖 AI添削プロンプトをコピーしました！' : 'コピーに失敗しました', ok ? 'success' : 'error');
+        showToast(ok ? '📋 AI添削プロンプトをコピーしました！' : 'コピーに失敗しました', ok ? 'success' : 'error');
       });
     }
 
     /* =========================================================================
-       8. CHEAT SHEET MODAL (📖 型の早見表)
+       10. CHEAT SHEET MODAL (📖 型の早見表)
        ========================================================================= */
     function renderCheatsheet() {
       const body = document.getElementById('cheatsheet-body');
@@ -2600,8 +3179,7 @@ ${modelProse}
         `;
         card.querySelectorAll('[data-speak]').forEach(btn => {
           btn.addEventListener('click', () => {
-            stopAllAudio();
-            speakTTS(btn.dataset.speak, 'idiom', Number(state.settings.ttsRate) || 1.0, playToken);
+            speakWithAzureOrFallback(btn.dataset.speak, getActiveStaffAzureVoice(), 'starter', Number(state.settings.ttsRate) || 1.0);
           });
         });
         body.appendChild(card);
@@ -2617,7 +3195,7 @@ ${modelProse}
     }
 
     /* =========================================================================
-       9. LIBRARY TAB (📚 シナリオ)
+       11. LIBRARY TAB (📚 シナリオ)
        ========================================================================= */
     function renderLibraryTab() {
       const total = state.scenarios.length;
@@ -2740,7 +3318,7 @@ ${modelProse}
     }
 
     /* =========================================================================
-       10. IMPORT / EXPORT (=== Format + 100% Legacy Backward Compatibility)
+       12. IMPORT / EXPORT (=== Format + 100% Legacy Backward Compatibility)
        ========================================================================= */
     function resolveFrameworkKey(raw) {
       const clean = String(raw || '').trim().toLowerCase();
@@ -2755,7 +3333,6 @@ ${modelProse}
     }
 
     function parseStepsLine(val) {
-      // Supports "Label::English || Label::English"
       return String(val || '').split('||').map(chunk => chunk.trim()).filter(Boolean).map(chunk => {
         const idx = chunk.indexOf('::');
         if (idx !== -1) {
@@ -2809,7 +3386,6 @@ ${modelProse}
             else if (k === 'S_AUDIO') cur.sAudio = v;
             else if (k === 'STEPS') cur.steps = parseStepsLine(v);
             else if (k === 'S_PARTS') {
-              // Extra compatibility for pipe-delimited step format
               cur.steps = parsePipeList(v).map(item => {
                 const col = item.match(/^([A-Za-z0-9\[\]\s\/]+?)\s*:\s*(.+)$/);
                 return col ? { label: col[1].trim(), text: col[2].trim() } : { label: 'Step', text: item };
@@ -2919,10 +3495,65 @@ STEPS: [P] Point::Step 1 English || [R] Reason::Step 2 English || [E] Detail::St
     }
 
     /* =========================================================================
-       11. SETTINGS, NAVIGATION & EVENT BINDING
+       13. SETTINGS, NAVIGATION & EVENT BINDING
        ========================================================================= */
+    function populateAzureSelects() {
+      const gSel = document.getElementById('set-azure-guest-voice');
+      gSel.innerHTML = '<option value="RANDOM">🎲 ランダム多国籍アクセント（おすすめ）</option>';
+      AZURE_GUEST_VOICES.forEach(v => {
+        const opt = document.createElement('option');
+        opt.value = v.id;
+        opt.textContent = v.label;
+        gSel.appendChild(opt);
+      });
+
+      const sSel = document.getElementById('set-azure-staff-voice');
+      sSel.innerHTML = '';
+      AZURE_STAFF_VOICES.forEach(v => {
+        const opt = document.createElement('option');
+        opt.value = v.id;
+        opt.textContent = v.label;
+        sSel.appendChild(opt);
+      });
+    }
+
     function syncSettingsUI() {
       const s = state.settings;
+      const a = state.azure;
+      const g = state.gemini;
+
+      document.getElementById('set-azure-engine').value = a.engine || 'azure';
+      document.getElementById('set-azure-key').value = a.key || '';
+      document.getElementById('set-azure-region').value = a.region || 'japaneast';
+      document.getElementById('set-azure-guest-voice').value = a.guestVoiceMode || 'RANDOM';
+      document.getElementById('set-azure-staff-voice').value = a.staffVoice || 'en-US-AndrewMultilingualNeural';
+
+      const azBadge = document.getElementById('azure-status-badge');
+      if (isAzureReady()) {
+        azBadge.textContent = '✅ 有効';
+        azBadge.className = 'badge badge-emerald';
+      } else if (a.engine === 'browser') {
+        azBadge.textContent = '標準TTS';
+        azBadge.className = 'badge badge-slate';
+      } else {
+        azBadge.textContent = '未設定';
+        azBadge.className = 'badge badge-amber';
+      }
+
+      document.getElementById('set-gemini-key').value = g.key || '';
+      document.getElementById('set-gemini-model').value = g.model || 'gemini-2.5-flash';
+      document.getElementById('set-gemini-custom-model').value = g.customModel || '';
+      document.getElementById('gemini-custom-model-wrap').classList.toggle('hidden', (g.model || 'gemini-2.5-flash') !== 'custom');
+
+      const gmBadge = document.getElementById('gemini-status-badge');
+      if ((g.key || '').trim()) {
+        gmBadge.textContent = '✅ 有効';
+        gmBadge.className = 'badge badge-emerald';
+      } else {
+        gmBadge.textContent = '未設定';
+        gmBadge.className = 'badge badge-slate';
+      }
+
       document.getElementById('set-hide-guest-en').checked = !!s.hideGuestEn;
       document.getElementById('set-hide-guest-ja').checked = !!s.hideGuestJa;
       document.getElementById('set-show-idiom-hints').checked = s.showIdiomHints !== false;
@@ -2931,6 +3562,33 @@ STEPS: [P] Point::Step 1 English || [R] Reason::Step 2 English || [E] Detail::St
       populateVoiceSelect();
       document.getElementById('set-mp3-80').value = s.mp3_80 || '';
       document.getElementById('set-mp3-95').value = s.mp3_95 || '';
+
+      refreshCacheStatsUI();
+    }
+
+    function readSettingsFormIntoState() {
+      state.azure = {
+        engine: document.getElementById('set-azure-engine').value || 'azure',
+        key: document.getElementById('set-azure-key').value.trim(),
+        region: document.getElementById('set-azure-region').value.trim() || 'japaneast',
+        guestVoiceMode: document.getElementById('set-azure-guest-voice').value || 'RANDOM',
+        staffVoice: document.getElementById('set-azure-staff-voice').value || 'en-US-AndrewMultilingualNeural'
+      };
+      state.gemini = {
+        key: document.getElementById('set-gemini-key').value.trim(),
+        model: document.getElementById('set-gemini-model').value || 'gemini-2.5-flash',
+        customModel: document.getElementById('set-gemini-custom-model').value.trim()
+      };
+      state.settings = {
+        hideGuestEn: document.getElementById('set-hide-guest-en').checked,
+        hideGuestJa: document.getElementById('set-hide-guest-ja').checked,
+        showIdiomHints: document.getElementById('set-show-idiom-hints').checked,
+        ttsRate: parseFloat(document.getElementById('set-tts-rate').value) || 1.0,
+        ttsVoiceURI: document.getElementById('set-tts-voice').value || '',
+        mp3_80: document.getElementById('set-mp3-80').value.trim(),
+        mp3_95: document.getElementById('set-mp3-95').value.trim()
+      };
+      state.guestSpeed = state.settings.ttsRate;
     }
 
     function switchTab(tab) {
@@ -2948,23 +3606,26 @@ STEPS: [P] Point::Step 1 English || [R] Reason::Step 2 English || [E] Detail::St
     }
 
     function bindEvents() {
-      // Bottom 4-Tab Nav
       ['library', 'practice', 'import', 'settings'].forEach(t => {
         document.getElementById(`nav-${t}`).addEventListener('click', () => switchTab(t));
       });
 
-      // Cheat Sheet Modal
       document.getElementById('btn-open-cheatsheet').addEventListener('click', openCheatsheet);
       document.getElementById('btn-close-cheatsheet').addEventListener('click', closeCheatsheet);
       document.getElementById('cheatsheet-modal').addEventListener('click', (e) => {
         if (e.target.id === 'cheatsheet-modal') closeCheatsheet();
       });
 
-      // Confirm Modal
       document.getElementById('confirm-cancel').addEventListener('click', closeConfirm);
       document.getElementById('confirm-ok').addEventListener('click', () => {
         if (typeof confirmCb === 'function') confirmCb();
         closeConfirm();
+      });
+
+      // Library Random Launch
+      document.getElementById('btn-lib-random').addEventListener('click', () => {
+        pickRandomScenario(false);
+        switchTab('practice');
       });
 
       // Practice Tab Controls
@@ -2984,14 +3645,25 @@ STEPS: [P] Point::Step 1 English || [R] Reason::Step 2 English || [E] Detail::St
         if (mp3s.length > 1) {
           state.guestVoiceIdx = (state.guestVoiceIdx + 1) % mp3s.length;
           showToast(`🎵 MP3音声 #${state.guestVoiceIdx + 1} に切り替えました`, 'info');
+        } else if (isAzureReady()) {
+          if (state.azure.guestVoiceMode !== 'RANDOM') {
+            state.azure.guestVoiceMode = 'RANDOM';
+            saveApiConfigs();
+          }
+          let nextIdx = Math.floor(Math.random() * AZURE_GUEST_VOICES.length);
+          if (nextIdx === state.guestAzureVoiceIdx) nextIdx = (nextIdx + 1) % AZURE_GUEST_VOICES.length;
+          state.guestAzureVoiceIdx = nextIdx;
+          state.lastPlaybackSource = '';
+          const v = getActiveGuestAzureVoice();
+          showToast(`🎲 ゲスト音声切替: ${v.label}`, 'info');
         } else if (englishVoices.length > 1) {
           state.guestVoiceIdx = (state.guestVoiceIdx + 1) % englishVoices.length;
-          const v = getGuestTTSVoice(state.guestVoiceIdx);
+          const v = getGuestBrowserVoice(state.guestVoiceIdx);
           showToast(`🔊 英語ボイス切替: ${v ? v.name : '次'}`, 'info');
         } else {
           showToast('切替可能な別ボイスが見つかりません', 'info');
         }
-        renderPracticeScreen();
+        updateGuestVoiceBadge();
       });
 
       document.querySelectorAll('.speed-btn').forEach(btn => {
@@ -3025,6 +3697,7 @@ STEPS: [P] Point::Step 1 English || [R] Reason::Step 2 English || [E] Detail::St
       document.getElementById('btn-cont-mic').addEventListener('click', (e) => toggleSTT('cont', e.currentTarget));
 
       document.getElementById('btn-evaluate').addEventListener('click', evaluateAnswer);
+      document.getElementById('btn-run-gemini').addEventListener('click', callGeminiCorrection);
       document.getElementById('btn-copy-ai-compose').addEventListener('click', copyAiReviewPrompt);
       document.getElementById('btn-copy-ai-result').addEventListener('click', copyAiReviewPrompt);
       document.getElementById('btn-clear-compose').addEventListener('click', () => {
@@ -3032,6 +3705,7 @@ STEPS: [P] Point::Step 1 English || [R] Reason::Step 2 English || [E] Detail::St
         state.slotTexts = {};
         state.contText = '';
         state.evaluated = false;
+        state.aiFeedback = null;
         renderPracticeScreen();
         showToast('入力をクリアしました', 'info');
       });
@@ -3063,7 +3737,7 @@ STEPS: [P] Point::Step 1 English || [R] Reason::Step 2 English || [E] Detail::St
         loadScenarioTurn(state.activeScenarioId, state.activeTurnIdx + 1);
       });
 
-      // Library Tab
+      // Library Search
       document.getElementById('lib-search').addEventListener('input', (e) => {
         state.libSearch = e.target.value;
         renderLibraryTab();
@@ -3139,34 +3813,109 @@ STEPS: [P] Point::Step 1 English || [R] Reason::Step 2 English || [E] Detail::St
         }, '初期化する');
       });
 
-      // Settings Tab
+      // Settings Tab Controls
+      document.getElementById('btn-toggle-azure-key').addEventListener('click', () => {
+        const inp = document.getElementById('set-azure-key');
+        inp.type = inp.type === 'password' ? 'text' : 'password';
+      });
+      document.getElementById('btn-toggle-gemini-key').addEventListener('click', () => {
+        const inp = document.getElementById('set-gemini-key');
+        inp.type = inp.type === 'password' ? 'text' : 'password';
+      });
+      document.getElementById('set-gemini-model').addEventListener('change', (e) => {
+        document.getElementById('gemini-custom-model-wrap').classList.toggle('hidden', e.target.value !== 'custom');
+      });
       document.getElementById('set-tts-rate').addEventListener('input', (e) => {
         document.getElementById('set-tts-rate-val').textContent = `${Number(e.target.value).toFixed(2)}x`;
       });
+
+      document.getElementById('btn-test-azure').addEventListener('click', async () => {
+        const key = document.getElementById('set-azure-key').value.trim();
+        const region = document.getElementById('set-azure-region').value.trim() || 'japaneast';
+        const staffId = document.getElementById('set-azure-staff-voice').value || 'en-US-AndrewMultilingualNeural';
+        const rate = parseFloat(document.getElementById('set-tts-rate').value) || 1.0;
+        if (!key) {
+          showToast('先にAzure Speech Keyを入力してください', 'warn');
+          return;
+        }
+        const voiceObj = AZURE_STAFF_VOICES.find(v => v.id === staffId) || AZURE_STAFF_VOICES[0];
+        const btn = document.getElementById('btn-test-azure');
+        btn.disabled = true;
+        btn.textContent = '⏳ Azure接続テスト中...';
+        try {
+          stopAllAudio();
+          const myToken = playToken;
+          const blob = await fetchAzureAudioBlob('Welcome in! Your Azure voice connection is all set.', voiceObj, rate, { key, region });
+          await playBlobAudio(blob, 'test', myToken);
+          showToast('✅ Azure AI Speech 接続成功！', 'success');
+        } catch (err) {
+          showToast(`❌ Azure接続失敗: ${err.message}`, 'error');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = '🔊 Azure接続テスト';
+        }
+      });
+
+      document.getElementById('btn-clear-cache').addEventListener('click', () => {
+        openConfirm('音声キャッシュを全消去しますか？', '端末内に保存されたAzure音声キャッシュをすべて削除します。', async () => {
+          const ok = await idbClearAll();
+          showToast(ok ? '🗑️ 音声キャッシュを全消去しました' : '消去に失敗しました', ok ? 'info' : 'error');
+        }, '全消去する');
+      });
+
+      document.getElementById('btn-test-gemini').addEventListener('click', async () => {
+        const key = document.getElementById('set-gemini-key').value.trim();
+        const modelSel = document.getElementById('set-gemini-model').value;
+        const model = modelSel === 'custom'
+          ? (document.getElementById('set-gemini-custom-model').value.trim() || 'gemini-2.5-flash')
+          : modelSel;
+        if (!key) {
+          showToast('先にGemini API Keyを入力してください', 'warn');
+          return;
+        }
+        const btn = document.getElementById('btn-test-gemini');
+        btn.disabled = true;
+        btn.textContent = '⏳ Gemini接続テスト中...';
+        try {
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ contents: [{ parts: [{ text: 'Reply with OK only.' }] }] })
+          });
+          if (!res.ok) {
+            const errData = await res.json().catch(() => ({}));
+            throw new Error(errData.error?.message || `HTTP ${res.status}`);
+          }
+          showToast(`✅ Gemini (${model}) 接続成功！`, 'success');
+        } catch (err) {
+          showToast(`❌ Gemini接続失敗: ${err.message}`, 'error');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = '🧪 Gemini接続テスト';
+        }
+      });
+
       document.getElementById('btn-test-80').addEventListener('click', () => {
         playAchievementAudio(85, document.getElementById('set-mp3-80').value.trim());
       });
       document.getElementById('btn-test-95').addEventListener('click', () => {
         playAchievementAudio(98, document.getElementById('set-mp3-95').value.trim());
       });
+
       document.getElementById('btn-save-settings').addEventListener('click', () => {
-        state.settings = {
-          hideGuestEn: document.getElementById('set-hide-guest-en').checked,
-          hideGuestJa: document.getElementById('set-hide-guest-ja').checked,
-          showIdiomHints: document.getElementById('set-show-idiom-hints').checked,
-          ttsRate: parseFloat(document.getElementById('set-tts-rate').value) || 1.0,
-          ttsVoiceURI: document.getElementById('set-tts-voice').value || '',
-          mp3_80: document.getElementById('set-mp3-80').value.trim(),
-          mp3_95: document.getElementById('set-mp3-95').value.trim()
-        };
-        state.guestSpeed = state.settings.ttsRate;
+        readSettingsFormIntoState();
         savePersisted();
-        showToast('設定を保存しました！', 'success');
+        saveApiConfigs();
+        syncSettingsUI();
+        showToast('✅ すべての設定を保存しました！', 'success');
       });
     }
 
     function init() {
-      const saved = loadPersisted();
+      populateAzureSelects();
+
+      const saved = loadJsonStorage(STORAGE_KEY);
       if (saved && Array.isArray(saved.scenarios) && saved.scenarios.length > 0) {
         state.scenarios = saved.scenarios;
         state.mastery = saved.mastery && typeof saved.mastery === 'object' ? saved.mastery : {};
@@ -3177,6 +3926,12 @@ STEPS: [P] Point::Step 1 English || [R] Reason::Step 2 English || [E] Detail::St
         state.settings = { ...DEFAULT_SETTINGS };
         savePersisted();
       }
+
+      const savedAz = loadJsonStorage(AZURE_KEY);
+      if (savedAz) state.azure = { ...DEFAULT_AZURE, ...savedAz };
+
+      const savedGm = loadJsonStorage(GEMINI_KEY);
+      if (savedGm) state.gemini = { ...DEFAULT_GEMINI, ...savedGm };
 
       bindEvents();
       syncSettingsUI();
