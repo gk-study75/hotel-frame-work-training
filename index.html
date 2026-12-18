@@ -781,7 +781,7 @@
           <!-- Target Idioms Section -->
           <div id="p-idioms-section" class="card card-elev card-amber" style="padding:11px 12px;">
             <div class="row-between">
-              <span style="font-size:13px;font-weight:800;color:var(--amber-light);">🎯 狙いイディオム（タップで英語発音）</span>
+              <span id="p-idioms-title" style="font-size:13px;font-weight:800;color:var(--amber-light);">🎯 狙いイディオム（タップで英語発音）</span>
               <span id="p-idiom-rate" class="badge badge-slate">イディオム達成率 0% (0/0)</span>
             </div>
             <div id="p-idiom-grid" class="idiom-grid"></div>
@@ -842,7 +842,7 @@
           <!-- User Draft Highlighted -->
           <div id="p-feedback-mask-area" class="stack">
           <div>
-            <div class="label">あなたの回答（一致した狙いイディオムを緑ハイライト）</div>
+            <div id="p-user-answer-label" class="label">あなたの回答（一致した狙いイディオムを緑ハイライト）</div>
             <div id="p-user-answer-view" class="prose-box" style="font-size:15.5px;line-height:1.72;"></div>
           </div>
 
@@ -2616,6 +2616,85 @@
       return [];
     }
 
+    // 3-Level Idiom & Expression Tiering System (v3.3)
+    const LV1_CONTEXT_BANK = [
+      { re: /\b(luggage|bag|bags|suitcase|suitcases|backpack)\b/i, en: 'keep your bags', ja: '荷物を預かる' },
+      { re: /\b(key|keys|key\s*card|lock|locked)\b/i, en: 'new key', ja: '新しい鍵' },
+      { re: /\b(rain|raining|umbrella|wet|weather)\b/i, en: 'lend you an umbrella', ja: '傘を貸す' },
+      { re: /\b(food|restaurant|dinner|ramen|izakaya|eat|meal|cafe|lunch)\b/i, en: 'close to here', ja: 'ここから近い' },
+      { re: /\b(food|restaurant|dinner|ramen|izakaya|dish|local)\b/i, en: 'local food', ja: '地元料理' },
+      { re: /\b(airport|bus|train|subway|station|taxi|flight)\b/i, en: 'easy to get to', ja: '行きやすい' },
+      { re: /\b(noise|noisy|loud|quiet|sleep|party|voices)\b/i, en: 'keep it quiet', ja: '静かにする' },
+      { re: /\b(free|complimentary)\b/i, en: 'for free', ja: '無料で' },
+      { re: /\b(fee|yen|tax|charge|deposit|pay|payment|cash|card)\b/i, en: 'extra fee', ja: '追加料金' },
+      { re: /\b(walk|straight|corner|left|right|directions|map|block)\b/i, en: 'go straight', ja: 'まっすぐ行く' },
+      { re: /\b(left|turn|corner|intersection)\b/i, en: 'turn left', ja: '左に曲がる' }
+    ];
+
+    const LV1_FW_BASICS = {
+      PREP: [{ en: 'let me check', ja: '確認します' }, { en: 'let me know', ja: 'お知らせください' }],
+      LEAP: [{ en: 'right away', ja: 'すぐに' }, { en: 'take care of', ja: '対応します' }],
+      Sandwich: [{ en: 'let me check', ja: '確認します' }, { en: 'for free', ja: '無料で' }],
+      STAR: [{ en: 'make sure', ja: '確認・徹底する' }, { en: 'let you know', ja: 'お知らせします' }],
+      SDS: [{ en: 'make sure', ja: '確認・徹底する' }, { en: 'let me know', ja: 'お知らせください' }],
+      DESC: [{ en: 'make sure', ja: '確認・徹底する' }, { en: 'right away', ja: 'すぐに' }],
+      LAST: [{ en: 'right away', ja: 'すぐに' }, { en: 'take care of', ja: '対応します' }],
+      FAB: [{ en: 'easy to use', ja: '使いやすい' }, { en: 'right away', ja: 'すぐに' }],
+      '5W1H': [{ en: 'make sure', ja: '確認・徹底する' }, { en: 'let me know', ja: 'お知らせください' }]
+    };
+
+    const LV2_EXCLUDE_RE = /\b(damper|beaten|silver lining|hands are tied|swear by|haul|jot|soak up|step back|hit the spot|wipe out|kicks in|cut off|make an exception|beat yourself up|upfront|deodorizing|cutting it close|bearing with)\b/i;
+    const LV2_PRIORITY_RE = /\b(check|look|get|take|head|keep|work|pick|drop|turn|leave|hold|call|give|make|set|find|open|close|free|right|good|all|short|plenty|direct|quiet|reach|double-check|sort out|hand back|all set|good to go|up front|free of charge|stay dry|stress-free|pull up|fill out|bring up)\b/i;
+
+    function getTieredIdioms(sc, turn, fwId, level) {
+      const lv = level || state.level || 'lv1';
+      const allIdioms = getTurnIdioms(sc, turn);
+
+      if (lv === 'lv3') {
+        return allIdioms;
+      }
+
+      if (lv === 'lv1') {
+        if (turn && Array.isArray(turn.idiomsLv1) && turn.idiomsLv1.length > 0) {
+          return turn.idiomsLv1;
+        }
+        const hay = `${sc ? sc.title : ''} ${turn ? turn.g : ''} ${turn ? turn.s : ''}`;
+        const picked = [];
+        const seen = new Set();
+        const addItem = (item) => {
+          const k = item.en.toLowerCase();
+          if (!seen.has(k) && picked.length < 3) {
+            seen.add(k);
+            picked.push({ en: item.en, ja: item.ja });
+          }
+        };
+        LV1_CONTEXT_BANK.forEach(rule => {
+          if (rule.re.test(hay)) addItem(rule);
+        });
+        const fwList = LV1_FW_BASICS[fwId || (turn && turn.bestFw) || 'PREP'] || LV1_FW_BASICS.PREP;
+        fwList.forEach(addItem);
+        if (picked.length < 2) {
+          addItem({ en: 'right away', ja: 'すぐに' });
+          addItem({ en: 'let me know', ja: 'お知らせください' });
+        }
+        return picked.slice(0, 3);
+      }
+
+      // Lv.2: Practical intermediate phrasal verbs / chunks (max 3)
+      if (turn && Array.isArray(turn.idiomsLv2) && turn.idiomsLv2.length > 0) {
+        return turn.idiomsLv2;
+      }
+      if (allIdioms.length === 0) return [];
+      const safePool = allIdioms.filter(i => !LV2_EXCLUDE_RE.test(i.en));
+      const prioritized = safePool.filter(i => LV2_PRIORITY_RE.test(i.en));
+      const combined = [...prioritized];
+      safePool.forEach(i => {
+        if (!combined.includes(i)) combined.push(i);
+      });
+      if (combined.length > 0) return combined.slice(0, 3);
+      return [...allIdioms].sort((a, b) => a.en.length - b.en.length).slice(0, 3);
+    }
+
     function getTurnModelProse(turn) {
       if (!turn) return '';
       if (turn.s && turn.s.trim()) return turn.s.trim();
@@ -2631,7 +2710,7 @@
         return { total: 0, idiomHits: 0, idiomTotal: 0, idiomPct: 0, kwPct: 0, structPct: 0 };
       }
 
-      const idioms = getTurnIdioms(sc, turn);
+      const idioms = getTieredIdioms(sc, turn, state.selectedFw, state.level);
       const idiomHits = idioms.filter(i => idiomMatchesText(i.en, ans)).length;
       const idiomRatio = idioms.length > 0 ? idiomHits / idioms.length : 1;
 
@@ -2726,21 +2805,23 @@
 
       const model = getActiveGeminiModel();
       const chosenStartersText = getSelectedStartersList().map(s => `${s.badge}: "${s.en}"`).join(' / ');
+      const tieredIdioms = getTieredIdioms(sc, turn, state.selectedFw, state.level);
+      const tieredIdiomsText = tieredIdioms.map(i => `${i.en} (${i.ja})`).join(', ');
 
       let levelDirective = '';
       if (state.level === 'lv1') {
         levelDirective = `【重要：Lv.1 基礎モード】
-- 目標は「難しい単語を使わず、中学〜高校レベルの短い1文×各スロットで瞬発的に通じる骨組み」です。
-- ユーザーが選んだスターター（${chosenStartersText}）を活かして言えているかを評価してください。
+- 目標は「難しい単語やネイティブ特有のイディオムを一切使わず、中学レベルの短い1文×各スロットで瞬発的に通じる骨組み」です。
+- 狙い基本表現（${tieredIdiomsText}）と、ユーザーが選んだスターター（${chosenStartersText}）を活かして言えているかを評価してください。
 - improvementsは最も重要な1〜2点に絞ってください。
-- polishedは長いネイティブ表現にせず、ユーザーの選んだスターターをそのまま活かした短くシンプルな英語にしてください。`;
+- polishedは高度なイディオムを絶対に使わず、ユーザーの選んだスターターをそのまま活かした短くシンプルな英語にしてください。`;
       } else if (state.level === 'lv2') {
         levelDirective = `【重要：Lv.2 標準（丁寧・実戦）モード】
-- 非ネイティブにも分かりやすい易しい語彙＋丁寧なクッション表現＋基本句動詞2〜3個のハイブリッド接客英語を目指します。
+- 非ネイティブにも分かりやすい易しい語彙＋丁寧なクッション表現＋厳選された基本句動詞（${tieredIdiomsText}）のハイブリッド接客英語を目指します。
 - improvementsは最大3点。polishedは自然で丁寧、かつ現場で口に出しやすい長さにしてください。`;
       } else {
         levelDirective = `【重要：Lv.3 洗練（プロ）モード】
-- 3つ星国際ホテルのネイティブフロント基準で、自然な句動詞・イディオムと滑らかな話の運びへブラッシュアップしてください。
+- 3つ星国際ホテルのネイティブフロント基準で、自然な句動詞・イディオム（${tieredIdiomsText}）と滑らかな話の運びへブラッシュアップしてください。
 - improvementsは最大3点。`;
       }
 
@@ -2931,7 +3012,7 @@ ${levelDirective}
       state.guestSpeed = Number(state.settings.ttsRate) || 1.0;
       state.guestEnShown = !state.settings.hideGuestEn;
       state.guestJaShown = !state.settings.hideGuestJa;
-      state.showIdiomHintsInline = state.level === 'lv1' ? false : (state.settings.showIdiomHints !== false);
+      state.showIdiomHintsInline = state.settings.showIdiomHints !== false;
 
       state.selectedFw = null;
       state.selectedStarters = {};
@@ -3029,7 +3110,7 @@ ${levelDirective}
       if (!['lv1', 'lv2', 'lv3'].includes(lv)) return;
       state.level = lv;
       state.settings.defaultLevel = lv;
-      state.showIdiomHintsInline = lv === 'lv1' ? false : (state.settings.showIdiomHints !== false);
+      state.showIdiomHintsInline = state.settings.showIdiomHints !== false;
       savePersisted();
       renderPracticeScreen();
     }
@@ -3202,10 +3283,24 @@ ${levelDirective}
       const turn = getActiveTurn();
       if (!sc || !turn) return;
 
-      const idioms = getTurnIdioms(sc, turn);
+      const idioms = getTieredIdioms(sc, turn, state.selectedFw, state.level);
       const sec = document.getElementById('p-idioms-section');
+      const titleEl = document.getElementById('p-idioms-title');
       const toggleBtn = document.getElementById('btn-toggle-hints-inline');
-      toggleBtn.textContent = state.showIdiomHintsInline ? '🎯 イディオムヒント ON' : '🎯 イディオムヒント OFF';
+      toggleBtn.textContent = state.showIdiomHintsInline ? '🎯 表現ヒント ON' : '🎯 表現ヒント OFF';
+
+      if (titleEl) {
+        if (state.level === 'lv1') {
+          titleEl.textContent = '🌱 Lv.1 基本表現ヒント（超基本・中学レベル）';
+          titleEl.style.color = 'var(--emerald-light)';
+        } else if (state.level === 'lv2') {
+          titleEl.textContent = '🌿 Lv.2 実用フレーズ（厳選・基本句動詞）';
+          titleEl.style.color = 'var(--sky)';
+        } else {
+          titleEl.textContent = '🌳 Lv.3 狙いイディオム（ネイティブ全開放）';
+          titleEl.style.color = 'var(--amber-light)';
+        }
+      }
 
       if (idioms.length === 0 || !state.showIdiomHintsInline) {
         sec.classList.add('hidden');
@@ -3237,7 +3332,8 @@ ${levelDirective}
 
       const pct = idioms.length > 0 ? Math.round((hits / idioms.length) * 100) : 0;
       const rateBadge = document.getElementById('p-idiom-rate');
-      rateBadge.textContent = `イディオム達成率 ${pct}% (${hits}/${idioms.length})`;
+      const rateLabel = state.level === 'lv1' ? '基本表現' : state.level === 'lv2' ? '実用フレーズ' : 'イディオム';
+      rateBadge.textContent = `${rateLabel}達成率 ${pct}% (${hits}/${idioms.length})`;
       rateBadge.className = `badge ${pct >= 80 ? 'badge-emerald' : pct > 0 ? 'badge-amber' : 'badge-slate'}`;
     }
 
@@ -3377,7 +3473,8 @@ ${levelDirective}
     function renderModelFeedback() {
       const sc = getActiveScenario();
       const turn = getActiveTurn();
-      const idioms = getTurnIdioms(sc, turn);
+      const tieredIdioms = getTieredIdioms(sc, turn, state.selectedFw, state.level);
+      const fullIdioms = getTurnIdioms(sc, turn);
       const ans = getCombinedUserAnswer();
       const res = computeScore();
 
@@ -3385,27 +3482,13 @@ ${levelDirective}
       scoreBadge.textContent = res.total >= 95 ? `🏆 PERFECT ${res.total}%` : res.total >= 80 ? `✨ CLEAR ${res.total}%` : `💪 スコア ${res.total}%`;
       scoreBadge.className = `badge ${res.total >= 95 ? 'badge-amber' : res.total >= 80 ? 'badge-emerald' : 'badge-slate'}`;
 
+      const tierName = state.level === 'lv1' ? 'Lv.1基本表現' : state.level === 'lv2' ? 'Lv.2実用フレーズ' : 'イディオム';
       document.getElementById('p-score-detail').textContent =
-        `イディオム達成率 ${res.idiomPct}% (${res.idiomHits}/${res.idiomTotal}) ・ 重要語カバー ${res.kwPct}% ・ 構成充実度 ${res.structPct}%`;
+        `${tierName}達成率 ${res.idiomPct}% (${res.idiomHits}/${res.idiomTotal}) ・ 重要語カバー ${res.kwPct}% ・ 構成充実度 ${res.structPct}%`;
 
-      // Lv.1 Starter Mastery Check
-      const stCheckBox = document.getElementById('p-starter-check-box');
-      if (state.level === 'lv1' && state.selectedFw) {
-        const chosen = getSelectedStartersList();
-        const ansNorm = normalizeText(ans);
-        let hitCount = 0;
-        const pillsHtml = chosen.map(c => {
-          const core = normalizeText(cleanStarterForMatch(c.en));
-          const words = core.split(' ').filter(Boolean);
-          const matched = words.length > 0 && (ansNorm.includes(core) || (words.length >= 2 && ansNorm.includes(words.slice(0, 2).join(' '))));
-          if (matched) hitCount++;
-          return `<span class="badge ${matched ? 'badge-emerald' : 'badge-slate'}">${matched ? '✓ ' : ''}${esc(c.en)}</span>`;
-        }).join('');
-        document.getElementById('p-starter-check-rate').textContent = `${hitCount}/${chosen.length} 定着`;
-        document.getElementById('p-starter-check-pills').innerHTML = pillsHtml;
-        stCheckBox.classList.remove('hidden');
-      } else {
-        stCheckBox.classList.add('hidden');
+      const ansLabel = document.getElementById('p-user-answer-label');
+      if (ansLabel) {
+        ansLabel.textContent = `あなたの回答（一致した${tierName}を緑ハイライト）`;
       }
 
       // Overwrite Speaking Mask
@@ -3425,7 +3508,7 @@ ${levelDirective}
         lvModelBox.classList.add('hidden');
       }
 
-      document.getElementById('p-user-answer-view').innerHTML = highlightIdiomsInProse(ans, idioms, 'user-hit-idiom');
+      document.getElementById('p-user-answer-view').innerHTML = highlightIdiomsInProse(ans, tieredIdioms, 'user-hit-idiom');
 
       renderAiFeedbackBox();
 
@@ -3445,12 +3528,12 @@ ${levelDirective}
           <div class="row-wrap">
             ${fwBadgeHtml(bestFwDef.id, st.label)}
           </div>
-          <p class="model-step-prose">${highlightIdiomsInProse(st.text, idioms, 'prose-idiom')}</p>
+          <p class="model-step-prose">${highlightIdiomsInProse(st.text, fullIdioms, 'prose-idiom')}</p>
         </div>
       `).join('');
 
       const fullProse = getTurnModelProse(turn);
-      document.getElementById('model-prose-text').innerHTML = highlightIdiomsInProse(fullProse, idioms, 'prose-idiom');
+      document.getElementById('model-prose-text').innerHTML = highlightIdiomsInProse(fullProse, fullIdioms, 'prose-idiom');
 
       const jaEl = document.getElementById('model-ja-text');
       jaEl.textContent = turn.sJa || '';
@@ -3727,7 +3810,7 @@ ${modelProse}
           else if (k === 'IDIOMS' && !cur) scenarioIdioms = parseIdiomsLine(v);
           else if (k === 'G') {
             finalizeTurn();
-            cur = { g: v, gJa: '', gAudio: '', bestFw: '', altFw: [], why: '', idioms: [], s: '', sJa: '', sAudio: '', sLv1: '', sLv2: '', steps: [] };
+            cur = { g: v, gJa: '', gAudio: '', bestFw: '', altFw: [], why: '', idioms: [], idiomsLv1: [], idiomsLv2: [], s: '', sJa: '', sAudio: '', sLv1: '', sLv2: '', steps: [] };
           } else if (cur) {
             if (k === 'G_JA') cur.gJa = v;
             else if (k === 'G_AUDIO') cur.gAudio = v;
@@ -3735,6 +3818,8 @@ ${modelProse}
             else if (k === 'ALT_FW') cur.altFw = v.split(/[,|]/).map(resolveFrameworkKey).filter(Boolean);
             else if (k === 'WHY' || k === 'FW_REASON') cur.why = v;
             else if (k === 'IDIOMS') cur.idioms = parseIdiomsLine(v);
+            else if (k === 'IDIOMS_LV1') cur.idiomsLv1 = parseIdiomsLine(v);
+            else if (k === 'IDIOMS_LV2') cur.idiomsLv2 = parseIdiomsLine(v);
             else if (k === 'S') cur.s = v;
             else if (k === 'S_JA') cur.sJa = v;
             else if (k === 'S_AUDIO') cur.sAudio = v;
@@ -3779,6 +3864,12 @@ ${modelProse}
           if (t.why) lines.push(`WHY: ${t.why}`);
           if (t.idioms && t.idioms.length) {
             lines.push(`IDIOMS: ${t.idioms.map(i => i.ja ? `${i.en} = ${i.ja}` : i.en).join(' | ')}`);
+          }
+          if (t.idiomsLv1 && t.idiomsLv1.length) {
+            lines.push(`IDIOMS_LV1: ${t.idiomsLv1.map(i => i.ja ? `${i.en} = ${i.ja}` : i.en).join(' | ')}`);
+          }
+          if (t.idiomsLv2 && t.idiomsLv2.length) {
+            lines.push(`IDIOMS_LV2: ${t.idiomsLv2.map(i => i.ja ? `${i.en} = ${i.ja}` : i.en).join(' | ')}`);
           }
           const fullS = getTurnModelProse(t);
           if (fullS) lines.push(`S: ${fullS}`);
