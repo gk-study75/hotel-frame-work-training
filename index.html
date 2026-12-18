@@ -94,6 +94,10 @@
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
+    @keyframes glowStarter {
+      0%, 100% { box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.7), 0 0 12px rgba(16, 185, 129, 0.35); }
+      50% { box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.95), 0 0 18px rgba(16, 185, 129, 0.55); }
+    }
 
     /* =========================================================================
        2. APP SHELL, HEADER & FIXED 4-TAB BOTTOM NAVIGATION
@@ -382,6 +386,87 @@
     }
     .starter-chip:active { background: var(--amber-bg); color: var(--amber-light); }
 
+    /* 3-Level Switcher (Lv.1 / Lv.2 / Lv.3) */
+    .level-bar {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px;
+      background: var(--bg-deep); padding: 4px; border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .level-btn {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      min-height: 44px; padding: 5px 4px; border-radius: 9px;
+      color: var(--text-muted); font-size: 12px; font-weight: 800; line-height: 1.25;
+      border: 1px solid transparent; transition: all 0.16s;
+    }
+    .level-btn small { font-size: 10px; font-weight: 700; opacity: 0.85; }
+    .level-btn.active[data-lv="lv1"] {
+      background: var(--emerald-bg); border-color: var(--emerald-bd); color: var(--emerald-light);
+    }
+    .level-btn.active[data-lv="lv2"] {
+      background: var(--sky-bg); border-color: var(--sky-bd); color: var(--sky);
+    }
+    .level-btn.active[data-lv="lv3"] {
+      background: var(--amber-bg); border-color: var(--amber-bd); color: var(--amber-light);
+    }
+
+    /* Lv.1 Guide-Only Selectable Starter Chips */
+    .lv1-starter-list {
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .lv1-starter-chip {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      width: 100%; text-align: left; padding: 8px 11px; border-radius: 10px;
+      background: var(--card); border: 1.5px solid var(--border);
+      transition: all 0.16s;
+    }
+    .lv1-starter-chip .st-en {
+      font-size: 13.5px; font-weight: 800; color: var(--text);
+    }
+    .lv1-starter-chip .st-ja {
+      font-size: 11px; color: var(--text-muted); white-space: nowrap; flex-shrink: 0;
+    }
+    .lv1-starter-chip.active-guide {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: var(--emerald-light);
+      animation: glowStarter 2.2s infinite ease-in-out;
+    }
+    .lv1-starter-chip.active-guide .st-en { color: var(--emerald-light); }
+    .lv1-starter-chip.active-guide .st-ja { color: #a7f3d0; }
+
+    /* Lv.1 Continuous Mode Speaking Guide Bar */
+    .speaking-guide-bar {
+      background: rgba(16, 185, 129, 0.1);
+      border: 1.5px solid var(--emerald-bd);
+      border-radius: 11px;
+      padding: 10px 12px;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .speaking-guide-flow {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+      font-size: 13px; font-weight: 800; color: var(--emerald-light); line-height: 1.5;
+    }
+    .speaking-guide-pill {
+      background: var(--bg-deep); border: 1px solid var(--emerald-bd);
+      padding: 4px 9px; border-radius: 8px; color: var(--emerald-light);
+    }
+
+    /* Lv.2 Collapsible Accordion */
+    .lv2-accordion-btn {
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 11px; border-radius: 9px;
+      background: var(--card-elev); border: 1px dashed var(--sky-bd);
+      font-size: 12px; font-weight: 800; color: var(--sky);
+    }
+
+    /* Step 4 Overwrite Speaking Blur Mask */
+    .overwrite-masked {
+      filter: blur(11px);
+      opacity: 0.35;
+      pointer-events: none;
+      user-select: none;
+      transition: filter 0.2s ease, opacity 0.2s ease;
+    }
+
     .slot-input-row { display: flex; gap: 7px; align-items: flex-start; }
     .slot-mic-btn {
       width: 46px; min-height: 46px; flex-shrink: 0; border-radius: 10px;
@@ -600,6 +685,25 @@
            TAB 2: 🎙️ 練習 (Active Training Workflow)
            ===================================================================== -->
       <section id="panel-practice" class="tab-panel">
+        <!-- 3-Level Expression Switcher -->
+        <div class="card stack" style="padding:10px 12px;gap:7px;">
+          <div class="row-between">
+            <span style="font-size:12px;font-weight:800;color:var(--text-sub);">🎚️ 表現レベル（段階ステップアップ）</span>
+            <span id="p-level-desc" class="badge badge-emerald">骨組み・選択ガイド</span>
+          </div>
+          <div class="level-bar" role="group" aria-label="表現レベル切替">
+            <button type="button" class="level-btn active" data-lv="lv1">
+              <span>Lv.1 基礎</span><small>骨組み・短文</small>
+            </button>
+            <button type="button" class="level-btn" data-lv="lv2">
+              <span>Lv.2 標準</span><small>丁寧・実戦</small>
+            </button>
+            <button type="button" class="level-btn" data-lv="lv3">
+              <span>Lv.3 洗練</span><small>プロ・現行</small>
+            </button>
+          </div>
+        </div>
+
         <!-- Scenario Header & Random Controls -->
         <div class="card stack" style="gap:9px;">
           <div class="row-between">
@@ -693,6 +797,7 @@
 
           <!-- Continuous Workspace -->
           <div id="compose-cont-wrap" class="stack hidden">
+            <div id="cont-speaking-guide" class="speaking-guide-bar hidden"></div>
             <div id="cont-guide-strip" class="step-guide-strip"></div>
             <textarea id="cont-textarea" class="textarea" rows="5" placeholder="上のステップ順に沿って英語で発話または入力してください..."></textarea>
             <button id="btn-cont-mic" type="button" class="btn btn-sky btn-full" style="min-height:48px;">🎙️ 音声入力（一気通し）</button>
@@ -718,7 +823,23 @@
           </div>
           <div id="p-score-detail" style="font-size:12px;color:var(--text-muted);"></div>
 
+          <!-- Lv.1 Starter Mastery Check -->
+          <div id="p-starter-check-box" class="hidden" style="background:var(--bg-deep);border:1px solid var(--border);border-radius:10px;padding:9px 11px;">
+            <div class="row-between" style="margin-bottom:5px;">
+              <span style="font-size:12px;font-weight:800;color:var(--emerald-light);">🎯 スターター定着チェック</span>
+              <span id="p-starter-check-rate" class="badge badge-emerald">0/0</span>
+            </div>
+            <div id="p-starter-check-pills" class="row-wrap" style="gap:5px;"></div>
+          </div>
+
+          <!-- Overwrite Speaking (2nd Round) Toggle -->
+          <div class="grid-2">
+            <button id="btn-toggle-overwrite" type="button" class="btn btn-amber-soft btn-sm">🔁 画面を隠して2周目</button>
+            <button id="btn-result-clear" type="button" class="btn btn-ghost btn-sm">🧹 入力クリア</button>
+          </div>
+
           <!-- User Draft Highlighted -->
+          <div id="p-feedback-mask-area" class="stack">
           <div>
             <div class="label">あなたの回答（一致した狙いイディオムを緑ハイライト）</div>
             <div id="p-user-answer-view" class="prose-box" style="font-size:15.5px;line-height:1.72;"></div>
@@ -733,6 +854,15 @@
               📋 AI添削プロンプトコピー
             </button>
             <div id="p-ai-feedback-box" class="ai-feedback-panel hidden"></div>
+          </div>
+
+          <!-- Optional Level-Specific Model (S_LV1 / S_LV2) -->
+          <div id="p-level-model-box" class="prose-box hidden" style="border-color:var(--emerald-bd);">
+            <div class="row-between" style="margin-bottom:6px;">
+              <span id="p-level-model-badge" class="badge badge-emerald">Lv.1 お手本</span>
+              <button id="btn-play-level-model" type="button" class="btn btn-emerald-soft btn-xs">🔊 再生</button>
+            </div>
+            <p id="p-level-model-text" class="staff-prose" style="font-size:15px;"></p>
           </div>
 
           <!-- STAFF Model Answer -->
@@ -760,6 +890,7 @@
 
             <p id="model-ja-text" class="sub-ja hidden"></p>
           </div>
+          </div><!-- /#p-feedback-mask-area -->
 
           <button id="btn-toggle-mastered" type="button" class="btn btn-emerald-soft btn-full">
             ✅ このシナリオを習得済みにする
@@ -923,15 +1054,16 @@
           <div>
             <label for="set-gemini-model" class="label">使用モデル</label>
             <select id="set-gemini-model" class="select">
-              <option value="gemini-2.5-flash">gemini-2.5-flash（標準・おすすめ）</option>
-              <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite（高速・軽量）</option>
+              <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite（超高速・おすすめ）</option>
+              <option value="gemini-3.8-flash">gemini-3.8-flash（高精度・標準）</option>
+              <option value="gemini-4-hydrogen">gemini-4-hydrogen（最新・高性能）</option>
               <option value="custom">カスタムモデル名を入力...</option>
             </select>
           </div>
 
           <div id="gemini-custom-model-wrap" class="hidden">
             <label for="set-gemini-custom-model" class="label">カスタムモデル名</label>
-            <input id="set-gemini-custom-model" class="input" type="text" placeholder="例: gemini-2.5-pro" />
+            <input id="set-gemini-custom-model" class="input" type="text" placeholder="例: gemini-4-hydrogen" />
           </div>
 
           <button id="btn-test-gemini" type="button" class="btn btn-violet-soft btn-full">🧪 Gemini接続テスト</button>
@@ -940,6 +1072,14 @@
         <!-- Display & Training Defaults -->
         <div class="card stack">
           <h2 class="card-title">🎯 表示・練習デフォルト設定</h2>
+          <div>
+            <label for="set-default-level" class="label">起動時のデフォルト表現レベル</label>
+            <select id="set-default-level" class="select">
+              <option value="lv1">Lv.1 基礎（骨組み・選択ガイド）</option>
+              <option value="lv2">Lv.2 標準（丁寧・実戦）</option>
+              <option value="lv3">Lv.3 洗練（プロ・現行）</option>
+            </select>
+          </div>
           <label class="toggle-row">
             <div>
               <div style="font-size:13px;font-weight:800;">出題時にゲスト英文を隠す</div>
@@ -1057,10 +1197,10 @@
         purpose: '料金・税金・ポリシーなどの疑問に結論から明快に答える型',
         flow: 'Point(結論) → Reason(理由) → Example/Detail(詳細) → Point(結び)',
         slots: [
-          { key: 'P', badge: 'P', label: 'Point（結論）', jaGuide: 'まず答え・結論をズバッと明確に伝える', starters: ['Let me clear that up right away—', 'No hidden fees at all—', 'Yes, of course—', 'Actually,'] },
-          { key: 'R', badge: 'R', label: 'Reason（理由）', jaGuide: 'なぜそのルールや料金になるのか理由を添える', starters: ['Because', 'Since our city policy', 'For security reasons,', 'That is because'] },
-          { key: 'E', badge: 'E', label: 'Example / Detail（詳細）', jaGuide: '具体的な金額・支払い方法・条件を説明する', starters: ['It comes out to', 'Specifically,', 'For example,', 'You can pay by'] },
-          { key: 'P2', badge: 'P', label: 'Point（結び）', jaGuide: '結論の再確認・安心の一言でスッキリ締める', starters: ['Once we settle up,', 'So you\'re all set—', 'If anything comes up,', 'Just bear in mind'] }
+          { key: 'P', badge: 'P', label: 'Point（結論）', jaGuide: 'まず答え・結論をズバッと明確に伝える', starters: ['Let me clear that up right away—', 'No hidden fees at all—', 'Yes, of course—', 'Actually,'], lv1Starters: [{ en: 'Actually, ...', ja: '実は〜' }, { en: 'Yes, we can ...', ja: 'はい、〜できます' }, { en: "I'm afraid ...", ja: '恐れ入りますが〜' }] },
+          { key: 'R', badge: 'R', label: 'Reason（理由）', jaGuide: 'なぜそのルールや料金になるのか理由を添える', starters: ['Because', 'Since our city policy', 'For security reasons,', 'That is because'], lv1Starters: [{ en: 'Because ...', ja: 'というのも〜' }, { en: 'The reason is ...', ja: '理由は〜' }, { en: 'For your safety, ...', ja: '安全のため〜' }] },
+          { key: 'E', badge: 'E', label: 'Example / Detail（詳細）', jaGuide: '具体的な金額・支払い方法・条件を説明する', starters: ['It comes out to', 'Specifically,', 'For example,', 'You can pay by'], lv1Starters: [{ en: 'For example, ...', ja: '例えば〜' }, { en: 'Specifically, ...', ja: '具体的には〜' }, { en: 'You can just ...', ja: '〜するだけでOK' }] },
+          { key: 'P2', badge: 'P', label: 'Point（結び）', jaGuide: '結論の再確認・安心の一言でスッキリ締める', starters: ['Once we settle up,', 'So you\'re all set—', 'If anything comes up,', 'Just bear in mind'], lv1Starters: [{ en: 'So, please ...', ja: 'ですので〜してください' }, { en: 'That way, ...', ja: 'そうすれば〜' }, { en: 'Let us know if ...', ja: '何かあれば〜' }] }
         ]
       },
       LEAP: {
@@ -1069,10 +1209,10 @@
         purpose: '不満や不快感が強いクレームの初動で感情をしっかり受け止める型',
         flow: 'Listen(傾聴) → Empathize(共感) → Apologize(謝罪) → Problem-solve(解決)',
         slots: [
-          { key: 'L', badge: 'L', label: 'Listen（傾聴）', jaGuide: '知らせてくれたことを真っ先に受け止める', starters: ['Thank you for bringing this to my attention.', 'I hear everything you\'re saying.', 'Got it—thank you for calling right away.'] },
-          { key: 'E', badge: 'E', label: 'Empathize（共感）', jaGuide: 'ゲストの不快感・焦り・疲れに寄り添う', starters: ['I totally hear where you\'re coming from.', 'I completely understand how frustrating it is to', 'I know how tough it is to put up with'] },
-          { key: 'A', badge: 'A', label: 'Apologize（謝罪）', jaGuide: '言い訳せず誠実にお詫びする', starters: ['I\'m truly sorry for the trouble tonight.', 'I\'m really sorry your rest is being disrupted.', 'Please accept my sincere apologies for'] },
-          { key: 'P', badge: 'P', label: 'Problem-solve（解決策）', jaGuide: '今すぐ取る具体的アクションを提示する', starters: ['I\'ll head up right away to', 'Let\'s work around this right now—', 'Here is what I can do immediately:'] }
+          { key: 'L', badge: 'L', label: 'Listen（傾聴）', jaGuide: '知らせてくれたことを真っ先に受け止める', starters: ['Thank you for bringing this to my attention.', 'I hear everything you\'re saying.', 'Got it—thank you for calling right away.'], lv1Starters: [{ en: 'Thank you for telling us.', ja: 'お知らせ感謝' }, { en: 'I hear you.', ja: '承知しました' }, { en: 'Thank you for calling.', ja: 'お電話感謝' }] },
+          { key: 'E', badge: 'E', label: 'Empathize（共感）', jaGuide: 'ゲストの不快感・焦り・疲れに寄り添う', starters: ['I totally hear where you\'re coming from.', 'I completely understand how frustrating it is to', 'I know how tough it is to put up with'], lv1Starters: [{ en: 'I understand how ...', ja: 'お気持ち分かります' }, { en: 'That must be ...', ja: 'それは大変ですね' }, { en: "I know it's hard to ...", ja: '〜は辛いですよね' }] },
+          { key: 'A', badge: 'A', label: 'Apologize（謝罪）', jaGuide: '言い訳せず誠実にお詫びする', starters: ['I\'m truly sorry for the trouble tonight.', 'I\'m really sorry your rest is being disrupted.', 'Please accept my sincere apologies for'], lv1Starters: [{ en: "I'm really sorry for ...", ja: '本当に申し訳ない' }, { en: 'I apologize for ...', ja: 'お詫びします' }, { en: "I'm sorry you had to ...", ja: 'ご不便をおかけし〜' }] },
+          { key: 'P', badge: 'P', label: 'Problem-solve（解決策）', jaGuide: '今すぐ取る具体的アクションを提示する', starters: ['I\'ll head up right away to', 'Let\'s work around this right now—', 'Here is what I can do immediately:'], lv1Starters: [{ en: 'Right now, I will ...', ja: '今すぐ〜します' }, { en: 'Let me check and ...', ja: '確認して〜します' }, { en: "I'll send someone to ...", ja: 'スタッフを〜' }] }
         ]
       },
       Sandwich: {
@@ -1081,9 +1221,9 @@
         purpose: '満室や規約で要望を断る際、クッションと代替案で角を立てない型',
         flow: 'Top(感謝クッション) → Middle(お断り・規約) → Bottom(代替案・前向きな締め)',
         slots: [
-          { key: 'TOP', badge: 'TOP', label: 'Top（クッション・感謝）', jaGuide: 'まず要望や気持ちを受け止め感謝を伝える', starters: ['I totally hear you on wanting to', 'I\'d love to help you out with that,', 'I\'m really glad you checked with us—'] },
-          { key: 'MID', badge: 'MID', label: 'Middle（お断り・規約）', jaGuide: 'できない理由・規約を丁寧にハッキリ伝える', starters: ['However, my hands are tied today because', 'I\'m afraid we can\'t make an exception since', 'Unfortunately, that goes against our policy—'] },
-          { key: 'BOT', badge: 'BOT', label: 'Bottom（代替案・前向きな締め）', jaGuide: '代わりに提供できる最善策を提案して締める', starters: ['Instead, we\'d be happy to', 'The easiest way to work around it is', 'What we can do right now is'] }
+          { key: 'TOP', badge: 'TOP', label: 'Top（クッション・感謝）', jaGuide: 'まず要望や気持ちを受け止め感謝を伝える', starters: ['I totally hear you on wanting to', 'I\'d love to help you out with that,', 'I\'m really glad you checked with us—'], lv1Starters: [{ en: 'I understand, ...', ja: 'お気持ち分かります' }, { en: 'Thank you for asking, ...', ja: 'ご質問感謝' }, { en: "I'd love to help, ...", ja: '力になりたいですが' }] },
+          { key: 'MID', badge: 'MID', label: 'Middle（お断り・規約）', jaGuide: 'できない理由・規約を丁寧にハッキリ伝える', starters: ['However, my hands are tied today because', 'I\'m afraid we can\'t make an exception since', 'Unfortunately, that goes against our policy—'], lv1Starters: [{ en: 'However, our rule is ...', ja: 'ただ規則として〜' }, { en: "Unfortunately, we can't ...", ja: 'あいにく〜できず' }, { en: 'Actually, we have to ...', ja: '実は〜する必要が' }] },
+          { key: 'BOT', badge: 'BOT', label: 'Bottom（代替案・前向きな締め）', jaGuide: '代わりに提供できる最善策を提案して締める', starters: ['Instead, we\'d be happy to', 'The easiest way to work around it is', 'What we can do right now is'], lv1Starters: [{ en: 'Instead, we can ...', ja: '代わりに〜できます' }, { en: 'So, how about ...', ja: 'ですので〜はいかが' }, { en: "If you'd like, you can ...", ja: 'よろしければ〜' }] }
         ]
       },
       STAR: {
@@ -1092,10 +1232,10 @@
         purpose: '忘れ物調査や翌朝シフト引継ぎなど、経過と見通しを筋道立てて報告する型',
         flow: 'Situation(状況) → Task(課題) → Action(行動) → Result(見通し)',
         slots: [
-          { key: 'S', badge: 'S', label: 'Situation（状況）', jaGuide: '現時点で把握している事実・状況を共有する', starters: ['Here\'s where things stand right now:', 'I\'ve noted all the details regarding', 'First, let me confirm the situation:'] },
-          { key: 'T', badge: 'T', label: 'Task（課題・確認点）', jaGuide: '今確認すべきポイント・優先事項を明確にする', starters: ['Our top priority right now is to', 'What we need to check first is', 'To sort this out properly, we need to'] },
-          { key: 'A', badge: 'A', label: 'Action（取る行動）', jaGuide: '今すぐ実行する調査・手配・申し送りを伝える', starters: ['I\'m checking with housekeeping right now to', 'I\'ll look into this and pass it along to', 'Right now, I\'ll go ahead and'] },
-          { key: 'R', badge: 'R', label: 'Result（見通し・安心）', jaGuide: 'いつどのように連絡するか見通しを伝えて安心させる', starters: ['I\'ll keep you posted as soon as', 'They will follow up first thing so', 'Rest assured we\'re on top of it and'] }
+          { key: 'S', badge: 'S', label: 'Situation（状況）', jaGuide: '現時点で把握している事実・状況を共有する', starters: ['Here\'s where things stand right now:', 'I\'ve noted all the details regarding', 'First, let me confirm the situation:'], lv1Starters: [{ en: 'Right now, ...', ja: '現在〜' }, { en: 'Since we are ...', ja: '〜ですので' }, { en: 'For your stay, ...', ja: 'ご滞在について〜' }] },
+          { key: 'T', badge: 'T', label: 'Task（課題・確認点）', jaGuide: '今確認すべきポイント・優先事項を明確にする', starters: ['Our top priority right now is to', 'What we need to check first is', 'To sort this out properly, we need to'], lv1Starters: [{ en: 'First, we need to ...', ja: 'まず〜が必要' }, { en: 'All you need to do is ...', ja: 'お客様は〜だけ' }, { en: 'Please make sure to ...', ja: '必ず〜してください' }] },
+          { key: 'A', badge: 'A', label: 'Action（取る行動）', jaGuide: '今すぐ実行する調査・手配・申し送りを伝える', starters: ['I\'m checking with housekeeping right now to', 'I\'ll look into this and pass it along to', 'Right now, I\'ll go ahead and'], lv1Starters: [{ en: 'Then, I will ...', ja: 'その後私が〜します' }, { en: 'Our team will ...', ja: 'スタッフが〜します' }, { en: "We'll take care of ...", ja: 'こちらで〜を手配' }] },
+          { key: 'R', badge: 'R', label: 'Result（見通し・安心）', jaGuide: 'いつどのように連絡するか見通しを伝えて安心させる', starters: ['I\'ll keep you posted as soon as', 'They will follow up first thing so', 'Rest assured we\'re on top of it and'], lv1Starters: [{ en: 'That way, you can ...', ja: 'そうすれば〜できる' }, { en: "Then, you'll be all set to ...", ja: 'それで〜準備完了' }, { en: 'After that, ...', ja: 'その後は〜' }] }
         ]
       },
       SDS: {
@@ -1104,9 +1244,9 @@
         purpose: 'チェックイン時の館内案内など、情報量が多い説明を聞きやすくまとめる型',
         flow: 'Summary(要点) → Details(詳細) → Summary(まとめ)',
         slots: [
-          { key: 'S1', badge: 'S', label: 'Summary（全体の要点）', jaGuide: 'まず「これから何を案内するか」と最重要ポイントを宣言', starters: ['Here are your keys—let me quickly run through', 'Before you head up, let me cover', 'You\'re all set—just a few quick basics:'] },
-          { key: 'D', badge: 'D', label: 'Details（詳細説明）', jaGuide: 'チェックアウト時刻・Wi-Fi・深夜施錠などの詳細を整理', starters: ['Check-out is at 11:00 AM, and', 'First, ... Next, ... Also,', 'Specifically, you can'] },
-          { key: 'S2', badge: 'S', label: 'Summary（まとめ・締め）', jaGuide: '内線9番と温かい挨拶でコンパクトに締める', starters: ['To wrap up, if anything comes up,', 'If you need anything at all, dial 9—', 'Enjoy your stay, and feel free to reach out'] }
+          { key: 'S1', badge: 'S', label: 'Summary（全体の要点）', jaGuide: 'まず「これから何を案内するか」と最重要ポイントを宣言', starters: ['Here are your keys—let me quickly run through', 'Before you head up, let me cover', 'You\'re all set—just a few quick basics:'], lv1Starters: [{ en: 'To sum up, ...', ja: '結論から言うと〜' }, { en: "Here's the quick answer: ...", ja: '要点をお伝えすると〜' }, { en: 'Good news: ...', ja: '良いお知らせです〜' }] },
+          { key: 'D', badge: 'D', label: 'Details（詳細説明）', jaGuide: 'チェックアウト時刻・Wi-Fi・深夜施錠などの詳細を整理', starters: ['Check-out is at 11:00 AM, and', 'First, ... Next, ... Also,', 'Specifically, you can'], lv1Starters: [{ en: 'First, ... Also, ...', ja: 'まず〜、また〜' }, { en: 'Specifically, ...', ja: '具体的には〜' }, { en: 'Just remember, ...', ja: '覚えておいてほしいのは〜' }] },
+          { key: 'S2', badge: 'S', label: 'Summary（まとめ・締め）', jaGuide: '内線9番と温かい挨拶でコンパクトに締める', starters: ['To wrap up, if anything comes up,', 'If you need anything at all, dial 9—', 'Enjoy your stay, and feel free to reach out'], lv1Starters: [{ en: 'So, feel free to ...', ja: 'ですので気軽に〜' }, { en: 'Please let us know if ...', ja: '何かあれば〜' }, { en: 'Enjoy your ...', ja: 'どうぞ〜を楽しんで' }] }
         ]
       },
       DESC: {
@@ -1115,10 +1255,10 @@
         purpose: '室内喫煙や騒音などルール違反に対し、冷静かつ毅然と協力を求める型',
         flow: 'Describe(事実) → Express(立場) → Specify(具体的要請) → Consequences(結果)',
         slots: [
-          { key: 'D', badge: 'D', label: 'Describe（事実描写）', jaGuide: '感情を交えず確認された事実やルール違反を述べる', starters: ['To be upfront with you,', 'We noticed that', 'We have received reports that'] },
-          { key: 'E', badge: 'E', label: 'Express（立場・懸念）', jaGuide: '他ゲストの安全と快適さを守るホテルの立場を伝える', starters: ['We take these rules seriously to keep', 'I hate to step in, but for everyone\'s comfort,', 'Because all guest rooms are 100% non-smoking,'] },
-          { key: 'S', badge: 'S', label: 'Specify（具体的要請）', jaGuide: '今すぐ実行してほしい行動・精算を具体的に依頼する', starters: ['I have to ask you to', 'Please settle up here and use', 'Could we ask everyone to'] },
-          { key: 'C', badge: 'C', label: 'Consequences（結果・協力後）', jaGuide: '協力後のスムーズな滞在と、未協力時の規約措置を伝える', starters: ['If we wrap this up smoothly, ... otherwise', 'That way everyone enjoys a peaceful stay; if not,', 'We don\'t want things to get out of hand, so'] }
+          { key: 'D', badge: 'D', label: 'Describe（事実描写）', jaGuide: '感情を交えず確認された事実やルール違反を述べる', starters: ['To be upfront with you,', 'We noticed that', 'We have received reports that'], lv1Starters: [{ en: 'Excuse me, I noticed ...', ja: '失礼します、〜に気づき' }, { en: 'Right now, ...', ja: '現在〜の状態です' }, { en: 'We received a call about ...', ja: '〜について連絡が' }] },
+          { key: 'E', badge: 'E', label: 'Express（立場・懸念）', jaGuide: '他ゲストの安全と快適さを守るホテルの立場を伝える', starters: ['We take these rules seriously to keep', 'I hate to step in, but for everyone\'s comfort,', 'Because all guest rooms are 100% non-smoking,'], lv1Starters: [{ en: 'Other guests are ...', ja: '他のお客様が〜' }, { en: "For everyone's safety, ...", ja: '皆様の安全のため〜' }, { en: 'We need to keep ...', ja: '〜を保つ必要があり' }] },
+          { key: 'S', badge: 'S', label: 'Specify（具体的要請）', jaGuide: '今すぐ実行してほしい行動・精算を具体的に依頼する', starters: ['I have to ask you to', 'Please settle up here and use', 'Could we ask everyone to'], lv1Starters: [{ en: 'Could you please ...', ja: '〜していただけますか' }, { en: 'I need to ask you to ...', ja: '〜をお願いする必要が' }, { en: 'Please ... right now.', ja: '今すぐ〜してください' }] },
+          { key: 'C', badge: 'C', label: 'Consequences（結果・協力後）', jaGuide: '協力後のスムーズな滞在と、未協力時の規約措置を伝える', starters: ['If we wrap this up smoothly, ... otherwise', 'That way everyone enjoys a peaceful stay; if not,', 'We don\'t want things to get out of hand, so'], lv1Starters: [{ en: 'If you help us, ...', ja: 'ご協力いただければ〜' }, { en: 'Otherwise, we may have to ...', ja: 'そうでないと〜せざるを' }, { en: 'Thank you for working with us.', ja: 'ご協力感謝します' }] }
         ]
       },
       LAST: {
@@ -1127,10 +1267,10 @@
         purpose: '補充漏れや鍵再発行など、その場でサッと復旧できる不備を手早く収める型',
         flow: 'Listen(傾聴) → Apologize(謝罪) → Solve(即時解決) → Thank(感謝)',
         slots: [
-          { key: 'L', badge: 'L', label: 'Listen（傾聴・把握）', jaGuide: '何が起きているかを即座に把握し安心させる', starters: ['Got it—thank you for letting me know right away.', 'Don\'t beat yourself up—', 'I hear you, let\'s take care of that immediately.'] },
-          { key: 'A', badge: 'A', label: 'Apologize（謝罪）', jaGuide: 'お手数やご不便をおかけした点へ端的に謝罪', starters: ['I\'m really sorry we missed that during cleaning.', 'Sorry for the hassle tonight.', 'I apologize for the oversight.'] },
-          { key: 'S', badge: 'S', label: 'Solve（即時解決）', jaGuide: '今すぐお渡し・お届け・再発行する解決策を実行', starters: ['I\'ll get that sorted out right now—', 'Let me bring up fresh supplies right away,', 'I\'ll deactivate the old card and issue a new one—'] },
-          { key: 'T', badge: 'T', label: 'Thank（感謝・締め）', jaGuide: 'お知らせへの感謝で気持ちよく締めくくる', starters: ['Thank you so much for bringing this up!', 'Thanks for bearing with us—', 'Appreciate your patience, and enjoy the rest of your stay!'] }
+          { key: 'L', badge: 'L', label: 'Listen（傾聴・把握）', jaGuide: '何が起きているかを即座に把握し安心させる', starters: ['Got it—thank you for letting me know right away.', 'Don\'t beat yourself up—', 'I hear you, let\'s take care of that immediately.'], lv1Starters: [{ en: 'Thank you for letting us know.', ja: 'お知らせ感謝' }, { en: 'I hear you, ...', ja: '承知しました' }, { en: "Don't worry, ...", ja: 'ご安心ください' }] },
+          { key: 'A', badge: 'A', label: 'Apologize（謝罪）', jaGuide: 'お手数やご不便をおかけした点へ端的に謝罪', starters: ['I\'m really sorry we missed that during cleaning.', 'Sorry for the hassle tonight.', 'I apologize for the oversight.'], lv1Starters: [{ en: "I'm very sorry about ...", ja: '大変申し訳ない' }, { en: "I'm sorry for the trouble.", ja: 'ご迷惑をおかけし' }, { en: 'I apologize for ...', ja: 'お詫び申し上げます' }] },
+          { key: 'S', badge: 'S', label: 'Solve（即時解決）', jaGuide: '今すぐお渡し・お届け・再発行する解決策を実行', starters: ['I\'ll get that sorted out right now—', 'Let me bring up fresh supplies right away,', 'I\'ll deactivate the old card and issue a new one—'], lv1Starters: [{ en: "I'll fix this right away by ...", ja: 'すぐ〜で解決します' }, { en: 'Let me take care of ...', ja: '私にお任せください' }, { en: "Right now, I'm going to ...", ja: '今すぐ〜いたします' }] },
+          { key: 'T', badge: 'T', label: 'Thank（感謝・締め）', jaGuide: 'お知らせへの感謝で気持ちよく締めくくる', starters: ['Thank you so much for bringing this up!', 'Thanks for bearing with us—', 'Appreciate your patience, and enjoy the rest of your stay!'], lv1Starters: [{ en: 'Thank you for your patience.', ja: 'お待ちいただき感謝' }, { en: 'We really appreciate ...', ja: '本当に感謝します' }, { en: 'Please call us anytime if ...', ja: 'いつでもお電話を' }] }
         ]
       },
       FAB: {
@@ -1139,20 +1279,20 @@
         purpose: '改装済みフロアへの移動や連泊延長など、前向きな選択肢を魅力的に伝える型',
         flow: 'Feature(特徴) → Advantage(利点) → Benefit(ゲストのメリット)',
         slots: [
-          { key: 'F', badge: 'F', label: 'Feature（特徴・仕様）', jaGuide: '提案する部屋・プランの具体的な特徴を紹介する', starters: ['We have rooms available in our renovated wing with', 'Extending by one extra night gives you', 'What we can offer is'] },
-          { key: 'A', badge: 'A', label: 'Advantage（優位点）', jaGuide: '現状や別案と比べてどう有利・快適かを説明する', starters: ['Unlike our seasonal central system, it lets you', 'Compared to checking out early, it actually', 'On top of that, you won\'t have to'] },
-          { key: 'B', badge: 'B', label: 'Benefit（ゲストのメリット）', jaGuide: '結果としてゲストがどう快適・安心になるか伝える', starters: ['That way, you can wind down and sleep at', 'So you\'ll enjoy a stress-free stay without', 'You\'ll be able to relax comfortably until'] }
+          { key: 'F', badge: 'F', label: 'Feature（特徴・仕様）', jaGuide: '提案する部屋・プランの具体的な特徴を紹介する', starters: ['We have rooms available in our renovated wing with', 'Extending by one extra night gives you', 'What we can offer is'], lv1Starters: [{ en: 'We actually have ...', ja: '実は〜があります' }, { en: 'This room comes with ...', ja: 'この部屋には〜付き' }, { en: 'We offer ...', ja: '〜をご用意しています' }] },
+          { key: 'A', badge: 'A', label: 'Advantage（優位点）', jaGuide: '現状や別案と比べてどう有利・快適かを説明する', starters: ['Unlike our seasonal central system, it lets you', 'Compared to checking out early, it actually', 'On top of that, you won\'t have to'], lv1Starters: [{ en: 'This means you can ...', ja: 'これにより〜できる' }, { en: "So you don't have to ...", ja: '〜しなくて済む' }, { en: 'It lets you ...', ja: '自由に〜できる' }] },
+          { key: 'B', badge: 'B', label: 'Benefit（ゲストのメリット）', jaGuide: '結果としてゲストがどう快適・安心になるか伝える', starters: ['That way, you can wind down and sleep at', 'So you\'ll enjoy a stress-free stay without', 'You\'ll be able to relax comfortably until'], lv1Starters: [{ en: "You'll be able to relax and ...", ja: 'ゆっくり〜できます' }, { en: "It'll make your stay much ...", ja: '滞在がもっと〜に' }, { en: 'How does that sound?', ja: 'いかがでしょうか？' }] }
         ]
       },
       '5W1H': {
         id: '5W1H', name: '5W1H', subtitle: '抜け漏れ確認', color: '#818cf8',
         bg: 'rgba(129,140,248,0.14)', bd: 'rgba(129,140,248,0.52)',
         purpose: '空港向け配送やチェックイン手続きなど、抜け漏れ厳禁の確認を整理する型',
-        flow: 'When/Where(いつ・どこ) → Who/What(誰・何) → Why/How(理由・手順)',
+        flow: 'What/Who(何・誰) → When/Where(いつ・どこ) → How/Note(手順・注意点)',
         slots: [
-          { key: 'WW', badge: 'W/W', label: 'When / Where（いつ・どこで）', jaGuide: '日時・締切・送り先・滞在日程を正確に確認する', starters: ['First, let\'s double-check when and where:', 'To play it safe on timing,', 'Let\'s confirm your travel dates and destination:'] },
-          { key: 'WW2', badge: 'W/W', label: 'Who / What（誰が・何を）', jaGuide: 'ご宿泊者名・パスポート・荷物の内容や貴重品を確認', starters: ['Could I take a quick look at', 'Next, please make sure to take out', 'Could you also jot down'] },
-          { key: 'WH', badge: 'W/H', label: 'Why / How（理由・手順）', jaGuide: 'なぜその準備が必要かと、これからの手続きの流れを案内', starters: ['Because courier delivery takes 1 to 2 days,', 'That way, once we fill out', 'Here\'s how we\'ll get everything wrapped up:'] }
+          { key: 'WW', badge: 'W/W', label: 'What / Who（何・誰）', jaGuide: 'サービス内容・対象・ご宿泊者情報を明確にする', starters: ['First, let\'s double-check when and where:', 'To play it safe on timing,', 'Let\'s confirm your travel dates and destination:'], lv1Starters: [{ en: 'Sure, we offer ...', ja: 'はい、〜があります' }, { en: 'No problem, you can ...', ja: '問題なく〜できます' }, { en: "Here's how it works: ...", ja: '仕組みはこちらです' }] },
+          { key: 'WW2', badge: 'W/W', label: 'When / Where（いつ・どこで）', jaGuide: '日時・締切・場所・預け先を正確に伝える', starters: ['Could I take a quick look at', 'Next, please make sure to take out', 'Could you also jot down'], lv1Starters: [{ en: "It's located ... / Open until ...", ja: '場所は〜／時間は〜' }, { en: 'Just bring it here by ...', ja: '〜までにこちらへ' }, { en: 'Anytime before ...', ja: '〜前ならいつでも' }] },
+          { key: 'WH', badge: 'W/H', label: 'How / Note（手順・注意点）', jaGuide: '具体的な手続きの流れと注意点を案内する', starters: ['Because courier delivery takes 1 to 2 days,', 'That way, once we fill out', 'Here\'s how we\'ll get everything wrapped up:'], lv1Starters: [{ en: "Simply ... and you're all set.", ja: '〜するだけでOK' }, { en: 'Just keep in mind ...', ja: '1点ご注意は〜' }, { en: 'Let us know if you need ...', ja: '必要ならお知らせを' }] }
         ]
       }
     };
@@ -1729,6 +1869,7 @@
     const GEMINI_KEY = 'fd_framework_gemini_v1';
 
     const DEFAULT_SETTINGS = {
+      defaultLevel: 'lv1',
       hideGuestEn: false,
       hideGuestJa: true,
       showIdiomHints: true,
@@ -1748,7 +1889,7 @@
 
     const DEFAULT_GEMINI = {
       key: '',
-      model: 'gemini-2.5-flash',
+      model: 'gemini-3.5-flash-lite',
       customModel: ''
     };
 
@@ -1766,6 +1907,7 @@
       libFwFilter: 'ALL',
 
       // Practice state
+      level: 'lv1', // 'lv1' | 'lv2' | 'lv3'
       practiceFilter: 'ALL',
       activeScenarioId: null,
       activeTurnIdx: 0,
@@ -1778,10 +1920,13 @@
       showIdiomHintsInline: true,
 
       selectedFw: null,
+      selectedStarters: {}, // { slotKey: index } for Lv.1/Lv.2 guide-only chips
+      lv2AccordionOpen: false,
       inputMode: 'slot', // 'slot' | 'cont'
       slotTexts: {},
       contText: '',
       evaluated: false,
+      overwriteMasked: false,
       modelView: 'steps', // 'steps' | 'prose'
       modelJaShown: false,
       aiFeedback: null,
@@ -2494,13 +2639,28 @@
     }
 
     /* =========================================================================
-       8. IN-APP AI CORRECTION (Gemini API)
+       8. IN-APP AI CORRECTION (Gemini API — Level-Aware + 25s Timeout)
        ========================================================================= */
     function getActiveGeminiModel() {
-      if (state.gemini.model === 'custom') {
-        return (state.gemini.customModel || '').trim() || 'gemini-2.5-flash';
+      const m = (state.gemini.model || 'gemini-3.5-flash-lite').trim();
+      if (m === 'custom') {
+        return (state.gemini.customModel || '').trim() || 'gemini-3.5-flash-lite';
       }
-      return state.gemini.model || 'gemini-2.5-flash';
+      return m;
+    }
+
+    function cleanStarterForMatch(st) {
+      return String(st || '').replace(/\.\.\./g, '').replace(/[.,!?:;—]+/g, ' ').replace(/\s+/g, ' ').trim();
+    }
+
+    function getSelectedStartersList() {
+      const fw = FRAMEWORKS[state.selectedFw];
+      if (!fw) return [];
+      return fw.slots.map(slot => {
+        const idx = state.selectedStarters[slot.key] ?? 0;
+        const item = (slot.lv1Starters && slot.lv1Starters[idx]) || { en: slot.starters[0] || '', ja: '' };
+        return { slotKey: slot.key, badge: slot.badge, en: item.en, ja: item.ja };
+      });
     }
 
     async function callGeminiCorrection() {
@@ -2534,10 +2694,32 @@
       runBtn.disabled = true;
       runBtn.textContent = '⏳ AIが添削中...';
       box.classList.remove('hidden');
-      box.innerHTML = '<div style="font-size:13px;color:var(--violet);font-weight:700;">✨ 3つ星ホテルフロント基準で添削しています...</div>';
+      const lvLabel = state.level === 'lv1' ? 'Lv.1 基礎（短文・骨組み）' : state.level === 'lv2' ? 'Lv.2 標準（丁寧・実戦）' : 'Lv.3 洗練（プロ基準）';
+      box.innerHTML = `<div style="font-size:13px;color:var(--violet);font-weight:700;">✨ ${lvLabel}モードで添削しています...</div>`;
 
       const model = getActiveGeminiModel();
+      const chosenStartersText = getSelectedStartersList().map(s => `${s.badge}: "${s.en}"`).join(' / ');
+
+      let levelDirective = '';
+      if (state.level === 'lv1') {
+        levelDirective = `【重要：Lv.1 基礎モード】
+- 目標は「難しい単語を使わず、中学〜高校レベルの短い1文×各スロットで瞬発的に通じる骨組み」です。
+- ユーザーが選んだスターター（${chosenStartersText}）を活かして言えているかを評価してください。
+- improvementsは最も重要な1〜2点に絞ってください。
+- polishedは長いネイティブ表現にせず、ユーザーの選んだスターターをそのまま活かした短くシンプルな英語にしてください。`;
+      } else if (state.level === 'lv2') {
+        levelDirective = `【重要：Lv.2 標準（丁寧・実戦）モード】
+- 非ネイティブにも分かりやすい易しい語彙＋丁寧なクッション表現＋基本句動詞2〜3個のハイブリッド接客英語を目指します。
+- improvementsは最大3点。polishedは自然で丁寧、かつ現場で口に出しやすい長さにしてください。`;
+      } else {
+        levelDirective = `【重要：Lv.3 洗練（プロ）モード】
+- 3つ星国際ホテルのネイティブフロント基準で、自然な句動詞・イディオムと滑らかな話の運びへブラッシュアップしてください。
+- improvementsは最大3点。`;
+      }
+
       const prompt = `あなたは国際3つ星ホテルのネイティブ英語フロントトレーナーです。以下のフロントスタッフの英語回答を添削し、必ず指定のJSON形式のみで出力してください。
+
+${levelDirective}
 
 【シナリオ】${sc.title}
 【ゲスト発言】${turn.g}
@@ -2547,19 +2729,23 @@
 
 出力JSONスキーマ:
 {
-  "good": ["良かった点（型・イディオム・トーン）を日本語で2〜3項目"],
+  "good": ["良かった点（型・スターター・トーン）を日本語で2項目"],
   "improvements": [
     {"before": "元の英語表現", "after": "より自然な英語表現", "reason": "簡潔な日本語理由"}
   ],
-  "polished": "ユーザーの回答をベースに3つ星ホテルのネイティブ基準へ微調整した自然な英語1パラグラフ"
+  "polished": "指定レベルに合わせた自然な英語の仕上げ例（1パラグラフ）"
 }
-※ improvementsは最大3点。JSON以外のテキストは出力しないこと。`;
+※ JSON以外のテキストは出力しないこと。`;
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 25000);
 
       try {
         const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
         const res = await fetch(url, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
+          signal: controller.signal,
           body: JSON.stringify({
             contents: [{ parts: [{ text: prompt }] }],
             generationConfig: {
@@ -2568,6 +2754,7 @@
             }
           })
         });
+        clearTimeout(timeoutId);
         if (!res.ok) {
           const errData = await res.json().catch(() => ({}));
           throw new Error(errData.error?.message || `HTTP ${res.status}`);
@@ -2585,8 +2772,16 @@
         renderAiFeedbackBox();
         showToast('✨ AI添削が完了しました！', 'success');
       } catch (err) {
-        box.innerHTML = `<div style="font-size:12.5px;color:var(--rose-light);font-weight:700;">❌ AI添削エラー: ${esc(err.message)}</div>`;
-        showToast(`AI添削に失敗しました: ${err.message}`, 'error');
+        clearTimeout(timeoutId);
+        const isTimeout = err.name === 'AbortError';
+        const msg = isTimeout ? '応答が25秒を超えたためタイムアウトしました（設定で gemini-3.5-flash-lite をお試しください）' : err.message;
+        box.innerHTML = `
+          <div style="font-size:12.5px;color:var(--rose-light);font-weight:700;">❌ AI添削エラー: ${esc(msg)}</div>
+          <button type="button" id="btn-retry-gemini" class="btn btn-violet-soft btn-xs" style="align-self:flex-start;">🔄 もう一度試す</button>
+        `;
+        const retryBtn = document.getElementById('btn-retry-gemini');
+        if (retryBtn) retryBtn.addEventListener('click', callGeminiCorrection);
+        showToast(isTimeout ? 'タイムアウトしました。再試行してください' : `AI添削に失敗しました`, 'error');
       } finally {
         state.aiLoading = false;
         runBtn.disabled = false;
@@ -2705,12 +2900,15 @@
       state.guestSpeed = Number(state.settings.ttsRate) || 1.0;
       state.guestEnShown = !state.settings.hideGuestEn;
       state.guestJaShown = !state.settings.hideGuestJa;
-      state.showIdiomHintsInline = state.settings.showIdiomHints !== false;
+      state.showIdiomHintsInline = state.level === 'lv1' ? false : (state.settings.showIdiomHints !== false);
 
       state.selectedFw = null;
+      state.selectedStarters = {};
+      state.lv2AccordionOpen = false;
       state.slotTexts = {};
       state.contText = '';
       state.evaluated = false;
+      state.overwriteMasked = false;
       state.modelView = 'steps';
       state.modelJaShown = false;
       state.aiFeedback = null;
@@ -2785,8 +2983,23 @@
         const prev = getCombinedUserAnswer();
         state.selectedFw = fwId;
         state.slotTexts = {};
+        state.selectedStarters = {};
+        const fw = FRAMEWORKS[fwId];
+        if (fw) {
+          fw.slots.forEach(s => { state.selectedStarters[s.key] = 0; });
+        }
+        state.lv2AccordionOpen = false;
         if (prev && state.inputMode === 'cont') state.contText = prev;
       }
+      renderPracticeScreen();
+    }
+
+    function setPracticeLevel(lv) {
+      if (!['lv1', 'lv2', 'lv3'].includes(lv)) return;
+      state.level = lv;
+      state.settings.defaultLevel = lv;
+      state.showIdiomHintsInline = lv === 'lv1' ? false : (state.settings.showIdiomHints !== false);
+      savePersisted();
       renderPracticeScreen();
     }
 
@@ -2810,6 +3023,24 @@
       const sc = getActiveScenario();
       const turn = getActiveTurn();
       if (!sc || !turn) return;
+
+      // Sync 3-Level Switcher UI
+      document.querySelectorAll('.level-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lv === state.level);
+      });
+      const lvDesc = document.getElementById('p-level-desc');
+      if (lvDesc) {
+        if (state.level === 'lv1') {
+          lvDesc.textContent = '骨組み・選択ガイド';
+          lvDesc.className = 'badge badge-emerald';
+        } else if (state.level === 'lv2') {
+          lvDesc.textContent = '丁寧・実戦（ヒント折りたたみ）';
+          lvDesc.className = 'badge badge-sky';
+        } else {
+          lvDesc.textContent = 'プロ・ネイティブ基準';
+          lvDesc.className = 'badge badge-amber';
+        }
+      }
 
       document.getElementById('p-mode-badge').textContent = sc.turns.length > 1
         ? `複数ターン Turn ${state.activeTurnIdx + 1}/${sc.turns.length}`
@@ -2994,20 +3225,51 @@
       if (state.inputMode === 'slot') {
         slotWrap.innerHTML = '';
         fw.slots.forEach(slot => {
+          const activeIdx = state.selectedStarters[slot.key] ?? 0;
+          const lv1Choices = slot.lv1Starters || [];
           const card = document.createElement('div');
           card.className = 'slot-card';
           card.style.borderLeftColor = fw.color;
+
+          let starterBlockHtml = '';
+          if (state.level === 'lv1') {
+            starterBlockHtml = `
+              <div style="font-size:11px;font-weight:800;color:var(--emerald-light);">✨ 使う書き出し・つなぎを選択（タップで発光・声に出して発話）</div>
+              <div class="lv1-starter-list">
+                ${lv1Choices.map((st, idx) => `
+                  <button type="button" class="lv1-starter-chip${idx === activeIdx ? ' active-guide' : ''}" data-slot-key="${slot.key}" data-st-idx="${idx}">
+                    <span class="st-en">${idx === activeIdx ? '▶ ' : ''}${esc(st.en)}</span>
+                    <span class="st-ja">${esc(st.ja)}</span>
+                  </button>
+                `).join('')}
+              </div>
+            `;
+          } else if (state.level === 'lv2') {
+            starterBlockHtml = `
+              <button type="button" class="lv2-accordion-btn" data-acc-toggle="1">
+                <span>💡 書き出し・つなぎヒントを見る</span>
+                <span>${state.lv2AccordionOpen ? '▲ 閉じる' : '▼ 開く'}</span>
+              </button>
+              <div class="lv1-starter-list${state.lv2AccordionOpen ? '' : ' hidden'}">
+                ${lv1Choices.map((st, idx) => `
+                  <button type="button" class="lv1-starter-chip${idx === activeIdx ? ' active-guide' : ''}" data-slot-key="${slot.key}" data-st-idx="${idx}">
+                    <span class="st-en">${idx === activeIdx ? '▶ ' : ''}${esc(st.en)}</span>
+                    <span class="st-ja">${esc(st.ja)}</span>
+                  </button>
+                `).join('')}
+              </div>
+            `;
+          }
+
           card.innerHTML = `
             <div class="row-between">
               ${fwBadgeHtml(fw.id, slot.badge)}
               <span style="font-size:12.5px;font-weight:800;color:#fff;flex:1;">${esc(slot.label)}</span>
             </div>
             <div class="slot-hint">💡 ${esc(slot.jaGuide)}</div>
-            <div class="scroll-row">
-              ${slot.starters.map(st => `<button type="button" class="starter-chip" data-starter="${esc(st)}">+ ${esc(st)}</button>`).join('')}
-            </div>
+            ${starterBlockHtml}
             <div class="slot-input-row">
-              <textarea class="textarea" rows="2" data-slot="${slot.key}" placeholder="${esc(slot.label)} を入力または🎙️音声入力...">${esc(state.slotTexts[slot.key] || '')}</textarea>
+              <textarea class="textarea" rows="2" data-slot="${slot.key}" placeholder="${state.level === 'lv1' ? '光っている書き出しから声に出して🎙️発話...' : esc(slot.label) + ' を入力または🎙️音声入力...'}">${esc(state.slotTexts[slot.key] || '')}</textarea>
               <button type="button" class="slot-mic-btn" data-mic="${slot.key}" aria-label="音声入力">🎙️</button>
             </div>
           `;
@@ -3016,21 +3278,45 @@
             state.slotTexts[slot.key] = e.target.value;
             renderIdiomChips();
           });
-          card.querySelectorAll('.starter-chip').forEach(ch => {
+
+          // Guide-Only Click Handler (NEVER auto-inserts into textarea!)
+          card.querySelectorAll('.lv1-starter-chip').forEach(ch => {
             ch.addEventListener('click', () => {
-              const cur = ta.value.trim();
-              const next = cur ? cur + ' ' + ch.dataset.starter + ' ' : ch.dataset.starter + ' ';
-              ta.value = next;
-              state.slotTexts[slot.key] = next;
-              ta.focus();
-              renderIdiomChips();
+              const sk = ch.dataset.slotKey;
+              const sIdx = parseInt(ch.dataset.stIdx, 10) || 0;
+              state.selectedStarters[sk] = sIdx;
+              renderComposeArea();
             });
           });
+
+          const accBtn = card.querySelector('[data-acc-toggle]');
+          if (accBtn) {
+            accBtn.addEventListener('click', () => {
+              state.lv2AccordionOpen = !state.lv2AccordionOpen;
+              renderComposeArea();
+            });
+          }
+
           const micBtn = card.querySelector('.slot-mic-btn');
           micBtn.addEventListener('click', () => toggleSTT(slot.key, micBtn));
           slotWrap.appendChild(card);
         });
       } else {
+        // Continuous mode: Show Speaking Guide Bar in Lv.1
+        const guideBar = document.getElementById('cont-speaking-guide');
+        if (state.level === 'lv1') {
+          const chosen = getSelectedStartersList();
+          guideBar.innerHTML = `
+            <div style="font-size:11.5px;font-weight:800;color:var(--emerald-light);">🗣️ Lv.1 スピーキングガイド（このまま順番に声に出して一気通し！）</div>
+            <div class="speaking-guide-flow">
+              ${chosen.map((c, i) => `<span class="speaking-guide-pill">${i + 1}. ${esc(c.en)}</span>${i < chosen.length - 1 ? '<span>→</span>' : ''}`).join('')}
+            </div>
+          `;
+          guideBar.classList.remove('hidden');
+        } else {
+          guideBar.classList.add('hidden');
+        }
+
         const strip = document.getElementById('cont-guide-strip');
         strip.innerHTML = fw.slots.map(slot => `
           <div class="step-guide-item">
@@ -3070,6 +3356,43 @@
 
       document.getElementById('p-score-detail').textContent =
         `イディオム達成率 ${res.idiomPct}% (${res.idiomHits}/${res.idiomTotal}) ・ 重要語カバー ${res.kwPct}% ・ 構成充実度 ${res.structPct}%`;
+
+      // Lv.1 Starter Mastery Check
+      const stCheckBox = document.getElementById('p-starter-check-box');
+      if (state.level === 'lv1' && state.selectedFw) {
+        const chosen = getSelectedStartersList();
+        const ansNorm = normalizeText(ans);
+        let hitCount = 0;
+        const pillsHtml = chosen.map(c => {
+          const core = normalizeText(cleanStarterForMatch(c.en));
+          const words = core.split(' ').filter(Boolean);
+          const matched = words.length > 0 && (ansNorm.includes(core) || (words.length >= 2 && ansNorm.includes(words.slice(0, 2).join(' '))));
+          if (matched) hitCount++;
+          return `<span class="badge ${matched ? 'badge-emerald' : 'badge-slate'}">${matched ? '✓ ' : ''}${esc(c.en)}</span>`;
+        }).join('');
+        document.getElementById('p-starter-check-rate').textContent = `${hitCount}/${chosen.length} 定着`;
+        document.getElementById('p-starter-check-pills').innerHTML = pillsHtml;
+        stCheckBox.classList.remove('hidden');
+      } else {
+        stCheckBox.classList.add('hidden');
+      }
+
+      // Overwrite Speaking Mask
+      const maskArea = document.getElementById('p-feedback-mask-area');
+      const owBtn = document.getElementById('btn-toggle-overwrite');
+      maskArea.classList.toggle('overwrite-masked', state.overwriteMasked);
+      owBtn.textContent = state.overwriteMasked ? '👁 お手本・添削を再表示' : '🔁 画面を隠して2周目';
+
+      // Optional Level-Specific Model (S_LV1 / S_LV2)
+      const lvModelBox = document.getElementById('p-level-model-box');
+      const lvText = state.level === 'lv1' ? (turn.sLv1 || '') : state.level === 'lv2' ? (turn.sLv2 || '') : '';
+      if (lvText) {
+        document.getElementById('p-level-model-badge').textContent = state.level === 'lv1' ? 'Lv.1 基礎お手本' : 'Lv.2 標準お手本';
+        document.getElementById('p-level-model-text').textContent = lvText;
+        lvModelBox.classList.remove('hidden');
+      } else {
+        lvModelBox.classList.add('hidden');
+      }
 
       document.getElementById('p-user-answer-view').innerHTML = highlightIdiomsInProse(ans, idioms, 'user-hit-idiom');
 
@@ -3373,7 +3696,7 @@ ${modelProse}
           else if (k === 'IDIOMS' && !cur) scenarioIdioms = parseIdiomsLine(v);
           else if (k === 'G') {
             finalizeTurn();
-            cur = { g: v, gJa: '', gAudio: '', bestFw: '', altFw: [], why: '', idioms: [], s: '', sJa: '', sAudio: '', steps: [] };
+            cur = { g: v, gJa: '', gAudio: '', bestFw: '', altFw: [], why: '', idioms: [], s: '', sJa: '', sAudio: '', sLv1: '', sLv2: '', steps: [] };
           } else if (cur) {
             if (k === 'G_JA') cur.gJa = v;
             else if (k === 'G_AUDIO') cur.gAudio = v;
@@ -3384,6 +3707,8 @@ ${modelProse}
             else if (k === 'S') cur.s = v;
             else if (k === 'S_JA') cur.sJa = v;
             else if (k === 'S_AUDIO') cur.sAudio = v;
+            else if (k === 'S_LV1') cur.sLv1 = v;
+            else if (k === 'S_LV2') cur.sLv2 = v;
             else if (k === 'STEPS') cur.steps = parseStepsLine(v);
             else if (k === 'S_PARTS') {
               cur.steps = parsePipeList(v).map(item => {
@@ -3428,6 +3753,8 @@ ${modelProse}
           if (fullS) lines.push(`S: ${fullS}`);
           if (t.sJa) lines.push(`S_JA: ${t.sJa}`);
           if (t.sAudio) lines.push(`S_AUDIO: ${t.sAudio}`);
+          if (t.sLv1) lines.push(`S_LV1: ${t.sLv1}`);
+          if (t.sLv2) lines.push(`S_LV2: ${t.sLv2}`);
           if (t.steps && t.steps.length) {
             lines.push(`STEPS: ${t.steps.map(st => `${st.label}::${st.text}`).join(' || ')}`);
           }
@@ -3541,9 +3868,11 @@ STEPS: [P] Point::Step 1 English || [R] Reason::Step 2 English || [E] Detail::St
       }
 
       document.getElementById('set-gemini-key').value = g.key || '';
-      document.getElementById('set-gemini-model').value = g.model || 'gemini-2.5-flash';
+      const validModels = ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-4-hydrogen', 'custom'];
+      const curModel = validModels.includes(g.model) ? g.model : 'gemini-3.5-flash-lite';
+      document.getElementById('set-gemini-model').value = curModel;
       document.getElementById('set-gemini-custom-model').value = g.customModel || '';
-      document.getElementById('gemini-custom-model-wrap').classList.toggle('hidden', (g.model || 'gemini-2.5-flash') !== 'custom');
+      document.getElementById('gemini-custom-model-wrap').classList.toggle('hidden', curModel !== 'custom');
 
       const gmBadge = document.getElementById('gemini-status-badge');
       if ((g.key || '').trim()) {
@@ -3554,6 +3883,7 @@ STEPS: [P] Point::Step 1 English || [R] Reason::Step 2 English || [E] Detail::St
         gmBadge.className = 'badge badge-slate';
       }
 
+      document.getElementById('set-default-level').value = s.defaultLevel || 'lv1';
       document.getElementById('set-hide-guest-en').checked = !!s.hideGuestEn;
       document.getElementById('set-hide-guest-ja').checked = !!s.hideGuestJa;
       document.getElementById('set-show-idiom-hints').checked = s.showIdiomHints !== false;
@@ -3576,10 +3906,11 @@ STEPS: [P] Point::Step 1 English || [R] Reason::Step 2 English || [E] Detail::St
       };
       state.gemini = {
         key: document.getElementById('set-gemini-key').value.trim(),
-        model: document.getElementById('set-gemini-model').value || 'gemini-2.5-flash',
+        model: (document.getElementById('set-gemini-model').value || 'gemini-3.5-flash-lite').trim(),
         customModel: document.getElementById('set-gemini-custom-model').value.trim()
       };
       state.settings = {
+        defaultLevel: document.getElementById('set-default-level').value || 'lv1',
         hideGuestEn: document.getElementById('set-hide-guest-en').checked,
         hideGuestJa: document.getElementById('set-hide-guest-ja').checked,
         showIdiomHints: document.getElementById('set-show-idiom-hints').checked,
@@ -3629,6 +3960,33 @@ STEPS: [P] Point::Step 1 English || [R] Reason::Step 2 English || [E] Detail::St
       });
 
       // Practice Tab Controls
+      document.querySelectorAll('.level-btn').forEach(btn => {
+        btn.addEventListener('click', () => setPracticeLevel(btn.dataset.lv));
+      });
+      document.getElementById('btn-toggle-overwrite').addEventListener('click', () => {
+        state.overwriteMasked = !state.overwriteMasked;
+        renderModelFeedback();
+        if (state.overwriteMasked) {
+          showToast('🔁 お手本・添削を隠しました。そのまま2周目を声に出しましょう！', 'info');
+        }
+      });
+      document.getElementById('btn-result-clear').addEventListener('click', () => {
+        stopSTT();
+        state.slotTexts = {};
+        state.contText = '';
+        state.evaluated = false;
+        state.overwriteMasked = false;
+        state.aiFeedback = null;
+        renderPracticeScreen();
+        showToast('入力をクリアしました', 'info');
+      });
+      document.getElementById('btn-play-level-model').addEventListener('click', () => {
+        const turn = getActiveTurn();
+        if (!turn) return;
+        const txt = state.level === 'lv1' ? turn.sLv1 : turn.sLv2;
+        if (txt) speakWithAzureOrFallback(txt, getActiveStaffAzureVoice(), 'staff', Number(state.settings.ttsRate) || 1.0);
+      });
+
       document.getElementById('btn-random-next').addEventListener('click', () => pickRandomScenario(true));
       document.getElementById('btn-result-random').addEventListener('click', () => pickRandomScenario(true));
       document.getElementById('p-fw-filter').addEventListener('change', (e) => {
@@ -3865,9 +4223,9 @@ STEPS: [P] Point::Step 1 English || [R] Reason::Step 2 English || [E] Detail::St
 
       document.getElementById('btn-test-gemini').addEventListener('click', async () => {
         const key = document.getElementById('set-gemini-key').value.trim();
-        const modelSel = document.getElementById('set-gemini-model').value;
+        const modelSel = document.getElementById('set-gemini-model').value.trim();
         const model = modelSel === 'custom'
-          ? (document.getElementById('set-gemini-custom-model').value.trim() || 'gemini-2.5-flash')
+          ? (document.getElementById('set-gemini-custom-model').value.trim() || 'gemini-3.5-flash-lite')
           : modelSel;
         if (!key) {
           showToast('先にGemini API Keyを入力してください', 'warn');
@@ -3876,20 +4234,25 @@ STEPS: [P] Point::Step 1 English || [R] Reason::Step 2 English || [E] Detail::St
         const btn = document.getElementById('btn-test-gemini');
         btn.disabled = true;
         btn.textContent = '⏳ Gemini接続テスト中...';
+        const controller = new AbortController();
+        const tId = setTimeout(() => controller.abort(), 15000);
         try {
           const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;
           const res = await fetch(url, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
+            signal: controller.signal,
             body: JSON.stringify({ contents: [{ parts: [{ text: 'Reply with OK only.' }] }] })
           });
+          clearTimeout(tId);
           if (!res.ok) {
             const errData = await res.json().catch(() => ({}));
             throw new Error(errData.error?.message || `HTTP ${res.status}`);
           }
           showToast(`✅ Gemini (${model}) 接続成功！`, 'success');
         } catch (err) {
-          showToast(`❌ Gemini接続失敗: ${err.message}`, 'error');
+          clearTimeout(tId);
+          showToast(`❌ Gemini接続失敗: ${err.name === 'AbortError' ? 'タイムアウト' : err.message}`, 'error');
         } finally {
           btn.disabled = false;
           btn.textContent = '🧪 Gemini接続テスト';
@@ -3932,6 +4295,7 @@ STEPS: [P] Point::Step 1 English || [R] Reason::Step 2 English || [E] Detail::St
 
       const savedGm = loadJsonStorage(GEMINI_KEY);
       if (savedGm) state.gemini = { ...DEFAULT_GEMINI, ...savedGm };
+      state.level = state.settings.defaultLevel || 'lv1';
 
       bindEvents();
       syncSettingsUI();
