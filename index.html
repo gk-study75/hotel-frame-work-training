@@ -1069,6 +1069,18 @@
           <button id="btn-test-gemini" type="button" class="btn btn-violet-soft btn-full">🧪 Gemini接続テスト</button>
         </div>
 
+        <!-- Framework Audit & Auto-Migration -->
+        <div class="card card-emerald stack">
+          <div class="row-between">
+            <h2 class="card-title">🧭 推奨フレームワーク基準の最適化</h2>
+            <span class="badge badge-emerald">v3.1</span>
+          </div>
+          <p class="card-desc" style="margin-top:0;">
+            「ホテル過失の謝罪（LAST / LEAP）」と「ゲスト起因トラブル・有料規約（Sandwich / PREP）」の基準に合わせて、保存済みシナリオの推奨型を最新基準へ安全に更新します（習得履歴は保持されます）。
+          </p>
+          <button id="btn-audit-frameworks" type="button" class="btn btn-emerald-soft btn-full">🔄 推奨型を最新基準で再最適化</button>
+        </div>
+
         <!-- Display & Training Defaults -->
         <div class="card stack">
           <h2 class="card-title">🎯 表示・練習デフォルト設定</h2>
@@ -1211,8 +1223,19 @@
         slots: [
           { key: 'L', badge: 'L', label: 'Listen（傾聴）', jaGuide: '知らせてくれたことを真っ先に受け止める', starters: ['Thank you for bringing this to my attention.', 'I hear everything you\'re saying.', 'Got it—thank you for calling right away.'], lv1Starters: [{ en: 'Thank you for telling us.', ja: 'お知らせ感謝' }, { en: 'I hear you.', ja: '承知しました' }, { en: 'Thank you for calling.', ja: 'お電話感謝' }] },
           { key: 'E', badge: 'E', label: 'Empathize（共感）', jaGuide: 'ゲストの不快感・焦り・疲れに寄り添う', starters: ['I totally hear where you\'re coming from.', 'I completely understand how frustrating it is to', 'I know how tough it is to put up with'], lv1Starters: [{ en: 'I understand how ...', ja: 'お気持ち分かります' }, { en: 'That must be ...', ja: 'それは大変ですね' }, { en: "I know it's hard to ...", ja: '〜は辛いですよね' }] },
-          { key: 'A', badge: 'A', label: 'Apologize（謝罪）', jaGuide: '言い訳せず誠実にお詫びする', starters: ['I\'m truly sorry for the trouble tonight.', 'I\'m really sorry your rest is being disrupted.', 'Please accept my sincere apologies for'], lv1Starters: [{ en: "I'm really sorry for ...", ja: '本当に申し訳ない' }, { en: 'I apologize for ...', ja: 'お詫びします' }, { en: "I'm sorry you had to ...", ja: 'ご不便をおかけし〜' }] },
+          { key: 'A', badge: 'A', label: 'Apologize（謝罪・寄り添い）', jaGuide: 'ホテル過失なら誠実に謝罪、状況への同情なら寄り添いを伝える', starters: ['I\'m truly sorry for the trouble tonight.', 'I\'m really sorry your rest is being disrupted.', 'Please accept my sincere apologies for'], lv1Starters: [{ en: "I'm truly sorry about ...", ja: '本当に申し訳ない［ホテル過失・謝罪］' }, { en: 'I apologize for ...', ja: 'お詫び申し上げます［ホテル過失・丁寧］' }, { en: "I'm sorry you're dealing with ...", ja: '大変な状況ですね［状況への寄り添い］' }] },
           { key: 'P', badge: 'P', label: 'Problem-solve（解決策）', jaGuide: '今すぐ取る具体的アクションを提示する', starters: ['I\'ll head up right away to', 'Let\'s work around this right now—', 'Here is what I can do immediately:'], lv1Starters: [{ en: 'Right now, I will ...', ja: '今すぐ〜します' }, { en: 'Let me check and ...', ja: '確認して〜します' }, { en: "I'll send someone to ...", ja: 'スタッフを〜' }] }
+        ]
+      },
+      Sandwich: {
+        id: 'Sandwich', name: 'Sandwich', subtitle: 'やわらか拒否', color: '#f59e0b',
+        bg: 'rgba(245,158,11,0.14)', bd: 'rgba(245,158,11,0.52)',
+        purpose: '満室や規約で要望を断る際や、ゲスト起因トラブルの有料ルール説明を角を立てず伝える型',
+        flow: 'Top(安心・感謝クッション) → Middle(お断り・規約) → Bottom(代替案・前向きな締め)',
+        slots: [
+          { key: 'TOP', badge: 'TOP', label: 'Top（クッション・安心）', jaGuide: 'まず要望や焦りを受け止め、安心感や感謝を伝える', starters: ['Don\'t worry, let\'s sort this out right away.', 'I totally hear you on wanting to', 'I\'d love to help you out with that,'], lv1Starters: [{ en: "Don't worry, let's sort this out.", ja: 'ご安心ください［トラブル寄り添い］' }, { en: 'I understand how you feel, ...', ja: 'お気持ち分かります' }, { en: 'Thank you for asking, ...', ja: 'ご質問感謝' }] },
+          { key: 'MID', badge: 'MID', label: 'Middle（お断り・規約）', jaGuide: 'できない理由・規約・費用を丁寧にハッキリ伝える', starters: ['However, my hands are tied today because', 'For your security, we need to', 'Unfortunately, that goes against our policy—'], lv1Starters: [{ en: 'However, our rule is ...', ja: 'ただ規則として〜' }, { en: "Unfortunately, we can't ...", ja: 'あいにく〜できず' }, { en: 'Actually, we have to ...', ja: '実は〜する必要が' }] },
+          { key: 'BOT', badge: 'BOT', label: 'Bottom（代替案・前向きな締め）', jaGuide: '代わりに提供できる最善策や安心できる解決策で締める', starters: ['Instead, we\'d be happy to', 'The easiest way to work around it is', 'What we can do right now is'], lv1Starters: [{ en: 'Instead, we can ...', ja: '代わりに〜できます' }, { en: 'So, how about ...', ja: 'ですので〜はいかが' }, { en: "If you'd like, you can ...", ja: 'よろしければ〜' }] }
         ]
       },
       Sandwich: {
@@ -1264,11 +1287,11 @@
       LAST: {
         id: 'LAST', name: 'LAST', subtitle: '迅速解決', color: '#10b981',
         bg: 'rgba(16,185,129,0.14)', bd: 'rgba(16,185,129,0.52)',
-        purpose: '補充漏れや鍵再発行など、その場でサッと復旧できる不備を手早く収める型',
-        flow: 'Listen(傾聴) → Apologize(謝罪) → Solve(即時解決) → Thank(感謝)',
+        purpose: '補充漏れなどホテル側の不備をその場でサッと復旧して収める型',
+        flow: 'Listen(傾聴) → Apologize/Sympathize(謝罪・寄り添い) → Solve(即時解決) → Thank(感謝)',
         slots: [
           { key: 'L', badge: 'L', label: 'Listen（傾聴・把握）', jaGuide: '何が起きているかを即座に把握し安心させる', starters: ['Got it—thank you for letting me know right away.', 'Don\'t beat yourself up—', 'I hear you, let\'s take care of that immediately.'], lv1Starters: [{ en: 'Thank you for letting us know.', ja: 'お知らせ感謝' }, { en: 'I hear you, ...', ja: '承知しました' }, { en: "Don't worry, ...", ja: 'ご安心ください' }] },
-          { key: 'A', badge: 'A', label: 'Apologize（謝罪）', jaGuide: 'お手数やご不便をおかけした点へ端的に謝罪', starters: ['I\'m really sorry we missed that during cleaning.', 'Sorry for the hassle tonight.', 'I apologize for the oversight.'], lv1Starters: [{ en: "I'm very sorry about ...", ja: '大変申し訳ない' }, { en: "I'm sorry for the trouble.", ja: 'ご迷惑をおかけし' }, { en: 'I apologize for ...', ja: 'お詫び申し上げます' }] },
+          { key: 'A', badge: 'A', label: 'Apologize / Sympathize（謝罪・寄り添い）', jaGuide: 'ホテル過失なら謝罪、ゲスト起因のトラブルなら寄り添いを伝える', starters: ['I\'m really sorry we missed that during cleaning.', 'I\'m sorry to hear that.', 'I apologize for the oversight.'], lv1Starters: [{ en: "I'm sorry to hear that.", ja: '大変でしたね［ゲスト起因・寄り添い］' }, { en: "I'm very sorry about ...", ja: '大変申し訳ない［ホテル過失・謝罪］' }, { en: 'I apologize for ...', ja: 'お詫び申し上げます［ホテル過失・丁寧］' }] },
           { key: 'S', badge: 'S', label: 'Solve（即時解決）', jaGuide: '今すぐお渡し・お届け・再発行する解決策を実行', starters: ['I\'ll get that sorted out right now—', 'Let me bring up fresh supplies right away,', 'I\'ll deactivate the old card and issue a new one—'], lv1Starters: [{ en: "I'll fix this right away by ...", ja: 'すぐ〜で解決します' }, { en: 'Let me take care of ...', ja: '私にお任せください' }, { en: "Right now, I'm going to ...", ja: '今すぐ〜いたします' }] },
           { key: 'T', badge: 'T', label: 'Thank（感謝・締め）', jaGuide: 'お知らせへの感謝で気持ちよく締めくくる', starters: ['Thank you so much for bringing this up!', 'Thanks for bearing with us—', 'Appreciate your patience, and enjoy the rest of your stay!'], lv1Starters: [{ en: 'Thank you for your patience.', ja: 'お待ちいただき感謝' }, { en: 'We really appreciate ...', ja: '本当に感謝します' }, { en: 'Please call us anytime if ...', ja: 'いつでもお電話を' }] }
         ]
@@ -1785,9 +1808,9 @@
             g: "Oh man, I totally messed up—I lost my room key card somewhere downtown! Can you issue me a replacement so I can get back into my room?",
             gJa: "やばい、完全にやらかした！繁華街のどこかでルームキー落としちゃったんだよ！部屋に戻れるように再発行してもらえる？",
             gAudio: "",
-            bestFw: "LAST",
-            altFw: ["PREP", "5W1H"],
-            why: "Turn 1は鍵紛失のスピード対応。LASTで安心させつつお気遣い→本人確認＆旧カード無効化・1,000円（現金/カード可）で即再発行→感謝と手早く収めます。",
+            bestFw: "Sandwich",
+            altFw: ["PREP", "STAR"],
+            why: "鍵の紛失はゲスト側の過失でありホテルが謝罪すべき場面ではないため、LASTではなくSandwichで「安心させる寄り添い→本人確認と再発行料1,000円の規約→旧カード即時無効化＆すぐ戻れる安心感」の順に伝えるのがプロとして自然です。",
             idioms: [
               { en: "beat yourself up", ja: "自分を責める・気にする" },
               { en: "all the time", ja: "よくあること・しょっちゅう" },
@@ -1795,14 +1818,13 @@
               { en: "play it safe", ja: "安全を期す" },
               { en: "rest assured", ja: "どうぞご安心ください" }
             ],
-            s: "Don't beat yourself up at all—losing a key card happens all the time, so let's get this sorted out right away. Sorry for the hassle so late at night. To play it safe, could I check your ID or confirm your date of birth? Once verified, I'll deactivate the lost card immediately so you can rest assured your room is secure, and issue a fresh key for our standard 1,000-yen replacement fee by cash or card. Thanks for bearing with me—you'll be back in your room in a minute!",
-            sJa: "全くお気になさらないでください、カードキーを無くされることはよくありますので、すぐに対処いたしますね。夜遅くに大変な思いをされましたね。安全を期すためご身分証か生年月日を確認させていただけますか？確認できましたら紛失された鍵を直ちに無効化してお部屋の安全を確保し、通常の再発行料1,000円（現金・カード可）にて新しい鍵をお作りいたします。ご協力ありがとうございます、すぐお部屋へお戻りいただけますよ！",
+            s: "Don't beat yourself up at all—losing a key card happens all the time, so let's get this sorted out right away. To play it safe, we'll need to check your ID or confirm your date of birth, and our standard 1,000-yen replacement fee applies by cash or card. Once verified, I'll deactivate the lost card immediately so you can rest assured your room is secure, and you'll be back in your room in a minute!",
+            sJa: "全くお気になさらないでください、カードキーを無くされることはよくありますので、すぐに対処いたしますね。安全を期すためご身分証か生年月日を確認させていただき、通常の再発行料1,000円（現金・カード可）を頂戴しております。確認できましたら紛失された鍵を直ちに無効化してお部屋の安全を確保し、すぐにお部屋へお戻りいただけますよ！",
             sAudio: "",
             steps: [
-              { label: "[L] Listen", key: "L", text: "Don't beat yourself up at all—losing a key card happens all the time, so let's get this sorted out right away." },
-              { label: "[A] Apologize", key: "A", text: "Sorry for the hassle so late at night." },
-              { label: "[S] Solve", key: "S", text: "To play it safe, could I check your ID or confirm your date of birth? Once verified, I'll deactivate the lost card immediately so you can rest assured your room is secure, and issue a fresh key for our standard 1,000-yen replacement fee by cash or card." },
-              { label: "[T] Thank", key: "T", text: "Thanks for bearing with me—you'll be back in your room in a minute!" }
+              { label: "[TOP] Cushion / Reassure", key: "TOP", text: "Don't beat yourself up at all—losing a key card happens all the time, so let's get this sorted out right away." },
+              { label: "[MID] Policy / Verification", key: "MID", text: "To play it safe, we'll need to check your ID or confirm your date of birth, and our standard 1,000-yen replacement fee applies by cash or card." },
+              { label: "[BOT] Quick Resolution", key: "BOT", text: "Once verified, I'll deactivate the lost card immediately so you can rest assured your room is secure, and you'll be back in your room in a minute!" }
             ]
           },
           {
@@ -2720,6 +2742,10 @@
       const prompt = `あなたは国際3つ星ホテルのネイティブ英語フロントトレーナーです。以下のフロントスタッフの英語回答を添削し、必ず指定のJSON形式のみで出力してください。
 
 ${levelDirective}
+
+【重要なホスピタリティ判定基準】
+- ホテル側の過失（騒音・設備不良・清掃ミス等）には誠実な謝罪（I apologize / I'm truly sorry）が適切です。
+- 一方、ゲスト側の過失や有料規約の説明（カードキー紛失・レイトCO有料・規約によるお断り等）で、ホテル側が非を認めるような不要な謝罪（"I apologize for..." 等）をしていないかも必ずチェックし、もし不要な謝罪があれば "Don't worry" や "I'm sorry to hear that" のような寄り添い・安心表現へ直すよう指摘してください。
 
 【シナリオ】${sc.title}
 【ゲスト発言】${turn.g}
@@ -4266,13 +4292,54 @@ STEPS: [P] Point::Step 1 English || [R] Reason::Step 2 English || [E] Detail::St
         playAchievementAudio(98, document.getElementById('set-mp3-95').value.trim());
       });
 
-      document.getElementById('btn-save-settings').addEventListener('click', () => {
-        readSettingsFormIntoState();
-        savePersisted();
-        saveApiConfigs();
-        syncSettingsUI();
-        showToast('✅ すべての設定を保存しました！', 'success');
+      document.getElementById('btn-audit-frameworks').addEventListener('click', () => {
+        const updatedCount = migrateAuditedFrameworks(true);
+        if (updatedCount > 0) {
+          showToast(`✅ ${updatedCount}件のシナリオの推奨型を最新基準へ最適化しました！`, 'success');
+          renderPracticeScreen();
+          renderLibraryTab();
+        } else {
+          showToast('✅ すべてのシナリオはすでに最新基準になっています', 'info');
+        }
       });
+
+      document.getElementById('btn-save-settings').addEventListener('click', () => {
+    function migrateAuditedFrameworks(forceToast = false) {
+      let updated = 0;
+      state.scenarios.forEach(sc => {
+        const title = sc.title || '';
+        const t0 = sc.turns && sc.turns[0];
+        if (!t0) return;
+
+        // Audit Rule 1: Imported "カードキー紛失" (3,000 yen cash deposit) Turn 1: LAST -> Sandwich
+        if (/カードキー紛失/.test(title) && t0.bestFw === 'LAST') {
+          t0.bestFw = 'Sandwich';
+          t0.altFw = ['PREP', 'STAR'];
+          t0.why = '鍵の紛失はゲスト側の過失でありホテルが謝罪すべき場面ではないため、LASTではなくSandwichで「安心させる寄り添い→防犯上の2枚リセット＆現金3,000円デポジット規約→すぐ再発行＆見つかれば全額返金という安心感」で包むのが自然です。';
+          t0.s = "Don't worry, no need to panic—I hear you, and let's sort this out right away. For your security, we need to wipe out the old key setup and reissue a fresh pair, and a 3,000-yen cash deposit kicks in up front for the missing card. We'll get your new keys ready in a minute, and if the lost card turns up before check-out, we'll refund the full 3,000 yen on the spot!";
+          t0.sJa = 'ご安心ください、慌てなくて大丈夫ですので今すぐ対処いたしましょう。防犯上、古い鍵の設定を完全にリセットして新しい2枚1組を再発行する必要があり、紛失されたカード1枚につき現金3,000円のデポジットを事前にお預かりしております。すぐ新しい鍵をご用意いたしますし、チェックアウトまでに見つかればその場で全額3,000円お返しいたしますね！';
+          t0.steps = [
+            { label: '[Top] Cushion', key: 'TOP', text: "Don't worry, no need to panic—I hear you, and let's sort this out right away." },
+            { label: '[Mid] Policy', key: 'MID', text: 'For your security, we need to wipe out the old key setup and reissue a fresh pair, and a 3,000-yen cash deposit kicks in up front for the missing card.' },
+            { label: '[Bot] Resolution', key: 'BOT', text: "We'll get your new keys ready in a minute, and if the lost card turns up before check-out, we'll refund the full 3,000 yen on the spot!" }
+          ];
+          updated++;
+        }
+
+        // Audit Rule 2: Preset 12 Turn 1 (Lost key card): LAST -> Sandwich
+        if (sc.id === 'preset_12' && t0.bestFw === 'LAST') {
+          const def12 = DEFAULT_SCENARIOS.find(d => d.id === 'preset_12');
+          if (def12 && def12.turns && def12.turns[0]) {
+            Object.assign(t0, JSON.parse(JSON.stringify(def12.turns[0])));
+            updated++;
+          }
+        }
+      });
+
+      if (updated > 0) {
+        savePersisted();
+      }
+      return updated;
     }
 
     function init() {
@@ -4289,6 +4356,8 @@ STEPS: [P] Point::Step 1 English || [R] Reason::Step 2 English || [E] Detail::St
         state.settings = { ...DEFAULT_SETTINGS };
         savePersisted();
       }
+
+      migrateAuditedFrameworks(false);
 
       const savedAz = loadJsonStorage(AZURE_KEY);
       if (savedAz) state.azure = { ...DEFAULT_AZURE, ...savedAz };
