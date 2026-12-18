@@ -643,6 +643,7 @@
   </style>
 </head>
 <body>
+  <div id="runtime-error-banner" class="hidden" style="position:sticky;top:0;z-index:100;background:#7f1d1d;color:#fecaca;border-bottom:1px solid #f43f5e;padding:10px 14px;font-size:12px;font-weight:700;word-break:break-word;"></div>
   <div class="app-shell">
     <!-- Top Sticky Header -->
     <header class="app-header">
@@ -1199,6 +1200,21 @@
   <script>
     'use strict';
 
+    window.addEventListener('error', (e) => {
+      const b = document.getElementById('runtime-error-banner');
+      if (b) {
+        b.textContent = '⚠️ 実行エラー: ' + (e.message || 'Unknown error');
+        b.classList.remove('hidden');
+      }
+    });
+    window.addEventListener('unhandledrejection', (e) => {
+      const b = document.getElementById('runtime-error-banner');
+      if (b) {
+        b.textContent = '⚠️ 通信/非同期エラー: ' + (e.reason && e.reason.message ? e.reason.message : String(e.reason || 'Unknown'));
+        b.classList.remove('hidden');
+      }
+    });
+
     /* =========================================================================
        1. ALL 9 COMMUNICATION FRAMEWORKS & CURATED AZURE NEURAL VOICES
        ========================================================================= */
@@ -1236,17 +1252,6 @@
           { key: 'TOP', badge: 'TOP', label: 'Top（クッション・安心）', jaGuide: 'まず要望や焦りを受け止め、安心感や感謝を伝える', starters: ['Don\'t worry, let\'s sort this out right away.', 'I totally hear you on wanting to', 'I\'d love to help you out with that,'], lv1Starters: [{ en: "Don't worry, let's sort this out.", ja: 'ご安心ください［トラブル寄り添い］' }, { en: 'I understand how you feel, ...', ja: 'お気持ち分かります' }, { en: 'Thank you for asking, ...', ja: 'ご質問感謝' }] },
           { key: 'MID', badge: 'MID', label: 'Middle（お断り・規約）', jaGuide: 'できない理由・規約・費用を丁寧にハッキリ伝える', starters: ['However, my hands are tied today because', 'For your security, we need to', 'Unfortunately, that goes against our policy—'], lv1Starters: [{ en: 'However, our rule is ...', ja: 'ただ規則として〜' }, { en: "Unfortunately, we can't ...", ja: 'あいにく〜できず' }, { en: 'Actually, we have to ...', ja: '実は〜する必要が' }] },
           { key: 'BOT', badge: 'BOT', label: 'Bottom（代替案・前向きな締め）', jaGuide: '代わりに提供できる最善策や安心できる解決策で締める', starters: ['Instead, we\'d be happy to', 'The easiest way to work around it is', 'What we can do right now is'], lv1Starters: [{ en: 'Instead, we can ...', ja: '代わりに〜できます' }, { en: 'So, how about ...', ja: 'ですので〜はいかが' }, { en: "If you'd like, you can ...", ja: 'よろしければ〜' }] }
-        ]
-      },
-      Sandwich: {
-        id: 'Sandwich', name: 'Sandwich', subtitle: 'やわらか拒否', color: '#f59e0b',
-        bg: 'rgba(245,158,11,0.14)', bd: 'rgba(245,158,11,0.52)',
-        purpose: '満室や規約で要望を断る際、クッションと代替案で角を立てない型',
-        flow: 'Top(感謝クッション) → Middle(お断り・規約) → Bottom(代替案・前向きな締め)',
-        slots: [
-          { key: 'TOP', badge: 'TOP', label: 'Top（クッション・感謝）', jaGuide: 'まず要望や気持ちを受け止め感謝を伝える', starters: ['I totally hear you on wanting to', 'I\'d love to help you out with that,', 'I\'m really glad you checked with us—'], lv1Starters: [{ en: 'I understand, ...', ja: 'お気持ち分かります' }, { en: 'Thank you for asking, ...', ja: 'ご質問感謝' }, { en: "I'd love to help, ...", ja: '力になりたいですが' }] },
-          { key: 'MID', badge: 'MID', label: 'Middle（お断り・規約）', jaGuide: 'できない理由・規約を丁寧にハッキリ伝える', starters: ['However, my hands are tied today because', 'I\'m afraid we can\'t make an exception since', 'Unfortunately, that goes against our policy—'], lv1Starters: [{ en: 'However, our rule is ...', ja: 'ただ規則として〜' }, { en: "Unfortunately, we can't ...", ja: 'あいにく〜できず' }, { en: 'Actually, we have to ...', ja: '実は〜する必要が' }] },
-          { key: 'BOT', badge: 'BOT', label: 'Bottom（代替案・前向きな締め）', jaGuide: '代わりに提供できる最善策を提案して締める', starters: ['Instead, we\'d be happy to', 'The easiest way to work around it is', 'What we can do right now is'], lv1Starters: [{ en: 'Instead, we can ...', ja: '代わりに〜できます' }, { en: 'So, how about ...', ja: 'ですので〜はいかが' }, { en: "If you'd like, you can ...", ja: 'よろしければ〜' }] }
         ]
       },
       STAR: {
@@ -4304,75 +4309,105 @@ STEPS: [P] Point::Step 1 English || [R] Reason::Step 2 English || [E] Detail::St
       });
 
       document.getElementById('btn-save-settings').addEventListener('click', () => {
-    function migrateAuditedFrameworks(forceToast = false) {
-      let updated = 0;
-      state.scenarios.forEach(sc => {
-        const title = sc.title || '';
-        const t0 = sc.turns && sc.turns[0];
-        if (!t0) return;
-
-        // Audit Rule 1: Imported "カードキー紛失" (3,000 yen cash deposit) Turn 1: LAST -> Sandwich
-        if (/カードキー紛失/.test(title) && t0.bestFw === 'LAST') {
-          t0.bestFw = 'Sandwich';
-          t0.altFw = ['PREP', 'STAR'];
-          t0.why = '鍵の紛失はゲスト側の過失でありホテルが謝罪すべき場面ではないため、LASTではなくSandwichで「安心させる寄り添い→防犯上の2枚リセット＆現金3,000円デポジット規約→すぐ再発行＆見つかれば全額返金という安心感」で包むのが自然です。';
-          t0.s = "Don't worry, no need to panic—I hear you, and let's sort this out right away. For your security, we need to wipe out the old key setup and reissue a fresh pair, and a 3,000-yen cash deposit kicks in up front for the missing card. We'll get your new keys ready in a minute, and if the lost card turns up before check-out, we'll refund the full 3,000 yen on the spot!";
-          t0.sJa = 'ご安心ください、慌てなくて大丈夫ですので今すぐ対処いたしましょう。防犯上、古い鍵の設定を完全にリセットして新しい2枚1組を再発行する必要があり、紛失されたカード1枚につき現金3,000円のデポジットを事前にお預かりしております。すぐ新しい鍵をご用意いたしますし、チェックアウトまでに見つかればその場で全額3,000円お返しいたしますね！';
-          t0.steps = [
-            { label: '[Top] Cushion', key: 'TOP', text: "Don't worry, no need to panic—I hear you, and let's sort this out right away." },
-            { label: '[Mid] Policy', key: 'MID', text: 'For your security, we need to wipe out the old key setup and reissue a fresh pair, and a 3,000-yen cash deposit kicks in up front for the missing card.' },
-            { label: '[Bot] Resolution', key: 'BOT', text: "We'll get your new keys ready in a minute, and if the lost card turns up before check-out, we'll refund the full 3,000 yen on the spot!" }
-          ];
-          updated++;
-        }
-
-        // Audit Rule 2: Preset 12 Turn 1 (Lost key card): LAST -> Sandwich
-        if (sc.id === 'preset_12' && t0.bestFw === 'LAST') {
-          const def12 = DEFAULT_SCENARIOS.find(d => d.id === 'preset_12');
-          if (def12 && def12.turns && def12.turns[0]) {
-            Object.assign(t0, JSON.parse(JSON.stringify(def12.turns[0])));
-            updated++;
-          }
+        readSettingsFormIntoState();
+        const ok1 = savePersisted();
+        const ok2 = saveApiConfigs();
+        syncSettingsUI();
+        renderPracticeScreen();
+        if (ok1 && ok2) {
+          showToast('✅ 設定をすべて保存しました！', 'success');
         }
       });
+    }
 
-      if (updated > 0) {
-        savePersisted();
+    function migrateAuditedFrameworks() {
+      let updated = 0;
+      try {
+        (state.scenarios || []).forEach(sc => {
+          const title = sc.title || '';
+          const t0 = sc.turns && sc.turns[0];
+          if (!t0) return;
+
+          // Audit Rule 1: Imported "カードキー紛失" (3,000 yen cash deposit) Turn 1: LAST -> Sandwich
+          const isKeyLoss = /カードキー紛失|鍵紛失/.test(title) || (/key\s*card/i.test(t0.g || '') && /(lost|dropped)/i.test(t0.g || ''));
+          if (isKeyLoss && sc.id !== 'preset_12' && t0.bestFw === 'LAST') {
+            t0.bestFw = 'Sandwich';
+            t0.altFw = ['PREP', 'STAR'];
+            t0.why = '鍵の紛失はゲスト側の過失でありホテルが謝罪すべき場面ではないため、LASTではなくSandwichで「安心させる寄り添い→防犯上の2枚リセット＆現金3,000円デポジット規約→すぐ再発行＆見つかれば全額返金という安心感」で包むのが自然です。';
+            t0.s = "Don't worry, no need to panic—I hear you, and let's sort this out right away. For your security, we need to wipe out the old key setup and reissue a fresh pair, and a 3,000-yen cash deposit kicks in up front for the missing card. We'll get your new keys ready in a minute, and if the lost card turns up before check-out, we'll refund the full 3,000 yen on the spot!";
+            t0.sJa = 'ご安心ください、慌てなくて大丈夫ですので今すぐ対処いたしましょう。防犯上、古い鍵の設定を完全にリセットして新しい2枚1組を再発行する必要があり、紛失されたカード1枚につき現金3,000円のデポジットを事前にお預かりしております。すぐ新しい鍵をご用意いたしますし、チェックアウトまでに見つかればその場で全額3,000円お返しいたしますね！';
+            t0.steps = [
+              { label: '[Top] Cushion', key: 'TOP', text: "Don't worry, no need to panic—I hear you, and let's sort this out right away." },
+              { label: '[Mid] Policy', key: 'MID', text: 'For your security, we need to wipe out the old key setup and reissue a fresh pair, and a 3,000-yen cash deposit kicks in up front for the missing card.' },
+              { label: '[Bot] Resolution', key: 'BOT', text: "We'll get your new keys ready in a minute, and if the lost card turns up before check-out, we'll refund the full 3,000 yen on the spot!" }
+            ];
+            updated++;
+          }
+
+          // Audit Rule 2: Preset 12 Turn 1 (Lost key card): LAST -> Sandwich
+          if (sc.id === 'preset_12' && t0.bestFw === 'LAST') {
+            const def12 = DEFAULT_SCENARIOS.find(d => d.id === 'preset_12');
+            if (def12 && def12.turns && def12.turns[0]) {
+              Object.assign(t0, JSON.parse(JSON.stringify(def12.turns[0])));
+              updated++;
+            }
+          }
+        });
+
+        if (updated > 0) {
+          savePersisted();
+        }
+      } catch (e) {
+        console.error('Migration error:', e);
       }
       return updated;
     }
 
     function init() {
-      populateAzureSelects();
+      try {
+        populateAzureSelects();
 
-      const saved = loadJsonStorage(STORAGE_KEY);
-      if (saved && Array.isArray(saved.scenarios) && saved.scenarios.length > 0) {
-        state.scenarios = saved.scenarios;
-        state.mastery = saved.mastery && typeof saved.mastery === 'object' ? saved.mastery : {};
-        state.settings = { ...DEFAULT_SETTINGS, ...(saved.settings || {}) };
-      } else {
-        state.scenarios = JSON.parse(JSON.stringify(DEFAULT_SCENARIOS));
-        state.mastery = {};
-        state.settings = { ...DEFAULT_SETTINGS };
-        savePersisted();
+        const saved = loadJsonStorage(STORAGE_KEY);
+        if (saved && Array.isArray(saved.scenarios) && saved.scenarios.length > 0) {
+          state.scenarios = saved.scenarios;
+          state.mastery = saved.mastery && typeof saved.mastery === 'object' ? saved.mastery : {};
+          state.settings = { ...DEFAULT_SETTINGS, ...(saved.settings || {}) };
+        } else {
+          state.scenarios = JSON.parse(JSON.stringify(DEFAULT_SCENARIOS));
+          state.mastery = {};
+          state.settings = { ...DEFAULT_SETTINGS };
+          savePersisted();
+        }
+
+        migrateAuditedFrameworks();
+
+        const savedAz = loadJsonStorage(AZURE_KEY);
+        if (savedAz) state.azure = { ...DEFAULT_AZURE, ...savedAz };
+
+        const savedGm = loadJsonStorage(GEMINI_KEY);
+        if (savedGm) state.gemini = { ...DEFAULT_GEMINI, ...savedGm };
+        state.level = state.settings.defaultLevel || 'lv1';
+
+        bindEvents();
+        syncSettingsUI();
+        if (state.scenarios.length > 0) {
+          loadScenarioTurn(state.scenarios[0].id, 0);
+        }
+        switchTab('practice');
+      } catch (err) {
+        const b = document.getElementById('runtime-error-banner');
+        if (b) {
+          b.textContent = '⚠️ 初期化エラー: ' + (err.message || String(err));
+          b.classList.remove('hidden');
+        }
       }
-
-      migrateAuditedFrameworks(false);
-
-      const savedAz = loadJsonStorage(AZURE_KEY);
-      if (savedAz) state.azure = { ...DEFAULT_AZURE, ...savedAz };
-
-      const savedGm = loadJsonStorage(GEMINI_KEY);
-      if (savedGm) state.gemini = { ...DEFAULT_GEMINI, ...savedGm };
-      state.level = state.settings.defaultLevel || 'lv1';
-
-      bindEvents();
-      syncSettingsUI();
-      loadScenarioTurn(state.scenarios[0].id, 0);
-      switchTab('practice');
     }
 
-    document.addEventListener('DOMContentLoaded', init);
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
   </script>
 </body>
 </html>
