@@ -6,9 +6,9 @@
   <title>FrontDesk Framework Trainer</title>
   <style>
     :root {
-      --bg: #0b101b;
+      --bg: #0b1120;
       --bg-alt: #0f172a;
-      --card: #161e2e;
+      --card: #111827;
       --surface: #1e293b;
       --surface-hover: #273549;
       --border: #2d3a54;
@@ -83,7 +83,7 @@
     /* Sticky Header */
     .app-header {
       position: sticky; top: 0; z-index: 30;
-      background: rgba(11, 16, 27, 0.94); backdrop-filter: blur(12px);
+      background: rgba(11, 17, 32, 0.95); backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border); padding: 10px 14px;
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
@@ -91,7 +91,7 @@
     .brand-badge {
       width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0;
       background: linear-gradient(135deg, var(--amber-light), var(--amber));
-      color: #0b101b; font-weight: 900; font-size: 13px;
+      color: #0b1120; font-weight: 900; font-size: 13px;
       display: flex; align-items: center; justify-content: center;
       box-shadow: 0 3px 10px rgba(245, 158, 11, 0.32);
     }
@@ -104,7 +104,7 @@
     /* Fixed Bottom Nav */
     .bottom-nav {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
-      background: rgba(11, 16, 27, 0.97); backdrop-filter: blur(14px);
+      background: rgba(11, 17, 32, 0.97); backdrop-filter: blur(14px);
       border-top: 1px solid var(--border); padding: 6px 8px calc(6px + var(--safe-bottom));
     }
     .bottom-nav-inner {
@@ -159,7 +159,7 @@
     .btn-xs { min-height: 32px; padding: 5px 10px; font-size: 11.5px; border-radius: 8px; }
     .btn-full { width: 100%; }
 
-    .btn-amber { background: var(--amber); color: #0b101b; }
+    .btn-amber { background: var(--amber); color: #0b1120; }
     .btn-amber-soft { background: var(--amber-bg); border: 1px solid var(--amber-bd); color: var(--amber-light); }
     .btn-emerald { background: var(--emerald); color: #052e16; }
     .btn-emerald-soft { background: var(--emerald-bg); border: 1px solid var(--emerald-bd); color: var(--emerald-light); }
@@ -222,9 +222,19 @@
     .speed-btn { padding: 4px 8px; border-radius: 7px; font-size: 11px; font-weight: 800; color: var(--text-muted); min-height: 28px; }
     .speed-btn.active { background: var(--sky-bg); color: var(--sky-light); }
 
-    .guest-en { font-size: 16px; color: #f8fafc; line-height: 1.7; transition: filter 0.2s, opacity 0.2s; }
-    .guest-en.blurred { filter: blur(9px); opacity: 0.45; user-select: none; }
-    .sub-ja { padding-top: 8px; border-top: 1px dashed var(--border); font-size: 13px; color: var(--text-sub); }
+    .guest-en-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 11px;
+      padding: 13px 14px; font-size: 16.5px; font-weight: 600; color: #ffffff; line-height: 1.68;
+      word-break: break-word;
+    }
+    .guest-en-box.empty-warn {
+      background: var(--rose-bg); border-color: var(--rose-bd); color: var(--rose-light); font-size: 13.5px;
+    }
+    .guest-ja-box {
+      background: rgba(15, 23, 42, 0.75); border: 1px dashed var(--amber-bd); border-radius: 10px;
+      padding: 10px 12px; font-size: 13.5px; color: var(--amber-light); line-height: 1.6;
+      word-break: break-word;
+    }
 
     /* 3x3 Framework Grid */
     .fw-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
@@ -268,7 +278,7 @@
 
     /* Read-Aloud Peek Panel */
     .peek-box {
-      background: rgba(15, 23, 42, 0.9); border: 1.5px solid var(--amber-bd);
+      background: rgba(15, 23, 42, 0.92); border: 1.5px solid var(--amber-bd);
       border-radius: 10px; padding: 10px 11px; display: flex; flex-direction: column; gap: 7px;
     }
     .peek-sentence { font-size: 15px; line-height: 1.72; color: #f8fafc; word-break: break-word; }
@@ -318,6 +328,12 @@
       padding: 13px; display: flex; flex-direction: column; gap: 10px;
     }
     .ai-box ul { margin: 0; padding-left: 18px; font-size: 13px; color: var(--text-sub); display: flex; flex-direction: column; gap: 5px; }
+
+    /* Diagnostics Item */
+    .diag-item {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
 
     /* Tag Filter Chips */
     .tag-chip {
@@ -452,8 +468,10 @@
             <button id="btn-reroll-voice" type="button" class="btn btn-amber-soft btn-sm">🎲 別の声</button>
           </div>
 
-          <p id="p-guest-en" class="guest-en"></p>
-          <p id="p-guest-ja" class="sub-ja hidden"></p>
+          <!-- Always-visible Guest English Prompt Box (default ON) -->
+          <div id="guestEnBox" class="guest-en-box"></div>
+          <!-- Toggleable Japanese Translation Box (default OFF) -->
+          <div id="guestJaBox" class="guest-ja-box" style="display:none;"></div>
 
           <div class="row-wrap">
             <button id="btn-toggle-guest-en" type="button" class="btn btn-surface btn-xs">🙈 英文を隠す</button>
@@ -475,7 +493,7 @@
         <div id="p-step3-card" class="card hidden">
           <div class="row-between">
             <h2 class="card-title">✍️ Step 3: 発話・入力</h2>
-            <button id="btn-toggle-hints" type="button" class="btn btn-amber-soft btn-xs hidden">💡 ヒント表示</button>
+            <button id="btn-toggle-hints" type="button" class="btn btn-amber-soft btn-xs hidden">💡 書き出しヒント＆目標句動詞を見る</button>
           </div>
 
           <!-- Standard Mode Collapsible Hints -->
@@ -483,7 +501,7 @@
             <div id="p-std-starters-hint" class="stack hidden"></div>
             <div id="p-idioms-hint-wrap" class="stack">
               <div class="row-between">
-                <span style="font-size:12px;font-weight:800;color:var(--amber-light);">🎯 キー表現（タップで発音）</span>
+                <span style="font-size:12px;font-weight:800;color:var(--amber-light);">🎯 目標句動詞・キー表現（タップで発音）</span>
                 <span id="p-idiom-live-rate" class="badge badge-slate">0/0</span>
               </div>
               <div id="p-idiom-chips" class="row-wrap"></div>
@@ -491,7 +509,7 @@
           </div>
 
           <!-- Global Read-Aloud Peek Toggle -->
-          <button id="btn-toggle-all-peek" type="button" class="btn btn-amber-soft btn-sm btn-full">👀 全スロットお手本を表示（音読モード）</button>
+          <button id="btn-toggle-all-peek" type="button" class="btn btn-amber-soft btn-sm btn-full">👀 全スロットお手本を表示</button>
 
           <div class="seg-2">
             <button id="btn-imode-slot" type="button" class="seg-btn active">🧩 スロット別入力</button>
@@ -508,12 +526,12 @@
             <div id="cont-slot-summary" class="stack" style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:9px 11px;font-size:12px;color:var(--text-sub);"></div>
             <div class="slot-input-row">
               <textarea id="cont-textarea" class="textarea" rows="4" placeholder="選んだ型の流れに沿って英語で発話または入力..."></textarea>
-              <button id="btn-cont-mic" type="button" class="mic-btn" aria-label="音声入力">🎙️</button>
+              <button id="btn-cont-mic" type="button" class="mic-btn" aria-label="音声入力">🎤</button>
             </div>
           </div>
 
           <div class="stack" style="gap:7px;">
-            <button id="btn-evaluate" type="button" class="btn btn-emerald btn-full" style="min-height:48px;font-size:14.5px;">✅ STAFF お手本と答え合わせ</button>
+            <button id="btn-evaluate" type="button" class="btn btn-emerald btn-full" style="min-height:48px;font-size:14.5px;">✅ 回答チェック＆固定お手本を見る</button>
             <button id="btn-clear-input" type="button" class="btn btn-surface btn-sm btn-full">🧹 入力クリア</button>
           </div>
         </div>
@@ -521,13 +539,19 @@
         <!-- Step 4: Model Comparison & Feedback -->
         <div id="p-step4-card" class="card card-emerald hidden">
           <div class="row-between">
-            <h2 class="card-title">📊 Step 4: お手本比較＆フィードバック</h2>
+            <h2 class="card-title">📊 Step 4: 回答チェック＆固定お手本</h2>
             <div class="row-wrap">
               <span id="p-eval-mode-badge" class="badge badge-emerald">⚡ 自力クリア</span>
               <span id="p-score-badge" class="badge badge-amber">一致率 0%</span>
             </div>
           </div>
           <div id="p-score-detail" class="hint"></div>
+
+          <!-- Manual Progress Record Buttons -->
+          <div class="grid-2">
+            <button id="btn-mark-guided" type="button" class="btn btn-amber-soft btn-xs">📖 音読クリアとして記録</button>
+            <button id="btn-mark-solo" type="button" class="btn btn-emerald-soft btn-xs">⚡ 自力クリアとして記録</button>
+          </div>
 
           <!-- Basic Starter Check -->
           <div id="p-starter-check" class="hidden" style="background:var(--bg);border:1px solid var(--emerald-bd);border-radius:10px;padding:9px 11px;">
@@ -548,7 +572,7 @@
 
             <!-- Formal Mode ONLY: Gemini AI Critique -->
             <div id="p-formal-ai-wrap" class="stack hidden">
-              <button id="btn-run-ai" type="button" class="btn btn-purple btn-full" style="min-height:46px;">✨ AI添削を実行 (Gemini)</button>
+              <button id="btn-run-ai" type="button" class="btn btn-purple btn-full" style="min-height:46px;">✨ Gemini AI添削を受ける</button>
               <button id="btn-copy-ai-prompt" type="button" class="btn btn-amber-soft btn-full btn-sm">📋 AI添削プロンプトコピー</button>
               <div id="p-ai-result" class="ai-box hidden"></div>
             </div>
@@ -563,7 +587,7 @@
                 </div>
               </div>
               <div id="p-model-steps" class="stack"></div>
-              <p id="p-model-ja" class="sub-ja hidden"></p>
+              <p id="p-model-ja" class="guest-ja-box hidden"></p>
 
               <!-- Standard Mode: Basic vs Standard Diff Peek -->
               <div id="p-std-basic-peek-wrap" class="stack hidden">
@@ -587,7 +611,7 @@
           </p>
           <textarea id="import-textarea" class="textarea textarea-mono" placeholder="ここにテキストパックを貼り付けてください..."></textarea>
           <div class="grid-2">
-            <button id="btn-import-add" type="button" class="btn btn-emerald btn-sm">📥 追加して取り込み</button>
+            <button id="btn-import-add" type="button" class="btn btn-emerald btn-sm">➕ 追加して取り込み</button>
             <button id="btn-import-replace" type="button" class="btn btn-rose-soft btn-sm">🔄 既存シナリオを置き換えて取り込み</button>
           </div>
           <div class="row-between">
@@ -628,7 +652,7 @@ STEPS_FORMAL: [Top] Cushion::... || [Mid] Policy::... || [Bot] Alternative::...
       <!-- TAB 4: ⚙️ 設定 -->
       <section id="panel-settings" class="tab-panel hidden">
         <div class="card card-sky">
-          <h2 class="card-title">🔊 Azure AI Speech（自動キャッシュ対応）</h2>
+          <h2 class="card-title">🔊 Azure AI Speech（自動フォールバック対応）</h2>
           <div>
             <label for="set-az-key" class="label">Azure Speech Key</label>
             <input id="set-az-key" class="input" type="password" autocomplete="off" placeholder="未設定時はブラウザ標準TTSで動作" />
@@ -658,8 +682,11 @@ STEPS_FORMAL: [Top] Cushion::... || [Mid] Policy::... || [Bot] Alternative::...
             </div>
           </div>
           <div class="row-between">
-            <span class="hint">音声キャッシュ: <strong id="cache-stats" style="color:#fff;">0件</strong></span>
-            <button id="btn-clear-cache" type="button" class="btn btn-rose-soft btn-xs">🗑️ 音声キャッシュ消去</button>
+            <button id="btn-test-audio" type="button" class="btn btn-sky-soft btn-sm">🔊 音声テスト</button>
+            <div class="row-wrap">
+              <span class="hint">キャッシュ: <strong id="cache-stats" style="color:#fff;">0件</strong></span>
+              <button id="btn-clear-cache" type="button" class="btn btn-rose-soft btn-xs">🗑️ 消去</button>
+            </div>
           </div>
         </div>
 
@@ -673,9 +700,8 @@ STEPS_FORMAL: [Top] Cushion::... || [Mid] Policy::... || [Bot] Alternative::...
             <label for="set-gm-model" class="label">Gemini Model</label>
             <select id="set-gm-model" class="select">
               <option value="gemini-2.5-flash">gemini-2.5-flash（標準・高精度）</option>
+              <option value="gemini-2.0-flash">gemini-2.0-flash（安定版）</option>
               <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite（高速・軽量）</option>
-              <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option>
-              <option value="gemini-2.0-flash">gemini-2.0-flash</option>
             </select>
           </div>
           <button id="btn-test-gemini" type="button" class="btn btn-purple-soft btn-full btn-sm">🔌 Gemini接続テスト</button>
@@ -683,10 +709,21 @@ STEPS_FORMAL: [Top] Cushion::... || [Mid] Policy::... || [Bot] Alternative::...
 
         <button id="btn-save-settings" type="button" class="btn btn-amber btn-full" style="min-height:48px;">💾 設定を保存</button>
 
+        <!-- Data Diagnostics & 1-Tap Recovery -->
+        <div class="card card-amber">
+          <div class="row-between">
+            <h2 class="card-title">🔍 ブラウザ内データ診断・復元</h2>
+            <button id="btn-refresh-diag" type="button" class="btn btn-surface btn-xs">🔄 再スキャン</button>
+          </div>
+          <p class="hint">ブラウザ（<code>localStorage</code>）内に残っているすべての有効なシナリオデータを検出します。13本パック等を1タップで復元できます。</p>
+          <div id="diag-list" class="stack"></div>
+        </div>
+
         <div class="card">
           <h2 class="card-title">💾 バックアップ・復元</h2>
+          <button id="btn-copy-json" type="button" class="btn btn-amber-soft btn-sm btn-full">📤 全シナリオをJSONコピー</button>
           <div class="grid-2">
-            <button id="btn-export-json" type="button" class="btn btn-sky-soft btn-sm">📤 JSON出力</button>
+            <button id="btn-export-json" type="button" class="btn btn-sky-soft btn-sm">💾 JSONファイル保存</button>
             <button id="btn-import-json" type="button" class="btn btn-emerald-soft btn-sm">📥 JSON読込</button>
           </div>
           <input id="file-json-input" type="file" accept=".json,application/json" class="hidden" />
@@ -839,7 +876,7 @@ STEPS_FORMAL: [Top] Cushion::... || [Mid] Policy::... || [Bot] Alternative::...
     const FW_ORDER = ['PREP', 'LEAP', 'Sandwich', 'STAR', 'SDS', 'DESC', 'LAST', 'FAB', '5W1H'];
 
     /* =========================================================================
-       2. BUILT-IN LIGHTWEIGHT SAMPLE (1 Scenario, 2 Turns)
+       2. BUILT-IN FALLBACK SAMPLE (1 Scenario, 2 Turns)
        ========================================================================= */
     const SAMPLE_SCENARIOS = [
       {
@@ -929,24 +966,26 @@ STEPS_FORMAL: [Top] Cushion::... || [Mid] Policy::... || [Bot] Alternative::...
     ];
 
     /* =========================================================================
-       3. VOICES, STORAGE KEYS & SEAMLESS MIGRATION
+       3. STORAGE KEYS, VOICES & SCHEMA-AGNOSTIC NORMALIZATION
        ========================================================================= */
-    const STORE_SCENARIOS = 'fdfw_v4_scenarios';
-    const STORE_SETTINGS  = 'fdfw_v4_settings';
-    const STORE_PROGRESS  = 'fdfw_v4_progress';
+    const STORE_SCENARIOS = 'fdfw_v5_scenarios';
+    const STORE_SETTINGS  = 'fdfw_v5_settings';
+    const STORE_PROGRESS  = 'fdfw_v5_progress';
 
     const AZURE_GUEST_VOICES = [
       { id: 'en-US-GuyNeural',     lang: 'en-US', label: '🇺🇸 US (Guy)' },
+      { id: 'en-US-JennyNeural',   lang: 'en-US', label: '🇺🇸 US (Jenny)' },
       { id: 'en-GB-SoniaNeural',   lang: 'en-GB', label: '🇬🇧 UK (Sonia)' },
+      { id: 'en-GB-RyanNeural',    lang: 'en-GB', label: '🇬🇧 UK (Ryan)' },
+      { id: 'en-AU-NatashaNeural', lang: 'en-AU', label: '🇦🇺 AU (Natasha)' },
       { id: 'en-AU-WilliamNeural', lang: 'en-AU', label: '🇦🇺 AU (William)' },
-      { id: 'en-IN-NeerjaNeural',  lang: 'en-IN', label: '🇮🇳 IN (Neerja)' },
-      { id: 'en-SG-LunaNeural',    lang: 'en-SG', label: '🇸🇬 SG (Luna)' },
-      { id: 'en-US-JennyNeural',   lang: 'en-US', label: '🇺🇸 US (Jenny)' }
+      { id: 'en-CA-LiamNeural',    lang: 'en-CA', label: '🇨🇦 CA (Liam)' },
+      { id: 'en-US-AriaNeural',    lang: 'en-US', label: '🇺🇸 US (Aria)' }
     ];
     const AZURE_STAFF_VOICES = [
       { id: 'en-US-AriaNeural',    lang: 'en-US', label: '🇺🇸 US (Aria)' },
       { id: 'en-GB-RyanNeural',    lang: 'en-GB', label: '🇬🇧 UK (Ryan)' },
-      { id: 'en-US-AndrewNeural',  lang: 'en-US', label: '🇺🇸 US (Andrew)' },
+      { id: 'en-US-JennyNeural',   lang: 'en-US', label: '🇺🇸 US (Jenny)' },
       { id: 'en-AU-NatashaNeural', lang: 'en-AU', label: '🇦🇺 AU (Natasha)' }
     ];
 
@@ -975,20 +1014,19 @@ STEPS_FORMAL: [Top] Cushion::... || [Mid] Policy::... || [Bot] Alternative::...
       activeTurnIdx: 0,
       guestVoiceIdx: 0,
       guestSpeed: 1.0,
-      guestEnShown: true,
-      guestJaShown: false,
+      showGuestEn: true,   // Default ON
+      showGuestJa: false,  // Default OFF
       lastTtsSource: 'Browser TTS',
 
       selectedFw: null,
-      selectedStarters: {}, // { slotKey: idx }
+      selectedStarters: {},
       hintsOpen: false,
-      inputMode: 'slot', // 'slot' | 'cont'
+      inputMode: 'slot',
       slotTexts: {},
       contText: '',
 
-      // Read-Aloud Peek state
-      slotPeek: {},     // { slotKey: boolean }
-      slotPeekJa: {},   // { slotKey: boolean }
+      slotPeek: {},
+      slotPeekJa: {},
       allPeek: false,
       peekedThisTurn: false,
 
@@ -1008,6 +1046,177 @@ STEPS_FORMAL: [Top] Cushion::... || [Mid] Policy::... || [Bot] Alternative::...
     }
     function uid() { return 'sc_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6); }
 
+    function resolveFw(v) {
+      const c = String(v || '').trim().toLowerCase();
+      return FW_ORDER.find(k => k.toLowerCase() === c) || '';
+    }
+
+    function parseIdioms(val) {
+      if (!val) return [];
+      if (Array.isArray(val)) {
+        return val.map(x => {
+          if (typeof x === 'string') {
+            const m = x.match(/^([^=＝]+?)\s*[=＝]\s*(.+)$/);
+            return m ? { en: m[1].trim(), ja: m[2].trim() } : { en: x.trim(), ja: '' };
+          }
+          if (x && typeof x === 'object') {
+            const en = String(x.en || x.phrase || x.word || x.text || '').trim();
+            const ja = String(x.ja || x.meaning || x.jp || x.desc || '').trim();
+            return en ? { en, ja } : null;
+          }
+          return null;
+        }).filter(Boolean);
+      }
+      return String(val).split('|').map(x => x.trim()).filter(Boolean).map(ch => {
+        const m = ch.match(/^([^=＝]+?)\s*[=＝]\s*(.+)$/);
+        return m ? { en: m[1].trim(), ja: m[2].trim() } : { en: ch, ja: '' };
+      });
+    }
+
+    function parseSteps(val) {
+      if (!val) return [];
+      if (Array.isArray(val)) {
+        return val.map((x, idx) => {
+          if (typeof x === 'string') {
+            const i = x.indexOf('::');
+            return i !== -1
+              ? { label: x.slice(0, i).trim(), text: x.slice(i + 2).trim() }
+              : { label: `Step ${idx + 1}`, text: x.trim() };
+          }
+          if (x && typeof x === 'object') {
+            const label = String(x.label || x.step || x.name || x.title || `Step ${idx + 1}`).trim();
+            const text = String(x.text || x.content || x.en || x.sentence || '').trim();
+            return text ? { label, text } : null;
+          }
+          return null;
+        }).filter(Boolean);
+      }
+      return String(val).split('||').map(x => x.trim()).filter(Boolean).map((ch, idx) => {
+        const i = ch.indexOf('::');
+        return i !== -1 ? { label: ch.slice(0, i).trim(), text: ch.slice(i + 2).trim() } : { label: `Step ${idx + 1}`, text: ch };
+      });
+    }
+
+    function autoSplitSentencesToSteps(text, fwId) {
+      const clean = String(text || '').trim();
+      if (!clean) return [];
+      const fw = FRAMEWORKS[fwId] || FRAMEWORKS.PREP;
+      const sentences = clean.match(/[^.!?]+[.!?]+|[^.!?]+$/g)?.map(s => s.trim()).filter(Boolean) || [clean];
+      if (!sentences.length) return [];
+      const slotCount = fw.slots.length;
+      const result = [];
+      for (let i = 0; i < slotCount; i++) {
+        const start = Math.floor((i * sentences.length) / slotCount);
+        const end = Math.floor(((i + 1) * sentences.length) / slotCount);
+        const chunk = sentences.slice(start, Math.max(start + 1, end)).join(' ').trim();
+        if (chunk) result.push({ label: fw.slots[i].badge, text: chunk });
+      }
+      return result;
+    }
+
+    /**
+     * CRITICAL FIX #1: Schema-Agnostic Turn Normalization
+     * Guarantees every turn has canonical properties regardless of legacy schema.
+     */
+    function normalizeTurn(raw) {
+      if (!raw || typeof raw !== 'object') return null;
+      const g = String(raw.g || raw.G || raw.guest || raw.guestEn || raw.guest_en || raw.guestText || raw.en || raw.question || raw.prompt || '').trim();
+      const gJa = String(raw.gJa || raw.g_ja || raw.G_JA || raw.guestJa || raw.guest_ja || raw.guestTextJa || raw.ja || raw.translation || '').trim();
+      const bestFw = resolveFw(raw.bestFw || raw.best_fw || raw.BEST_FW || raw.best || raw.fw || raw.framework) || 'PREP';
+
+      let rawAlts = raw.altFw || raw.alt_fw || raw.ALT_FW || raw.alts || [];
+      if (typeof rawAlts === 'string') rawAlts = rawAlts.split(/[,|]/);
+      const altFw = Array.isArray(rawAlts) ? rawAlts.map(resolveFw).filter(Boolean) : [];
+
+      const why = String(raw.why || raw.WHY || raw.reason || raw.explanation || '').trim();
+
+      let stepsBasic = parseSteps(raw.stepsBasic || raw.steps_basic || raw.STEPS_BASIC || raw.steps);
+      let sBasic = String(raw.sBasic || raw.s_basic || raw.S_BASIC || raw.basic || raw.modelBasic || raw.sample || raw.model || '').trim();
+      const sBasicJa = String(raw.sBasicJa || raw.s_basic_ja || raw.S_BASIC_JA || raw.basicJa || raw.modelBasicJa || raw.sampleJa || '').trim();
+
+      const idiomsStandard = parseIdioms(raw.idiomsStandard || raw.idioms_standard || raw.IDIOMS_STANDARD || raw.idiomsStd || raw.IDIOMS_STD);
+      let stepsStandard = parseSteps(raw.stepsStandard || raw.steps_standard || raw.STEPS_STANDARD || raw.stepsStd || raw.STEPS_STD);
+      let sStandard = String(raw.sStandard || raw.s_standard || raw.S_STANDARD || raw.sStd || raw.S_STD || raw.standard || raw.modelStandard || '').trim();
+      const sStandardJa = String(raw.sStandardJa || raw.s_standard_ja || raw.S_STANDARD_JA || raw.sStdJa || raw.S_STD_JA || raw.standardJa || '').trim();
+
+      const idiomsFormal = parseIdioms(raw.idiomsFormal || raw.idioms_formal || raw.IDIOMS_FORMAL || raw.idioms);
+      let stepsFormal = parseSteps(raw.stepsFormal || raw.steps_formal || raw.STEPS_FORMAL);
+      let sFormal = String(raw.sFormal || raw.s_formal || raw.S_FORMAL || raw.formal || raw.modelFormal || raw.s || raw.S || raw.sample || '').trim();
+      const sFormalJa = String(raw.sFormalJa || raw.s_formal_ja || raw.S_FORMAL_JA || raw.formalJa || raw.sJa || raw.S_JA || '').trim();
+
+      if (!sBasic && stepsBasic.length) sBasic = stepsBasic.map(x => x.text).join(' ');
+      if (!sStandard && stepsStandard.length) sStandard = stepsStandard.map(x => x.text).join(' ');
+      if (!sFormal && stepsFormal.length) sFormal = stepsFormal.map(x => x.text).join(' ');
+
+      if (sBasic && !stepsBasic.length) stepsBasic = autoSplitSentencesToSteps(sBasic, bestFw);
+      if (sStandard && !stepsStandard.length) stepsStandard = autoSplitSentencesToSteps(sStandard, bestFw);
+      if (sFormal && !stepsFormal.length) stepsFormal = autoSplitSentencesToSteps(sFormal, bestFw);
+
+      return {
+        g, gJa, bestFw, altFw, why,
+        sBasic, sBasicJa, stepsBasic,
+        idiomsStandard, sStandard, sStandardJa, stepsStandard,
+        idiomsFormal, sFormal, sFormalJa, stepsFormal
+      };
+    }
+
+    function normalizeScenario(raw) {
+      if (!raw || typeof raw !== 'object') return null;
+      const title = String(raw.title || raw.TITLE || raw.name || 'Untitled Scenario').trim();
+      let rawTags = raw.tags || raw.tag || raw.TAG || raw.TAGS || [];
+      if (typeof rawTags === 'string') rawTags = rawTags.split(/[,、]/);
+      const tags = Array.isArray(rawTags) ? rawTags.map(s => String(s).trim()).filter(Boolean) : [];
+
+      const rawTurns = raw.turns || raw.questions || raw.items || raw.qa || [];
+      const turns = Array.isArray(rawTurns)
+        ? rawTurns.map(normalizeTurn).filter(t => t && t.g.trim() !== '')
+        : [];
+      if (!turns.length) return null;
+
+      return {
+        id: String(raw.id || uid()),
+        title,
+        tags,
+        turns
+      };
+    }
+
+    function normalizeScenarioList(arr) {
+      if (!Array.isArray(arr)) return [];
+      return arr.map(normalizeScenario).filter(Boolean);
+    }
+
+    function scoreScenarioDataset(list) {
+      let validScenariosWith3Tier = 0;
+      let totalValidTurns = 0;
+      list.forEach(sc => {
+        totalValidTurns += sc.turns.length;
+        const has3Tier = sc.turns.some(t => t.sBasic && t.sStandard && t.sFormal);
+        if (has3Tier) validScenariosWith3Tier++;
+      });
+      return (validScenariosWith3Tier * 100) + (totalValidTurns * 10) + list.length;
+    }
+
+    function scanLocalStorageDatasets() {
+      const found = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (!key) continue;
+        try {
+          const parsed = JSON.parse(localStorage.getItem(key) || 'null');
+          const arr = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.scenarios) ? parsed.scenarios : null);
+          if (!arr || !arr.length) continue;
+          const normalized = normalizeScenarioList(arr);
+          if (!normalized.length) continue;
+          const totalTurns = normalized.reduce((sum, s) => sum + s.turns.length, 0);
+          const score = scoreScenarioDataset(normalized);
+          found.push({ key, scenarios: normalized, count: normalized.length, turns: totalTurns, score });
+        } catch {}
+      }
+      found.sort((a, b) => b.score - a.score);
+      return found;
+    }
+
     function saveAll() {
       try {
         localStorage.setItem(STORE_SCENARIOS, JSON.stringify(state.scenarios));
@@ -1017,40 +1226,30 @@ STEPS_FORMAL: [Top] Cushion::... || [Mid] Policy::... || [Bot] Alternative::...
     }
 
     /**
-     * Seamless localStorage migration:
-     * Scans ALL keys in localStorage without deleting originals so existing
-     * scenarios and API keys from previous versions are automatically preserved.
+     * CRITICAL FIX #2: Smart localStorage Recovery
+     * Always picks the highest-scoring valid 3-tier dataset and migrates API keys seamlessly.
      */
     function loadWithMigration() {
       let migratedSc = false, migratedCfg = false;
 
       // 1. Scenarios
       try {
-        const cur = JSON.parse(localStorage.getItem(STORE_SCENARIOS) || 'null');
-        if (Array.isArray(cur) && cur.length) {
-          state.scenarios = cur;
+        const curRaw = JSON.parse(localStorage.getItem(STORE_SCENARIOS) || 'null');
+        const curNorm = normalizeScenarioList(curRaw);
+        if (curNorm.length) {
+          state.scenarios = curNorm;
         } else {
-          let bestArr = null;
-          for (let i = 0; i < localStorage.length; i++) {
-            const k = localStorage.key(i);
-            if (!k || k === STORE_SCENARIOS) continue;
-            try {
-              const parsed = JSON.parse(localStorage.getItem(k) || 'null');
-              if (Array.isArray(parsed) && parsed.length && parsed[0] && typeof parsed[0].title === 'string' && Array.isArray(parsed[0].turns)) {
-                if (!bestArr || parsed.length > bestArr.length) bestArr = parsed;
-              }
-            } catch {}
-          }
-          if (bestArr) {
-            state.scenarios = bestArr;
+          const candidates = scanLocalStorageDatasets();
+          if (candidates.length) {
+            state.scenarios = candidates[0].scenarios;
             migratedSc = true;
             localStorage.setItem(STORE_SCENARIOS, JSON.stringify(state.scenarios));
           } else {
-            state.scenarios = JSON.parse(JSON.stringify(SAMPLE_SCENARIOS));
+            state.scenarios = normalizeScenarioList(SAMPLE_SCENARIOS);
           }
         }
       } catch {
-        state.scenarios = JSON.parse(JSON.stringify(SAMPLE_SCENARIOS));
+        state.scenarios = normalizeScenarioList(SAMPLE_SCENARIOS);
       }
 
       // 2. Settings (API Keys)
@@ -1066,14 +1265,18 @@ STEPS_FORMAL: [Top] Cushion::... || [Mid] Policy::... || [Bot] Alternative::...
             try {
               const obj = JSON.parse(localStorage.getItem(k) || 'null');
               if (obj && typeof obj === 'object' && !Array.isArray(obj)) {
-                if (!state.settings.azureKey && typeof obj.azureKey === 'string' && obj.azureKey.trim()) {
-                  state.settings.azureKey = obj.azureKey.trim();
-                  if (obj.azureRegion) state.settings.azureRegion = String(obj.azureRegion).trim();
+                const azK = obj.azureKey || obj.speechKey || obj.azureSpeechKey || obj.azKey;
+                const azR = obj.azureRegion || obj.region || obj.speechRegion || obj.azRegion;
+                const gmK = obj.geminiKey || obj.geminiApiKey || obj.apiKey || obj.gmKey;
+                const gmM = obj.geminiModel || obj.model;
+                if (!state.settings.azureKey && typeof azK === 'string' && azK.trim()) {
+                  state.settings.azureKey = azK.trim();
+                  if (typeof azR === 'string' && azR.trim()) state.settings.azureRegion = azR.trim();
                   migratedCfg = true;
                 }
-                if (!state.settings.geminiKey && typeof obj.geminiKey === 'string' && obj.geminiKey.trim()) {
-                  state.settings.geminiKey = obj.geminiKey.trim();
-                  if (obj.geminiModel) state.settings.geminiModel = String(obj.geminiModel).trim();
+                if (!state.settings.geminiKey && typeof gmK === 'string' && gmK.trim()) {
+                  state.settings.geminiKey = gmK.trim();
+                  if (typeof gmM === 'string' && gmM.trim()) state.settings.geminiModel = gmM.trim();
                   migratedCfg = true;
                 }
               }
@@ -1085,7 +1288,7 @@ STEPS_FORMAL: [Top] Cushion::... || [Mid] Policy::... || [Bot] Alternative::...
 
       // 3. Progress
       try {
-        const pr = JSON.parse(localStorage.getItem(STORE_PROGRESS) || 'null');
+        const pr = JSON.parse(localStorage.getItem(STORE_PROGRESS) || localStorage.getItem('fdfw_v4_progress') || 'null');
         if (pr && typeof pr === 'object') state.progress = pr;
       } catch {}
 
@@ -1094,7 +1297,7 @@ STEPS_FORMAL: [Top] Cushion::... || [Mid] Policy::... || [Bot] Alternative::...
       if (vIdx >= 0) state.guestVoiceIdx = vIdx;
 
       if (migratedSc || migratedCfg) {
-        setTimeout(() => showToast('✨ 既存データ（シナリオ・APIキー）を自動引き継ぎしました', 'success'), 350);
+        setTimeout(() => showToast(`✨ 既存データ（${state.scenarios.length}本・APIキー）を自動復元しました`, 'success'), 350);
       }
     }
 
@@ -1104,7 +1307,7 @@ STEPS_FORMAL: [Top] Cushion::... || [Mid] Policy::... || [Bot] Alternative::...
       el.className = `toast ${type}`;
       el.textContent = msg;
       box.appendChild(el);
-      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 250); }, 2700);
+      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 250); }, 2900);
     }
 
     function copyText(text) {
@@ -1130,9 +1333,9 @@ STEPS_FORMAL: [Top] Cushion::... || [Mid] Policy::... || [Bot] Alternative::...
     function closeConfirm() { document.getElementById('modal-confirm').classList.add('hidden'); confirmCb = null; }
 
     /* =========================================================================
-       4. INDEXEDDB AUDIO CACHE & AZURE / BROWSER TTS
+       4. INDEXEDDB AUDIO CACHE & RELIABLE AZURE / WEB SPEECH TTS
        ========================================================================= */
-    const IDB_NAME = 'fdfw_v4_audio_cache';
+    const IDB_NAME = 'fdfw_v5_audio_cache';
     const IDB_STORE = 'clips';
     let idbP = null;
 
@@ -1182,24 +1385,31 @@ STEPS_FORMAL: [Top] Cushion::... || [Mid] Policy::... || [Bot] Alternative::...
       } catch { el.textContent = '0件'; }
     }
 
-    const audioEl = new Audio();
+    let currentAudio = null;
     let blobUrl = null;
     let playToken = 0;
 
     function stopAudio() {
       playToken++;
-      try { audioEl.pause(); audioEl.currentTime = 0; } catch {}
+      if (currentAudio) {
+        try { currentAudio.pause(); currentAudio.currentTime = 0; } catch {}
+        currentAudio = null;
+      }
       if (blobUrl) { try { URL.revokeObjectURL(blobUrl); } catch {} blobUrl = null; }
       if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch {} }
     }
 
     function speakBrowser(text, rate = 1.0) {
-      if (!text || !('speechSynthesis' in window)) return;
+      if (!text || !('speechSynthesis' in window)) {
+        showToast('このブラウザは音声再生に対応していません', 'warn');
+        return;
+      }
       state.lastTtsSource = 'Browser TTS';
       updateTtsBadge();
       const u = new SpeechSynthesisUtterance(text);
-      u.lang = 'en-US'; u.rate = rate;
-      const voices = window.speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang));
+      u.lang = 'en-US';
+      u.rate = rate;
+      const voices = window.speechSynthesis.getVoices().filter(v => /^en(-|_)(US|GB|AU|CA)/i.test(v.lang) || /^en/i.test(v.lang));
       if (voices.length) u.voice = voices[state.guestVoiceIdx % voices.length];
       window.speechSynthesis.speak(u);
     }
@@ -1219,22 +1429,32 @@ STEPS_FORMAL: [Top] Cushion::... || [Mid] Policy::... || [Bot] Alternative::...
         badge.className = 'badge badge-slate';
       } else {
         const vLabel = getGuestVoiceObj().label;
-        const src = state.lastTtsSource === 'Cache' ? 'Azure Cache' : 'Azure TTS';
+        const src = state.lastTtsSource === 'Cache' ? 'Azure Cache' : state.lastTtsSource === 'Browser TTS' ? 'Browser Fallback' : 'Azure TTS';
         badge.textContent = `${src} · ${vLabel}`;
-        badge.className = state.lastTtsSource === 'Cache' ? 'badge badge-emerald' : 'badge badge-sky';
+        badge.className = state.lastTtsSource === 'Cache' ? 'badge badge-emerald' : state.lastTtsSource === 'Browser TTS' ? 'badge badge-amber' : 'badge badge-sky';
       }
     }
 
+    /**
+     * CRITICAL FIX #4: Reliable Audio Playback with Automatic Fallback
+     */
     async function speakText(text, voiceObj, rate = 1.0) {
-      if (!text) return;
+      const clean = String(text || '').trim();
+      if (!clean) {
+        showToast('⚠️ 再生する英文が空です', 'warn');
+        return;
+      }
       stopAudio();
       const tk = playToken;
       const key = (state.settings.azureKey || '').trim();
       const region = (state.settings.azureRegion || 'japaneast').trim() || 'japaneast';
 
-      if (!key) { speakBrowser(text, rate); return; }
+      if (!key) {
+        speakBrowser(clean, rate);
+        return;
+      }
 
-      const cacheId = hashKey(`${voiceObj.id}|${rate.toFixed(2)}|${text}`);
+      const cacheId = hashKey(`${voiceObj.id}|${rate.toFixed(2)}|${clean}`);
       try {
         let blob = await dbGet(cacheId);
         if (tk !== playToken) return;
@@ -1243,7 +1463,7 @@ STEPS_FORMAL: [Top] Cushion::... || [Mid] Policy::... || [Bot] Alternative::...
           updateTtsBadge();
         } else {
           const pct = Math.round((rate - 1.0) * 100);
-          const ssml = `<speak version='1.0' xml:lang='${voiceObj.lang}'><voice name='${voiceObj.id}'><prosody rate='${pct >= 0 ? '+' : ''}${pct}%'>${xmlEsc(text)}</prosody></voice></speak>`;
+          const ssml = `<speak version='1.0' xml:lang='${voiceObj.lang}'><voice name='${voiceObj.id}'><prosody rate='${pct >= 0 ? '+' : ''}${pct}%'>${xmlEsc(clean)}</prosody></voice></speak>`;
           const res = await fetch(`https://${encodeURIComponent(region)}.tts.speech.microsoft.com/cognitiveservices/v1`, {
             method: 'POST',
             headers: {
@@ -1253,7 +1473,7 @@ STEPS_FORMAL: [Top] Cushion::... || [Mid] Policy::... || [Bot] Alternative::...
             },
             body: ssml
           });
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          if (!res.ok) throw new Error(`${res.status}`);
           blob = await res.blob();
           if (tk !== playToken) return;
           await dbPut(cacheId, blob);
@@ -1261,12 +1481,13 @@ STEPS_FORMAL: [Top] Cushion::... || [Mid] Policy::... || [Bot] Alternative::...
           updateTtsBadge();
         }
         blobUrl = URL.createObjectURL(blob);
-        audioEl.src = blobUrl;
-        await audioEl.play();
-      } catch {
+        currentAudio = new Audio(blobUrl);
+        await currentAudio.play();
+      } catch (err) {
         if (tk === playToken) {
-          showToast('Azure音声エラー → ブラウザ標準TTSで再生', 'warn');
-          speakBrowser(text, rate);
+          const code = err && err.message ? `(${err.message})` : '';
+          showToast(`Azure TTSエラー${code}のためブラウザ音声で再生しました`, 'warn');
+          speakBrowser(clean, rate);
         }
       }
     }
@@ -1319,7 +1540,7 @@ STEPS_FORMAL: [Top] Cushion::... || [Mid] Policy::... || [Bot] Alternative::...
     }
 
     /* =========================================================================
-       6. SMART NORMALIZATION, READ-ALOUD CHECK & AUTO-MATCHED STARTERS
+       6. NORMALIZATION, READ-ALOUD CHECK & AUTO-MATCHED STARTERS
        ========================================================================= */
     const CONTRACTIONS = [
       [/\bi['’]m\b/g, 'i am'], [/\bdon['’]t\b/g, 'do not'], [/\bwe['’]ll\b/g, 'we will'],
@@ -1351,10 +1572,6 @@ STEPS_FORMAL: [Top] Cushion::... || [Mid] Policy::... || [Bot] Alternative::...
       return (' ' + normalizeText(text) + ' ').includes(' ' + p + ' ');
     }
 
-    /**
-     * Computes word-by-word read-aloud match % and returns highlighted HTML
-     * (matched words in emerald, missed/dropped words in coral/amber underline).
-     */
     function evaluateReadAloud(modelSentence, userText) {
       const rawWords = String(modelSentence || '').trim().split(/\s+/).filter(Boolean);
       if (!rawWords.length) return { pct: 0, html: '', passed: false, hasInput: false };
@@ -1387,18 +1604,13 @@ STEPS_FORMAL: [Top] Cushion::... || [Mid] Policy::... || [Bot] Alternative::...
       return { pct, html: htmlParts.join(' '), passed: pct >= 80, hasInput };
     }
 
-    /**
-     * NEW FEATURE 1: Smart Auto-Matched Starter Extraction
-     * Extracts the actual opening lead-in from a STEPS_BASIC sentence (e.g.
-     * up to the first comma/em-dash if 2–6 words, or first 3–4 words + " ...").
-     */
     function extractStarterPhrase(sentence) {
       const clean = String(sentence || '').trim();
       if (!clean) return '';
       const punctMatch = clean.match(/^([^,—–:;]+)[,—–:;]/);
       if (punctMatch) {
         const leadWords = punctMatch[1].trim().split(/\s+/);
-        if (leadWords.length >= 2 && leadWords.length <= 6) {
+        if (leadWords.length >= 2 && leadWords.length <= 5) {
           return punctMatch[1].trim() + ', ...';
         }
       }
@@ -1408,11 +1620,6 @@ STEPS_FORMAL: [Top] Cushion::... || [Mid] Policy::... || [Bot] Alternative::...
       return lead + ' ...';
     }
 
-    /**
-     * Builds the 3 starter chips for a Basic slot:
-     * Chip 1 = exact auto-extracted starter from STEPS_BASIC (marked ★お手本)
-     * Chip 2 & 3 = 2 distinct generic variations for that framework slot.
-     */
     function getSlotStarters(fw, slot, slotIdx, turn) {
       const basicData = getTierData(turn, 'basic');
       const modelStep = basicData.steps[slotIdx];
@@ -1466,35 +1673,32 @@ STEPS_FORMAL: [Top] Cushion::... || [Mid] Policy::... || [Bot] Alternative::...
       if (!turn) return { s: '', sJa: '', steps: [], idioms: [] };
       if (tier === 'basic') {
         return {
-          s: turn.sBasic || turn.sFormal || turn.s || '',
-          sJa: turn.sBasicJa || turn.sFormalJa || turn.sJa || '',
-          steps: (turn.stepsBasic && turn.stepsBasic.length) ? turn.stepsBasic : (turn.stepsFormal || turn.steps || []),
-          idioms: (turn.idiomsBasic && turn.idiomsBasic.length) ? turn.idiomsBasic : []
+          s: turn.sBasic || turn.sFormal || '',
+          sJa: turn.sBasicJa || turn.sFormalJa || '',
+          steps: (turn.stepsBasic && turn.stepsBasic.length) ? turn.stepsBasic : (turn.stepsFormal || []),
+          idioms: []
         };
       }
       if (tier === 'standard') {
         return {
-          s: turn.sStandard || turn.sStd || turn.sFormal || turn.s || '',
-          sJa: turn.sStandardJa || turn.sStdJa || turn.sFormalJa || turn.sJa || '',
-          steps: (turn.stepsStandard && turn.stepsStandard.length) ? turn.stepsStandard : ((turn.stepsStd && turn.stepsStd.length) ? turn.stepsStd : (turn.stepsFormal || turn.steps || [])),
-          idioms: (turn.idiomsStandard && turn.idiomsStandard.length) ? turn.idiomsStandard : ((turn.idiomsStd && turn.idiomsStd.length) ? turn.idiomsStd : (turn.idiomsFormal || turn.idioms || []).slice(0, 3))
+          s: turn.sStandard || turn.sFormal || turn.sBasic || '',
+          sJa: turn.sStandardJa || turn.sFormalJa || turn.sBasicJa || '',
+          steps: (turn.stepsStandard && turn.stepsStandard.length) ? turn.stepsStandard : (turn.stepsFormal || turn.stepsBasic || []),
+          idioms: (turn.idiomsStandard && turn.idiomsStandard.length) ? turn.idiomsStandard : (turn.idiomsFormal || []).slice(0, 3)
         };
       }
       return {
-        s: turn.sFormal || turn.s || '',
-        sJa: turn.sFormalJa || turn.sJa || '',
-        steps: (turn.stepsFormal && turn.stepsFormal.length) ? turn.stepsFormal : (turn.steps || []),
-        idioms: (turn.idiomsFormal && turn.idiomsFormal.length) ? turn.idiomsFormal : (turn.idioms || [])
+        s: turn.sFormal || turn.sStandard || turn.sBasic || '',
+        sJa: turn.sFormalJa || turn.sStandardJa || turn.sBasicJa || '',
+        steps: (turn.stepsFormal && turn.stepsFormal.length) ? turn.stepsFormal : (turn.stepsStandard || turn.stepsBasic || []),
+        idioms: turn.idiomsFormal || []
       };
     }
 
-    function getProgressKey(scId, turnIdx, tier = state.tier) {
-      return `${scId}|${turnIdx}|${tier}`;
-    }
-    function setTurnProgress(scId, turnIdx, tier, status) {
+    function getProgressKey(scId, turnIdx, tier = state.tier) { return `${scId}|${turnIdx}|${tier}`; }
+    function setTurnProgress(scId, turnIdx, tier, status, force = false) {
       const k = getProgressKey(scId, turnIdx, tier);
-      // Never downgrade 'solo' to 'guided'
-      if (state.progress[k] === 'solo' && status === 'guided') return;
+      if (!force && state.progress[k] === 'solo' && status === 'guided') return;
       state.progress[k] = status;
       saveAll();
     }
@@ -1526,7 +1730,7 @@ STEPS_FORMAL: [Top] Cushion::... || [Mid] Policy::... || [Bot] Alternative::...
     }
 
     /* =========================================================================
-       8. GEMINI AI CRITIQUE (Formal Mode ONLY) & SCENARIO GENERATOR
+       8. GEMINI AI CRITIQUE (Formal Mode) & SCENARIO GENERATOR
        ========================================================================= */
     async function runGeminiCritique() {
       const apiKey = (state.settings.geminiKey || '').trim();
@@ -1546,13 +1750,13 @@ STEPS_FORMAL: [Top] Cushion::... || [Mid] Policy::... || [Bot] Alternative::...
       state.aiLoading = true;
       btn.disabled = true; btn.textContent = '⏳ AI添削中...';
       box.classList.remove('hidden');
-      box.innerHTML = `<div style="font-size:12.5px;color:var(--purple-light);font-weight:700;">✨ Formal基準（3つ星ホテル・状況適応）で添削中...</div>`;
+      box.innerHTML = `<div style="font-size:12.5px;color:var(--purple-light);font-weight:700;">✨ Formal基準（自然さ・トーン・フレームワーク構成）で添削中...</div>`;
 
       const formalData = getTierData(turn, 'formal');
-      const prompt = `あなたは国際3つ星ホテルのネイティブ英語フロントトレーナーです。以下のFormalモード回答を添削し、JSONのみ出力してください。
+      const prompt = `あなたは国際ホテルのネイティブ英語フロントトレーナーです。以下のFormalモード回答を添削し、JSONのみ出力してください。
 【評価基準】
 1. フレームワーク（${state.selectedFw}）に沿った論理構成とホスピタリティのトーン。
-2. ゲスト起因トラブル（鍵紛失・忘れ物・有料規約等）でホテル側が非を認める不要な謝罪（I apologize等）をしていないか確認し、不要なら寄り添い表現へ修正指摘すること。
+2. ゲスト起因トラブル（鍵紛失・忘れ物・有料規約等）でホテル側が非を認める不要な謝罪をしていないか確認し、不要なら寄り添い表現へ修正指摘すること。
 3. 文法ミスとネイティブらしい自然な表現へのアップグレード。
 
 【シナリオ】${sc.title}
@@ -1598,7 +1802,7 @@ STEPS_FORMAL: [Top] Cushion::... || [Mid] Policy::... || [Bot] Alternative::...
         box.innerHTML = `<div style="font-size:12.5px;color:var(--rose-light);font-weight:700;">❌ エラー: ${esc(msg)}</div>`;
       } finally {
         state.aiLoading = false;
-        btn.disabled = false; btn.textContent = '✨ AI添削を実行 (Gemini)';
+        btn.disabled = false; btn.textContent = '✨ Gemini AI添削を受ける';
       }
     }
 
@@ -1613,7 +1817,7 @@ STEPS_FORMAL: [Top] Cushion::... || [Mid] Policy::... || [Bot] Alternative::...
         ${(fb.improvements || []).length ? `<div><div class="label" style="color:var(--purple-light);">🔧 改善ポイント</div><ul>${fb.improvements.map(i => `<li><span style="color:var(--rose-light);text-decoration:line-through;">${esc(i.before)}</span> → <strong style="color:var(--emerald-light);">${esc(i.after)}</strong><div class="hint">${esc(i.reason)}</div></li>`).join('')}</ul></div>` : ''}
         ${fb.polished ? `<div style="background:rgba(16,185,129,0.1);border:1px solid var(--emerald-bd);border-radius:10px;padding:10px;">
           <div class="row-between" style="margin-bottom:6px;">
-            <span style="font-size:12px;font-weight:800;color:var(--emerald-light);">🌟 仕上げ例</span>
+            <span style="font-size:12px;font-weight:800;color:var(--emerald-light);">🌟 ネイティブ仕上げ例</span>
             <button type="button" id="btn-play-polished" class="btn btn-emerald-soft btn-xs">🔊 仕上げ例再生</button>
           </div>
           <p style="font-size:14.5px;line-height:1.65;">${esc(fb.polished)}</p>
@@ -1680,7 +1884,7 @@ STEPS_FORMAL: [Label] Name::Sentence || [Label2] Name2::Sentence2
     }
 
     /* =========================================================================
-       9. RENDERING: PRACTICE, READ-ALOUD PEEK, LIBRARY & CHEATSHEET
+       9. RENDERING: PRACTICE, GUEST BOX, READ-ALOUD PEEK, LIBRARY & DIAGNOSTICS
        ========================================================================= */
     function loadTurn(scId, turnIdx = 0) {
       stopAudio(); stopSTT();
@@ -1733,7 +1937,7 @@ STEPS_FORMAL: [Label] Name::Sentence || [Label2] Name2::Sentence2
         const pill = document.createElement('button');
         pill.type = 'button';
         pill.className = `turn-pill${idx === state.activeTurnIdx ? ' active' : ''}${pr === 'solo' ? ' solo' : pr === 'guided' ? ' guided' : ''}`;
-        pill.textContent = `T${idx + 1}${pr === 'solo' ? ' ⚡' : pr === 'guided' ? ' 📖' : ''}`;
+        pill.textContent = `Turn ${idx + 1}${pr === 'solo' ? ' ⚡' : pr === 'guided' ? ' 📖' : ''}`;
         pill.addEventListener('click', () => loadTurn(sc.id, idx));
         pillsBox.appendChild(pill);
       });
@@ -1747,18 +1951,28 @@ STEPS_FORMAL: [Label] Name::Sentence || [Label2] Name2::Sentence2
 
       document.getElementById('p-tags').innerHTML = (sc.tags || []).map(t => `<span class="badge badge-slate">${esc(t)}</span>`).join('');
 
-      // Step 1: Guest
+      // CRITICAL FIX #3: Always-Visible Guest Prompt Box & Strict Toggle Labels
       updateTtsBadge();
       document.querySelectorAll('.speed-btn').forEach(b => b.classList.toggle('active', Math.abs(parseFloat(b.dataset.speed) - state.guestSpeed) < 0.05));
-      const gEn = document.getElementById('p-guest-en');
-      gEn.textContent = turn.g;
-      gEn.classList.toggle('blurred', !state.guestEnShown);
-      document.getElementById('btn-toggle-guest-en').textContent = state.guestEnShown ? '🙈 英文を隠す' : '👁 英文を表示';
 
-      const gJa = document.getElementById('p-guest-ja');
-      gJa.textContent = turn.gJa || '';
-      gJa.classList.toggle('hidden', !state.guestJaShown || !turn.gJa);
-      document.getElementById('btn-toggle-guest-ja').textContent = state.guestJaShown ? '🇯🇵 日本語訳を隠す' : '🇯🇵 日本語訳を表示';
+      const enBox = document.getElementById('guestEnBox');
+      const jaBox = document.getElementById('guestJaBox');
+      const btnEn = document.getElementById('btn-toggle-guest-en');
+      const btnJa = document.getElementById('btn-toggle-guest-ja');
+
+      if (turn.g && turn.g.trim()) {
+        enBox.textContent = turn.g;
+        enBox.classList.remove('empty-warn');
+      } else {
+        enBox.textContent = '⚠️ この問題の英文データが空です（設定タブの「ブラウザ内データ診断・復元」から復元できます）';
+        enBox.classList.add('empty-warn');
+      }
+      enBox.style.display = state.showGuestEn ? 'block' : 'none';
+      btnEn.textContent = state.showGuestEn ? '🙈 英文を隠す' : '👀 英文を表示';
+
+      jaBox.textContent = turn.gJa || '（日本語訳が未登録です）';
+      jaBox.style.display = state.showGuestJa ? 'block' : 'none';
+      btnJa.textContent = state.showGuestJa ? '🙈 日本語訳を隠す' : '🇯🇵 日本語訳を表示';
 
       // Step 2: 9FW Grid
       const grid = document.getElementById('p-fw-grid');
@@ -1822,10 +2036,9 @@ STEPS_FORMAL: [Label] Name::Sentence || [Label2] Name2::Sentence2
 
       const btn = document.getElementById('btn-toggle-hints');
       const panel = document.getElementById('p-hints-panel');
-      // Standard mode shows collapsible hints; Basic uses visual starter chips; Formal has no hints by default
       if (state.tier === 'standard') {
         btn.classList.remove('hidden');
-        btn.textContent = state.hintsOpen ? '💡 ヒントを隠す' : '💡 ヒント表示';
+        btn.textContent = state.hintsOpen ? '💡 ヒントを隠す' : '💡 書き出しヒント＆目標句動詞を見る';
         panel.classList.toggle('hidden', !state.hintsOpen);
       } else {
         btn.classList.add('hidden');
@@ -1911,8 +2124,8 @@ STEPS_FORMAL: [Label] Name::Sentence || [Label2] Name2::Sentence2
 
       const td = getTierData(turn, state.tier);
       document.getElementById('btn-toggle-all-peek').textContent = state.allPeek
-        ? '🙈 全スロットのお手本を隠す'
-        : '👀 全スロットお手本を表示（音読モード）';
+        ? '🙈 全スロットお手本を隠す'
+        : '👀 全スロットお手本を表示';
 
       document.getElementById('btn-imode-slot').classList.toggle('active', state.inputMode === 'slot');
       document.getElementById('btn-imode-cont').classList.toggle('active', state.inputMode === 'cont');
@@ -1934,7 +2147,6 @@ STEPS_FORMAL: [Label] Name::Sentence || [Label2] Name2::Sentence2
           card.className = 'slot-card';
           card.style.borderLeftColor = fw.color;
 
-          // Basic Mode: Auto-Matched Starter Guide (NO auto-fill)
           let starterHtml = '';
           if (state.tier === 'basic') {
             const starters = getSlotStarters(fw, slot, slotIdx, turn);
@@ -1954,7 +2166,6 @@ STEPS_FORMAL: [Label] Name::Sentence || [Label2] Name2::Sentence2
             `;
           }
 
-          // Read-Aloud Peek Panel (Available in ALL 3 modes)
           const peekHtml = isPeeking ? `
             <div class="peek-box">
               <div class="row-between">
@@ -1985,8 +2196,8 @@ STEPS_FORMAL: [Label] Name::Sentence || [Label2] Name2::Sentence2
             ${starterHtml}
             ${peekHtml}
             <div class="slot-input-row">
-              <textarea class="textarea" rows="2" data-slot="${slot.key}" placeholder="${isPeeking ? '上のお手本を見ながら🎙️音読してください...' : state.tier === 'basic' ? '光っている書き出しから声に出して🎙️発話...' : '英語で入力または🎙️音声入力...'}">${esc(state.slotTexts[slot.key] || '')}</textarea>
-              <button type="button" class="mic-btn" data-mic="${slot.key}" aria-label="音声入力">🎙️</button>
+              <textarea class="textarea" rows="2" data-slot="${slot.key}" placeholder="${isPeeking ? '上のお手本を見ながら🎤音読してください...' : state.tier === 'basic' ? '光っている書き出しから声に出して🎤発話...' : '英語で入力または🎤音声入力...'}">${esc(state.slotTexts[slot.key] || '')}</textarea>
+              <button type="button" class="mic-btn" data-mic="${slot.key}" aria-label="音声入力">🎤</button>
             </div>
           `;
 
@@ -2018,7 +2229,6 @@ STEPS_FORMAL: [Label] Name::Sentence || [Label2] Name2::Sentence2
             state.slotPeek[slot.key] = false;
             state.allPeek = false;
             state.slotTexts[slot.key] = '';
-            // If all slots are now hidden & empty, reset peeked flag for a true Solo run
             if (fw.slots.every(s => !state.slotPeek[s.key] && !(state.slotTexts[s.key] || '').trim())) {
               state.peekedThisTurn = false;
             }
@@ -2048,14 +2258,12 @@ STEPS_FORMAL: [Label] Name::Sentence || [Label2] Name2::Sentence2
     }
 
     function renderStep4() {
-      const sc = getActiveScenario();
       const turn = getActiveTurn();
       const td = getTierData(turn, state.tier);
       const ans = getUserAnswer();
       const idioms = td.idioms || [];
       const raOverall = evaluateReadAloud(td.s, ans);
 
-      // Starter Check (Basic)
       const stBox = document.getElementById('p-starter-check');
       if (state.tier === 'basic') {
         const chosen = getSelectedStarters();
@@ -2073,7 +2281,6 @@ STEPS_FORMAL: [Label] Name::Sentence || [Label2] Name2::Sentence2
         document.getElementById('p-score-detail').textContent = `${state.tier === 'standard' ? 'Standardキー表現' : 'Formalイディオム'} ${idiomHits}/${idioms.length} ・ お手本単語一致率 ${raOverall.pct}%`;
       }
 
-      // Clear status badge
       const modeBadge = document.getElementById('p-eval-mode-badge');
       if (state.peekedThisTurn) {
         modeBadge.textContent = '📖 音読クリア';
@@ -2088,11 +2295,9 @@ STEPS_FORMAL: [Label] Name::Sentence || [Label2] Name2::Sentence2
       document.getElementById('p-step4-mask-area').classList.toggle('masked-area', state.blurred);
       document.getElementById('btn-toggle-blur').textContent = state.blurred ? '👁 お手本・添削を再表示' : '🔁 隠して2周目（上書き発話）';
 
-      // Formal ONLY AI block
       document.getElementById('p-formal-ai-wrap').classList.toggle('hidden', state.tier !== 'formal');
       if (state.tier === 'formal') renderAiBox();
 
-      // Model Card
       const mBadge = document.getElementById('p-model-badge');
       if (state.tier === 'basic') { mBadge.textContent = 'Basic 固定お手本'; mBadge.className = 'badge badge-emerald'; }
       else if (state.tier === 'standard') { mBadge.textContent = 'Standard 固定お手本'; mBadge.className = 'badge badge-sky'; }
@@ -2112,7 +2317,6 @@ STEPS_FORMAL: [Label] Name::Sentence || [Label2] Name2::Sentence2
       mJa.classList.toggle('hidden', !state.modelJaShown || !td.sJa);
       document.getElementById('btn-toggle-model-ja').textContent = state.modelJaShown ? '日本語訳 ON' : '日本語訳 OFF';
 
-      // Standard Mode: Basic vs Standard Diff
       const peekWrap = document.getElementById('p-std-basic-peek-wrap');
       if (state.tier === 'standard') {
         peekWrap.classList.remove('hidden');
@@ -2200,6 +2404,40 @@ STEPS_FORMAL: [Label] Name::Sentence || [Label2] Name2::Sentence2
       });
     }
 
+    function renderDiagnostics() {
+      const box = document.getElementById('diag-list');
+      if (!box) return;
+      const list = scanLocalStorageDatasets();
+      box.innerHTML = '';
+      if (!list.length) {
+        box.innerHTML = '<div class="hint">ブラウザ内に有効なシナリオデータが見つかりませんでした。</div>';
+        return;
+      }
+      list.forEach(item => {
+        const isCurrent = item.key === STORE_SCENARIOS;
+        const row = document.createElement('div');
+        row.className = 'diag-item';
+        row.innerHTML = `
+          <div style="min-width:0;flex:1;">
+            <div class="row-wrap">
+              <code style="font-size:12px;color:var(--sky-light);font-weight:700;">${esc(item.key)}</code>
+              ${isCurrent ? '<span class="badge badge-emerald">現在使用中</span>' : ''}
+            </div>
+            <div class="hint">${item.count}本 / 有効${item.turns}ターン（スコア: ${item.score}）</div>
+          </div>
+          <button type="button" class="btn btn-amber-soft btn-xs">このデータを読み込む</button>
+        `;
+        row.querySelector('button').addEventListener('click', () => {
+          state.scenarios = item.scenarios;
+          saveAll();
+          loadTurn(state.scenarios[0].id, 0);
+          renderDiagnostics();
+          showToast(`✅ ${item.key}（${item.count}本・${item.turns}ターン）を読み込みました！`, 'success');
+        });
+        box.appendChild(row);
+      });
+    }
+
     function renderCheatsheet() {
       document.getElementById('cheatsheet-body').innerHTML = FW_ORDER.map(id => {
         const fw = FRAMEWORKS[id];
@@ -2212,25 +2450,8 @@ STEPS_FORMAL: [Label] Name::Sentence || [Label2] Name2::Sentence2
     }
 
     /* =========================================================================
-       10. TEXT PACK PARSER (Supports *_STANDARD, *_STD, and Legacy)
+       10. TEXT PACK PARSER (Routes through normalizeScenario)
        ========================================================================= */
-    function parseIdioms(val) {
-      return String(val || '').split('|').map(x => x.trim()).filter(Boolean).map(ch => {
-        const m = ch.match(/^([^=＝]+?)\s*[=＝]\s*(.+)$/);
-        return m ? { en: m[1].trim(), ja: m[2].trim() } : { en: ch, ja: '' };
-      });
-    }
-    function parseSteps(val) {
-      return String(val || '').split('||').map(x => x.trim()).filter(Boolean).map(ch => {
-        const idx = ch.indexOf('::');
-        return idx !== -1 ? { label: ch.slice(0, idx).trim(), text: ch.slice(idx + 2).trim() } : { label: 'Step', text: ch };
-      });
-    }
-    function resolveFw(v) {
-      const c = String(v || '').trim().toLowerCase();
-      return FW_ORDER.find(k => k.toLowerCase() === c) || '';
-    }
-
     function parseTextPack(raw) {
       const blocks = String(raw || '').split(/^===\s*$/m).map(b => b.trim()).filter(Boolean);
       const out = [];
@@ -2239,11 +2460,10 @@ STEPS_FORMAL: [Label] Name::Sentence || [Label2] Name2::Sentence2
         const turns = [];
         let cur = null;
         const pushCur = () => {
-          if (!cur || !cur.g) { cur = null; return; }
-          if (!cur.sFormal && cur.stepsFormal.length) cur.sFormal = cur.stepsFormal.map(x => x.text).join(' ');
-          if (!cur.sBasic && cur.stepsBasic.length) cur.sBasic = cur.stepsBasic.map(x => x.text).join(' ');
-          if (!cur.sStandard && cur.stepsStandard.length) cur.sStandard = cur.stepsStandard.map(x => x.text).join(' ');
-          turns.push(cur); cur = null;
+          if (!cur) return;
+          const norm = normalizeTurn(cur);
+          if (norm && norm.g.trim()) turns.push(norm);
+          cur = null;
         };
         for (const rawLine of block.split(/\r?\n/)) {
           const line = rawLine.trim();
@@ -2255,33 +2475,14 @@ STEPS_FORMAL: [Label] Name::Sentence || [Label2] Name2::Sentence2
           else if (k === 'TAG' || k === 'TAGS') tags = v.split(/[,、]/).map(s => s.trim()).filter(Boolean);
           else if (k === 'G') {
             pushCur();
-            cur = {
-              g: v, gJa: '', bestFw: '', altFw: [], why: '',
-              idiomsBasic: [], sBasic: '', sBasicJa: '', stepsBasic: [],
-              idiomsStandard: [], sStandard: '', sStandardJa: '', stepsStandard: [],
-              idiomsFormal: [], sFormal: '', sFormalJa: '', stepsFormal: []
-            };
+            cur = { g: v };
           } else if (cur) {
-            if (k === 'G_JA') cur.gJa = v;
-            else if (k === 'BEST_FW') cur.bestFw = resolveFw(v);
-            else if (k === 'ALT_FW') cur.altFw = v.split(/[,|]/).map(resolveFw).filter(Boolean);
-            else if (k === 'WHY') cur.why = v;
-            else if (k === 'IDIOMS_BASIC') cur.idiomsBasic = parseIdioms(v);
-            else if (k === 'S_BASIC') cur.sBasic = v;
-            else if (k === 'S_BASIC_JA') cur.sBasicJa = v;
-            else if (k === 'STEPS_BASIC') cur.stepsBasic = parseSteps(v);
-            else if (k === 'IDIOMS_STANDARD' || k === 'IDIOMS_STD') cur.idiomsStandard = parseIdioms(v);
-            else if (k === 'S_STANDARD' || k === 'S_STD') cur.sStandard = v;
-            else if (k === 'S_STANDARD_JA' || k === 'S_STD_JA') cur.sStandardJa = v;
-            else if (k === 'STEPS_STANDARD' || k === 'STEPS_STD') cur.stepsStandard = parseSteps(v);
-            else if (k === 'IDIOMS_FORMAL' || k === 'IDIOMS') cur.idiomsFormal = parseIdioms(v);
-            else if (k === 'S_FORMAL' || k === 'S') cur.sFormal = v;
-            else if (k === 'S_FORMAL_JA' || k === 'S_JA') cur.sFormalJa = v;
-            else if (k === 'STEPS_FORMAL' || k === 'STEPS') cur.stepsFormal = parseSteps(v);
+            cur[k] = v;
           }
         }
         pushCur();
-        if (turns.length) out.push({ id: uid(), title: title || '無題シナリオ', tags, turns });
+        const sc = normalizeScenario({ id: uid(), title: title || '無題シナリオ', tags, turns });
+        if (sc) out.push(sc);
       }
       return out;
     }
@@ -2307,6 +2508,7 @@ STEPS_FORMAL: [Label] Name::Sentence || [Label2] Name2::Sentence2
         document.getElementById('set-gm-key').value = state.settings.geminiKey || '';
         document.getElementById('set-gm-model').value = state.settings.geminiModel || 'gemini-2.5-flash';
         updateCacheStats();
+        renderDiagnostics();
       }
       window.scrollTo(0, 0);
     }
@@ -2344,14 +2546,12 @@ STEPS_FORMAL: [Label] Name::Sentence || [Label2] Name2::Sentence2
       document.getElementById('confirm-cancel').addEventListener('click', closeConfirm);
       document.getElementById('confirm-ok').addEventListener('click', () => { if (confirmCb) confirmCb(); closeConfirm(); });
 
-      // Tier buttons
       document.querySelectorAll('.tier-btn').forEach(b => b.addEventListener('click', () => {
         state.tier = b.dataset.tier;
         state.hintsOpen = false;
         renderPractice();
       }));
 
-      // Practice mode
       document.getElementById('btn-pmode-single').addEventListener('click', () => { state.practiceMode = 'single'; renderPractice(); });
       document.getElementById('btn-pmode-flow').addEventListener('click', () => { state.practiceMode = 'flow'; renderPractice(); });
       document.getElementById('p-fw-filter').addEventListener('change', (e) => { state.fwFilter = e.target.value; pickRandomTurn(); });
@@ -2359,21 +2559,21 @@ STEPS_FORMAL: [Label] Name::Sentence || [Label2] Name2::Sentence2
       document.getElementById('btn-prev-turn').addEventListener('click', () => loadTurn(state.activeScId, state.activeTurnIdx - 1));
       document.getElementById('btn-next-turn').addEventListener('click', () => loadTurn(state.activeScId, state.activeTurnIdx + 1));
 
-      // Step 1 audio
+      // Step 1 audio & toggles
       document.querySelectorAll('.speed-btn').forEach(b => b.addEventListener('click', () => {
         state.guestSpeed = parseFloat(b.dataset.speed) || 1.0; renderPractice();
       }));
       document.getElementById('btn-play-guest').addEventListener('click', () => {
         const t = getActiveTurn();
-        if (t) speakText(t.g, getGuestVoiceObj(), state.guestSpeed);
+        speakText(t?.g || '', getGuestVoiceObj(), state.guestSpeed);
       });
       document.getElementById('btn-reroll-voice').addEventListener('click', () => {
         state.guestVoiceIdx = (state.guestVoiceIdx + 1) % AZURE_GUEST_VOICES.length;
         updateTtsBadge();
         showToast(`音声切替: ${getGuestVoiceObj().label}`, 'info');
       });
-      document.getElementById('btn-toggle-guest-en').addEventListener('click', () => { state.guestEnShown = !state.guestEnShown; renderPractice(); });
-      document.getElementById('btn-toggle-guest-ja').addEventListener('click', () => { state.guestJaShown = !state.guestJaShown; renderPractice(); });
+      document.getElementById('btn-toggle-guest-en').addEventListener('click', () => { state.showGuestEn = !state.showGuestEn; renderPractice(); });
+      document.getElementById('btn-toggle-guest-ja').addEventListener('click', () => { state.showGuestJa = !state.showGuestJa; renderPractice(); });
 
       // Step 3
       document.getElementById('btn-toggle-hints').addEventListener('click', () => { state.hintsOpen = !state.hintsOpen; renderHintsPanel(); });
@@ -2415,11 +2615,19 @@ STEPS_FORMAL: [Label] Name::Sentence || [Label2] Name2::Sentence2
       });
 
       // Step 4
+      document.getElementById('btn-mark-guided').addEventListener('click', () => {
+        const sc = getActiveScenario();
+        if (sc) { setTurnProgress(sc.id, state.activeTurnIdx, state.tier, 'guided', true); renderPractice(); showToast('📖 音読クリアとして記録しました', 'info'); }
+      });
+      document.getElementById('btn-mark-solo').addEventListener('click', () => {
+        const sc = getActiveScenario();
+        if (sc) { setTurnProgress(sc.id, state.activeTurnIdx, state.tier, 'solo', true); renderPractice(); showToast('⚡ 自力クリアとして記録しました！', 'success'); }
+      });
       document.getElementById('btn-toggle-blur').addEventListener('click', () => { state.blurred = !state.blurred; renderStep4(); });
       document.getElementById('btn-toggle-model-ja').addEventListener('click', () => { state.modelJaShown = !state.modelJaShown; renderStep4(); });
       document.getElementById('btn-play-model').addEventListener('click', () => {
         const td = getTierData(getActiveTurn(), state.tier);
-        if (td.s) speakText(td.s, getStaffVoiceObj(), 1.0);
+        speakText(td.s || '', getStaffVoiceObj(), 1.0);
       });
       document.getElementById('btn-toggle-basic-peek').addEventListener('click', () => { state.basicPeekOpen = !state.basicPeekOpen; renderStep4(); });
       document.getElementById('btn-run-ai').addEventListener('click', runGeminiCritique);
@@ -2449,23 +2657,25 @@ STEPS_FORMAL: [Label] Name::Sentence || [Label2] Name2::Sentence2
       document.getElementById('btn-import-add').addEventListener('click', () => {
         const parsed = parseTextPack(impTa.value);
         if (!parsed.length) { showToast('取り込めるシナリオがありません', 'error'); return; }
+        const totalTurns = parsed.reduce((s, x) => s + x.turns.length, 0);
         parsed.forEach(sc => {
           const idx = state.scenarios.findIndex(x => x.title.trim() === sc.title.trim());
           if (idx !== -1) { sc.id = state.scenarios[idx].id; state.scenarios[idx] = sc; }
           else state.scenarios.push(sc);
         });
         saveAll(); impTa.value = ''; updateImpPreview();
-        showToast(`✅ ${parsed.length}本を取り込みました！`, 'success');
+        showToast(`✅ ${parsed.length}本（${totalTurns}ターン）を追加しました！`, 'success');
         switchTab('library');
       });
       document.getElementById('btn-import-replace').addEventListener('click', () => {
         const parsed = parseTextPack(impTa.value);
         if (!parsed.length) { showToast('取り込めるシナリオがありません', 'error'); return; }
-        openConfirm('既存シナリオを置き換えますか？', `現在のシナリオをすべて削除し、${parsed.length}本で置き換えます。`, () => {
+        const totalTurns = parsed.reduce((s, x) => s + x.turns.length, 0);
+        openConfirm('既存シナリオを置き換えますか？', `現在のシナリオをすべて削除し、${parsed.length}本（${totalTurns}ターン）で置き換えます。`, () => {
           state.scenarios = parsed;
           saveAll(); impTa.value = ''; updateImpPreview();
           loadTurn(state.scenarios[0].id, 0);
-          showToast(`🔄 ${parsed.length}本で置き換えました！`, 'success');
+          showToast(`🔄 ${parsed.length}本（${totalTurns}ターン）で置き換えました！`, 'success');
           switchTab('library');
         });
       });
@@ -2487,6 +2697,11 @@ STEPS_FORMAL: [Label] Name::Sentence || [Label2] Name2::Sentence2
         if (vIdx >= 0) state.guestVoiceIdx = vIdx;
         saveAll();
         showToast('💾 設定を保存しました', 'success');
+      });
+      document.getElementById('btn-test-audio').addEventListener('click', () => {
+        state.settings.azureKey = document.getElementById('set-az-key').value.trim();
+        state.settings.azureRegion = document.getElementById('set-az-region').value.trim() || 'japaneast';
+        speakText('Welcome to our hotel! How may I assist you today?', getGuestVoiceObj(), 1.0);
       });
       document.getElementById('btn-clear-cache').addEventListener('click', () => {
         openConfirm('音声キャッシュ消去', '保存済みのAzure音声キャッシュをすべて削除しますか？', async () => {
@@ -2514,6 +2729,16 @@ STEPS_FORMAL: [Label] Name::Sentence || [Label2] Name2::Sentence2
         } finally { btn.disabled = false; btn.textContent = '🔌 Gemini接続テスト'; }
       });
 
+      document.getElementById('btn-refresh-diag').addEventListener('click', () => {
+        renderDiagnostics();
+        showToast('🔍 ブラウザ内データを再スキャンしました', 'info');
+      });
+
+      document.getElementById('btn-copy-json').addEventListener('click', () => {
+        copyText(JSON.stringify(state.scenarios, null, 2)).then(ok => {
+          showToast(ok ? '📤 全シナリオのJSONをコピーしました' : 'コピーに失敗しました', ok ? 'success' : 'error');
+        });
+      });
       document.getElementById('btn-export-json').addEventListener('click', exportScenariosJson);
       document.getElementById('btn-import-json').addEventListener('click', () => document.getElementById('file-json-input').click());
       document.getElementById('file-json-input').addEventListener('change', (e) => {
@@ -2521,8 +2746,8 @@ STEPS_FORMAL: [Label] Name::Sentence || [Label2] Name2::Sentence2
         const r = new FileReader();
         r.onload = () => {
           try {
-            const arr = JSON.parse(String(r.result || '[]'));
-            if (!Array.isArray(arr) || !arr.length) throw new Error('Invalid');
+            const arr = normalizeScenarioList(JSON.parse(String(r.result || '[]')));
+            if (!arr.length) throw new Error('Invalid');
             state.scenarios = arr; saveAll(); loadTurn(arr[0].id, 0);
             showToast(`📥 ${arr.length}本を復元しました`, 'success');
           } catch { showToast('JSONの読み込みに失敗しました', 'error'); }
@@ -2531,7 +2756,7 @@ STEPS_FORMAL: [Label] Name::Sentence || [Label2] Name2::Sentence2
       });
       document.getElementById('btn-reset-scenarios').addEventListener('click', () => {
         openConfirm('シナリオ初期化', '初期サンプル1本のみに戻しますか？', () => {
-          state.scenarios = JSON.parse(JSON.stringify(SAMPLE_SCENARIOS));
+          state.scenarios = normalizeScenarioList(SAMPLE_SCENARIOS);
           saveAll(); loadTurn(state.scenarios[0].id, 0);
           showToast('🔄 初期サンプルに戻しました', 'info');
         });
