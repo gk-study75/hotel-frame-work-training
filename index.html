@@ -336,11 +336,50 @@
     }
 
     /* Tag Filter Chips */
+    .lib-filter-card { padding: 10px 12px; gap: 8px; }
+    .lib-search-row { display: flex; align-items: center; gap: 6px; }
+    .lib-search-row .input { flex: 1 1 62%; min-width: 0; padding: 8px 10px; font-size: 13px; }
+    .lib-search-row .select { flex: 0 0 38%; min-width: 0; padding: 8px 8px; font-size: 12.5px; }
+
+    .lib-tag-bar { display: flex; align-items: flex-start; gap: 6px; }
+    .lib-tag-scroll {
+      flex: 1; min-width: 0;
+      display: flex; align-items: center; flex-wrap: nowrap; gap: 6px;
+      overflow-x: auto; -webkit-overflow-scrolling: touch;
+      scrollbar-width: none; padding-bottom: 2px;
+    }
+    .lib-tag-scroll::-webkit-scrollbar { display: none; }
+    .lib-tag-scroll.expanded { flex-wrap: wrap; overflow-x: visible; }
+
     .tag-chip {
-      padding: 5px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 800;
-      background: var(--bg); border: 1px solid var(--border); color: var(--text-muted);
+      flex-shrink: 0; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 800;
+      background: var(--bg); border: 1px solid var(--border); color: var(--text-muted); white-space: nowrap;
     }
     .tag-chip.active { background: var(--amber-bg); border-color: var(--amber-bd); color: var(--amber-light); }
+
+    /* Compact Scenario Cards */
+    .lib-list-compact { display: flex; flex-direction: column; gap: 8px; }
+    .sc-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 12px; display: flex; flex-direction: column; gap: 7px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.24);
+      cursor: pointer; transition: border-color 0.15s, background 0.15s;
+    }
+    .sc-card:active { background: var(--surface); border-color: var(--amber-bd); }
+    .sc-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .sc-card-title {
+      font-size: 13.5px; font-weight: 800; color: #fff; line-height: 1.38; flex: 1; min-width: 0;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .sc-card-meta { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .sc-card-badges { display: flex; align-items: center; gap: 5px; flex-wrap: nowrap; overflow: hidden; min-width: 0; flex: 1; }
+    .sc-card-badges .badge { padding: 2px 7px; font-size: 10.5px; white-space: nowrap; flex-shrink: 0; }
+    .sc-card-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+    .sc-del-btn {
+      width: 32px; height: 32px; border-radius: 8px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--rose-bg); border: 1px solid var(--rose-bd); color: var(--rose-light); font-size: 13px;
+    }
 
     /* Modals & Toasts */
     .modal-backdrop {
@@ -387,21 +426,27 @@
     <main>
       <!-- TAB 1: 📚 シナリオ -->
       <section id="panel-library" class="tab-panel hidden">
-        <div class="card">
+        <div class="card lib-filter-card">
           <div class="row-between">
-            <h2 class="card-title">📚 シナリオ一覧</h2>
-            <div class="row-wrap">
+            <div class="row-wrap" style="gap:6px;">
+              <h2 class="card-title" style="font-size:14px;">📚 シナリオ一覧</h2>
               <span id="lib-count-badge" class="badge badge-amber">0本</span>
-              <button id="btn-lib-export" type="button" class="btn btn-sky-soft btn-xs">📤 JSON出力</button>
+              <button id="btn-lib-clear-filter" type="button" class="btn btn-rose-soft btn-xs hidden" style="min-height:24px;padding:2px 8px;font-size:10.5px;">✕ フィルタ解除</button>
             </div>
+            <button id="btn-lib-export" type="button" class="btn btn-sky-soft btn-xs" style="min-height:30px;padding:4px 9px;">📤 JSON出力</button>
           </div>
-          <input id="lib-search" class="input" type="search" placeholder="タイトル・タグで検索..." />
-          <select id="lib-fw-filter" class="select">
-            <option value="ALL">すべての型</option>
-          </select>
-          <div id="lib-tag-chips" class="row-wrap"></div>
+          <div class="lib-search-row">
+            <input id="lib-search" class="input" type="search" placeholder="🔍 タイトル・タグ検索..." />
+            <select id="lib-fw-filter" class="select">
+              <option value="ALL">すべての型</option>
+            </select>
+          </div>
+          <div class="lib-tag-bar">
+            <div id="lib-tag-chips" class="lib-tag-scroll"></div>
+            <button id="btn-lib-tag-expand" type="button" class="btn btn-surface btn-xs" style="min-height:28px;padding:3px 8px;font-size:11px;flex-shrink:0;">展開 ▾</button>
+          </div>
         </div>
-        <div id="lib-list" class="stack"></div>
+        <div id="lib-list" class="lib-list-compact"></div>
       </section>
 
       <!-- TAB 2: 🎙️ 練習 -->
@@ -434,6 +479,19 @@
           </div>
 
           <div id="pmode-flow-bar" class="stack hidden" style="gap:7px;">
+            <div class="row-between" style="gap:6px;">
+              <button id="btn-flow-random-toggle" type="button" class="btn btn-amber-soft btn-xs">🔀 ランダム周回: ON</button>
+              <div class="row-wrap" style="gap:4px;">
+                <span id="p-flow-queue-badge" class="badge badge-amber">周回 1 / 1</span>
+                <button id="btn-flow-reshuffle" type="button" class="btn btn-surface btn-xs" title="順番をシャッフルし直す" style="min-height:28px;padding:3px 8px;">↺</button>
+              </div>
+            </div>
+            <div class="row" style="gap:6px;">
+              <select id="p-flow-tag-filter" class="select" style="flex:1;padding:6px 10px;font-size:12px;">
+                <option value="ALL">対象：すべてのシナリオ</option>
+              </select>
+              <button id="btn-flow-next-sc" type="button" class="btn btn-amber btn-xs">🎲 次のランダムシナリオ</button>
+            </div>
             <div class="row-between">
               <button id="btn-prev-turn" type="button" class="btn btn-surface btn-xs">⬅ 前のターン</button>
               <span id="p-turn-indicator" class="badge badge-sky">Turn 1 / 1</span>
@@ -596,6 +654,9 @@
               </div>
             </div>
           </div>
+
+          <!-- Bottom Next Turn / Next Random Scenario CTA -->
+          <button id="btn-step4-next-flow" type="button" class="btn btn-sky btn-full" style="min-height:46px;">次のターン ➡</button>
         </div>
       </section>
 
@@ -999,16 +1060,22 @@ STEPS_FORMAL: [Top] Cushion::... || [Mid] Policy::... || [Bot] Alternative::...
         staffVoice: 'en-US-AriaNeural',
         speed: 1.0,
         geminiKey: '',
-        geminiModel: 'gemini-2.5-flash'
+        geminiModel: 'gemini-2.5-flash',
+        flowRandom: true
       },
       progress: {}, // { `${scId}|${turnIdx}|${tier}`: 'solo' | 'guided' }
 
       tier: 'basic',
       practiceMode: 'flow',
       fwFilter: 'ALL',
+      flowTagFilter: 'ALL',
+      flowQueue: [],
+      flowQueuePos: 0,
+      singleQueue: [],
       libSearch: '',
       libFw: 'ALL',
       libTag: 'ALL',
+      libTagsExpanded: false,
 
       activeScId: null,
       activeTurnIdx: 0,
@@ -1886,6 +1953,112 @@ STEPS_FORMAL: [Label] Name::Sentence || [Label2] Name2::Sentence2
     /* =========================================================================
        9. RENDERING: PRACTICE, GUEST BOX, READ-ALOUD PEEK, LIBRARY & DIAGNOSTICS
        ========================================================================= */
+    function shuffleArray(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function getFlowFilteredScenarios() {
+      if (state.flowTagFilter === 'ALL') return state.scenarios;
+      return state.scenarios.filter(sc => (sc.tags || []).includes(state.flowTagFilter));
+    }
+
+    function rebuildFlowQueue(avoidScId = null, keepCurrent = false) {
+      const pool = getFlowFilteredScenarios().map(s => s.id);
+      if (!pool.length) {
+        state.flowQueue = [];
+        state.flowQueuePos = 0;
+        return;
+      }
+      const isRand = state.settings.flowRandom !== false;
+      let q = isRand ? shuffleArray(pool) : [...pool];
+
+      if (keepCurrent && state.activeScId && q.includes(state.activeScId)) {
+        if (isRand) {
+          q = [state.activeScId, ...q.filter(id => id !== state.activeScId)];
+          state.flowQueuePos = 0;
+        } else {
+          state.flowQueuePos = q.indexOf(state.activeScId);
+        }
+      } else {
+        if (isRand && avoidScId && q.length > 1 && q[0] === avoidScId) {
+          [q[0], q[1]] = [q[1], q[0]];
+        }
+        state.flowQueuePos = 0;
+      }
+      state.flowQueue = q;
+    }
+
+    function syncFlowQueuePosition(scId) {
+      const poolIds = getFlowFilteredScenarios().map(s => s.id);
+      const valid = state.flowQueue.length === poolIds.length && state.flowQueue.every(id => poolIds.includes(id));
+      if (!valid) {
+        rebuildFlowQueue(null, true);
+        return;
+      }
+      const idx = state.flowQueue.indexOf(scId);
+      if (idx >= 0) state.flowQueuePos = idx;
+    }
+
+    function goToNextFlowScenario() {
+      const pool = getFlowFilteredScenarios();
+      if (!pool.length) { showToast('該当するシナリオがありません', 'warn'); return; }
+      if (pool.length === 1) {
+        loadTurn(pool[0].id, 0);
+        showToast('対象シナリオが1本のためTurn 1に戻りました', 'info');
+        return;
+      }
+      syncFlowQueuePosition(state.activeScId);
+      const nextPos = state.flowQueuePos + 1;
+      if (nextPos >= state.flowQueue.length) {
+        const isRand = state.settings.flowRandom !== false;
+        rebuildFlowQueue(state.activeScId, false);
+        showToast(
+          isRand ? '🎉 全シナリオを1周しました！新しいランダム順で次の周回を開始します' : '🎉 全シナリオを1周しました！先頭から次の周回を開始します',
+          'success'
+        );
+      } else {
+        state.flowQueuePos = nextPos;
+      }
+      const nextId = state.flowQueue[state.flowQueuePos];
+      if (nextId) loadTurn(nextId, 0);
+    }
+
+    function handleNextTurnOrScenario() {
+      const sc = getActiveScenario();
+      if (!sc) return;
+      if (state.activeTurnIdx < sc.turns.length - 1) {
+        loadTurn(sc.id, state.activeTurnIdx + 1);
+      } else {
+        goToNextFlowScenario();
+      }
+    }
+
+    function pickRandomTurn() {
+      const pool = [];
+      state.scenarios.forEach(sc => {
+        sc.turns.forEach((t, idx) => {
+          if (state.fwFilter === 'ALL' || t.bestFw === state.fwFilter) pool.push(`${sc.id}|${idx}`);
+        });
+      });
+      if (!pool.length) { showToast('該当する問題がありません', 'warn'); return; }
+      const poolSet = new Set(pool);
+      state.singleQueue = state.singleQueue.filter(k => poolSet.has(k));
+      if (!state.singleQueue.length) {
+        const curKey = `${state.activeScId}|${state.activeTurnIdx}`;
+        state.singleQueue = shuffleArray(pool);
+        if (state.singleQueue.length > 1 && state.singleQueue[0] === curKey) {
+          [state.singleQueue[0], state.singleQueue[1]] = [state.singleQueue[1], state.singleQueue[0]];
+        }
+      }
+      const [scId, idxStr] = state.singleQueue.shift().split('|');
+      loadTurn(scId, parseInt(idxStr, 10) || 0);
+    }
+
     function loadTurn(scId, turnIdx = 0) {
       stopAudio(); stopSTT();
       const sc = state.scenarios.find(s => s.id === scId) || state.scenarios[0];
@@ -1926,87 +2099,158 @@ STEPS_FORMAL: [Label] Name::Sentence || [Label2] Name2::Sentence2
       document.getElementById('btn-pmode-flow').classList.toggle('active', state.practiceMode === 'flow');
       document.getElementById('pmode-single-bar').classList.toggle('hidden', state.practiceMode !== 'single');
       document.getElementById('pmode-flow-bar').classList.toggle('hidden', state.practiceMode !== 'flow');
+
+      // Flow random queue controls & tag filter
+      const isFlowRand = state.settings.flowRandom !== false;
+      const randBtn = document.getElementById('btn-flow-random-toggle');
+      randBtn.textContent = isFlowRand ? '🔀 ランダム周回: ON' : '🔀 ランダム周回: OFF';
+      randBtn.className = `btn ${isFlowRand ? 'btn-amber-soft' : 'btn-surface'} btn-xs`;
+
+      const nextScBtn = document.getElementById('btn-flow-next-sc');
+      nextScBtn.textContent = isFlowRand ? '🎲 次のランダムシナリオ' : '⏭️ 次のシナリオ';
+      nextScBtn.className = `btn ${isFlowRand ? 'btn-amber' : 'btn-sky-soft'} btn-xs`;
+
+      const tagSel = document.getElementById('p-flow-tag-filter');
+      const allTags = Array.from(new Set(state.scenarios.flatMap(s => s.tags || [])));
+      const desiredTagOpts = ['ALL', ...allTags];
+      if (tagSel.options.length !== desiredTagOpts.length) {
+        tagSel.innerHTML = '<option value="ALL">対象：すべてのシナリオ</option>' +
+          allTags.map(t => `<option value="${esc(t)}">タグ：${esc(t)}</option>`).join('');
+      }
+      if (!desiredTagOpts.includes(state.flowTagFilter)) state.flowTagFilter = 'ALL';
+      tagSel.value = state.flowTagFilter;
+
+      syncFlowQueuePosition(sc.id);
+      const qLen = Math.max(1, state.flowQueue.length);
+      const qPos = Math.min(state.flowQueuePos + 1, qLen);
+      document.getElementById('p-flow-queue-badge').textContent = `周回 ${qPos} / ${qLen}`;
+
       document.getElementById('p-turn-indicator').textContent = `Turn ${state.activeTurnIdx + 1} / ${sc.turns.length}`;
       document.getElementById('btn-prev-turn').disabled = state.activeTurnIdx <= 0;
-      document.getElementById('btn-next-turn').disabled = state.activeTurnIdx >= sc.turns.length - 1;
 
+      const isLastTurn = state.activeTurnIdx >= sc.turns.length - 1;
+      const nextTurnBtn = document.getElementById('btn-next-turn');
+      nextTurnBtn.disabled = false;
+      if (isLastTurn) {
+        nextTurnBtn.textContent = isFlowRand ? '🎲 次のランダムシナリオ ➡' : '⏭️ 次のシナリオ ➡';
+        nextTurnBtn.className = `btn ${isFlowRand ? 'btn-amber' : 'btn-emerald-soft'} btn-xs`;
+      } else {
+        nextTurnBtn.textContent = '次のターン ➡';
+        nextTurnBtn.className = 'btn btn-sky btn-xs';
+      }
+
+      const step4NextBtn = document.getElementById('btn-step4-next-flow');
+      if (step4NextBtn) {
+        if (state.practiceMode === 'single') {
+          step4NextBtn.textContent = '🎲 次の問題へ ➡';
+          step4NextBtn.className = 'btn btn-amber btn-full';
+        } else if (isLastTurn) {
+          step4NextBtn.textContent = isFlowRand ? '🎲 次のランダムシナリオへ ➡' : '⏭️ 次のシナリオへ ➡';
+          step4NextBtn.className = `btn ${isFlowRand ? 'btn-amber' : 'btn-emerald'} btn-full`;
+        } else {
+          step4NextBtn.textContent = `次のターン（Turn ${state.activeTurnIdx + 2} / ${sc.turns.length}）へ ➡`;
+          step4NextBtn.className = 'btn btn-sky btn-full';
+        }
+      }
+
+      // Turn pills
       const pillsBox = document.getElementById('p-turn-pills');
       pillsBox.innerHTML = '';
-      sc.turns.forEach((t, idx) => {
-        const pr = state.progress[getProgressKey(sc.id, idx, state.tier)];
-        const pill = document.createElement('button');
-        pill.type = 'button';
-        pill.className = `turn-pill${idx === state.activeTurnIdx ? ' active' : ''}${pr === 'solo' ? ' solo' : pr === 'guided' ? ' guided' : ''}`;
-        pill.textContent = `Turn ${idx + 1}${pr === 'solo' ? ' ⚡' : pr === 'guided' ? ' 📖' : ''}`;
-        pill.addEventListener('click', () => loadTurn(sc.id, idx));
-        pillsBox.appendChild(pill);
+      sc.turns.forEach((_, idx) => {
+        const st = state.progress[getProgressKey(sc.id, idx, state.tier)];
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `turn-pill${idx === state.activeTurnIdx ? ' active' : ''}${st === 'solo' ? ' solo' : st === 'guided' ? ' guided' : ''}`;
+        b.textContent = `${st === 'solo' ? '⚡ ' : st === 'guided' ? '📖 ' : ''}Turn ${idx + 1}`;
+        b.addEventListener('click', () => loadTurn(sc.id, idx));
+        pillsBox.appendChild(b);
       });
 
-      document.getElementById('p-title').textContent = sc.title;
-      const curPr = state.progress[getProgressKey(sc.id, state.activeTurnIdx, state.tier)];
+      // Title, Clear Badge & Tags
+      document.getElementById('p-title').textContent = sc.title || 'Untitled Scenario';
+      const curProg = state.progress[getProgressKey(sc.id, state.activeTurnIdx, state.tier)];
       const clearBadge = document.getElementById('p-clear-badge');
-      if (curPr === 'solo') { clearBadge.textContent = '⚡ 自力クリア'; clearBadge.className = 'badge badge-emerald'; clearBadge.classList.remove('hidden'); }
-      else if (curPr === 'guided') { clearBadge.textContent = '📖 音読クリア'; clearBadge.className = 'badge badge-amber'; clearBadge.classList.remove('hidden'); }
-      else { clearBadge.classList.add('hidden'); }
-
+      if (curProg === 'solo') {
+        clearBadge.textContent = '⚡ 自力クリア';
+        clearBadge.className = 'badge badge-emerald';
+      } else if (curProg === 'guided') {
+        clearBadge.textContent = '📖 音読クリア';
+        clearBadge.className = 'badge badge-amber';
+      } else {
+        clearBadge.className = 'badge badge-slate hidden';
+      }
       document.getElementById('p-tags').innerHTML = (sc.tags || []).map(t => `<span class="badge badge-slate">${esc(t)}</span>`).join('');
 
-      // CRITICAL FIX #3: Always-Visible Guest Prompt Box & Strict Toggle Labels
+      // Step 1: Guest Prompt & Audio
       updateTtsBadge();
-      document.querySelectorAll('.speed-btn').forEach(b => b.classList.toggle('active', Math.abs(parseFloat(b.dataset.speed) - state.guestSpeed) < 0.05));
+      document.querySelectorAll('.speed-btn').forEach(b => {
+        b.classList.toggle('active', Math.abs(parseFloat(b.dataset.speed) - state.guestSpeed) < 0.01);
+      });
 
       const enBox = document.getElementById('guestEnBox');
       const jaBox = document.getElementById('guestJaBox');
-      const btnEn = document.getElementById('btn-toggle-guest-en');
-      const btnJa = document.getElementById('btn-toggle-guest-ja');
-
       if (turn.g && turn.g.trim()) {
         enBox.textContent = turn.g;
-        enBox.classList.remove('empty-warn');
+        enBox.className = 'guest-en-box';
       } else {
-        enBox.textContent = '⚠️ この問題の英文データが空です（設定タブの「ブラウザ内データ診断・復元」から復元できます）';
-        enBox.classList.add('empty-warn');
+        enBox.textContent = '⚠️ ゲスト英文データが空です。「⚙️ 設定」の診断パネルからデータを確認してください。';
+        enBox.className = 'guest-en-box empty-warn';
       }
       enBox.style.display = state.showGuestEn ? 'block' : 'none';
-      btnEn.textContent = state.showGuestEn ? '🙈 英文を隠す' : '👀 英文を表示';
+      document.getElementById('btn-toggle-guest-en').textContent = state.showGuestEn ? '🙈 英文を隠す' : '👁 英文を表示';
 
-      jaBox.textContent = turn.gJa || '（日本語訳が未登録です）';
+      jaBox.textContent = turn.gJa || '（日本語訳なし）';
       jaBox.style.display = state.showGuestJa ? 'block' : 'none';
-      btnJa.textContent = state.showGuestJa ? '🙈 日本語訳を隠す' : '🇯🇵 日本語訳を表示';
+      document.getElementById('btn-toggle-guest-ja').textContent = state.showGuestJa ? '🇯🇵 日本語訳を隠す' : '🇯🇵 日本語訳を表示';
 
-      // Step 2: 9FW Grid
-      const grid = document.getElementById('p-fw-grid');
-      grid.innerHTML = '';
+      // Step 2: 3x3 Framework Grid
+      const fwGrid = document.getElementById('p-fw-grid');
+      fwGrid.innerHTML = '';
       FW_ORDER.forEach(id => {
         const fw = FRAMEWORKS[id];
-        const sel = state.selectedFw === id;
         const b = document.createElement('button');
-        b.type = 'button'; b.className = `fw-btn${sel ? ' selected' : ''}`;
+        b.type = 'button';
+        b.className = `fw-btn${state.selectedFw === id ? ' selected' : ''}`;
         b.style.color = fw.color;
-        if (sel) { b.style.borderColor = fw.color; b.style.background = `${fw.color}22`; }
-        b.innerHTML = `<strong style="color:${fw.color};">${fw.name}</strong><span>${fw.sub}</span>`;
+        if (state.selectedFw === id) {
+          b.style.borderColor = fw.color;
+          b.style.background = fw.color + '1a';
+        }
+        b.innerHTML = `<strong>${esc(fw.name)}</strong><span>${esc(fw.sub)}</span>`;
         b.addEventListener('click', () => {
           state.selectedFw = id;
           state.selectedStarters = {};
-          FRAMEWORKS[id].slots.forEach(s => { state.selectedStarters[s.key] = 0; });
+          state.slotTexts = {};
+          state.slotPeek = {};
+          state.allPeek = false;
+          state.evaluated = false;
+          state.aiFeedback = null;
           renderPractice();
         });
-        grid.appendChild(b);
+        fwGrid.appendChild(b);
       });
 
       const fwStatus = document.getElementById('p-fw-status');
       const fwFb = document.getElementById('p-fw-feedback');
       if (!state.selectedFw) {
-        fwStatus.textContent = '未選択'; fwStatus.className = 'badge badge-slate';
-        fwFb.classList.add('hidden');
+        fwStatus.textContent = '未選択';
+        fwStatus.className = 'badge badge-slate';
+        fwFb.className = 'fw-feedback hidden';
+      } else if (state.selectedFw === turn.bestFw) {
+        fwStatus.textContent = `◎ 最適解 (${state.selectedFw})`;
+        fwStatus.className = 'badge badge-emerald';
+        fwFb.className = 'fw-feedback best';
+        fwFb.innerHTML = `<strong style="color:var(--emerald-light);">◎ ベストな型です！</strong><div style="margin-top:4px;color:var(--text-sub);">${esc(turn.why || 'この場面に最適な構成です。')}</div>`;
+      } else if ((turn.altFw || []).includes(state.selectedFw)) {
+        fwStatus.textContent = `○ 別解 (${state.selectedFw})`;
+        fwStatus.className = 'badge badge-sky';
+        fwFb.className = 'fw-feedback alt';
+        fwFb.innerHTML = `<strong style="color:var(--sky-light);">○ 別解としてOK！（推奨: ${esc(turn.bestFw)}）</strong><div style="margin-top:4px;color:var(--text-sub);">${esc(turn.why || '')}</div>`;
       } else {
-        const isBest = !turn.bestFw || state.selectedFw === turn.bestFw;
-        const isAlt = (turn.altFw || []).includes(state.selectedFw);
-        fwStatus.textContent = isBest ? `🎯 ベスト (${state.selectedFw})` : isAlt ? `👍 別解OK (${state.selectedFw})` : `💡 推奨: ${turn.bestFw}`;
-        fwStatus.className = `badge ${isBest ? 'badge-emerald' : isAlt ? 'badge-sky' : 'badge-rose'}`;
-        fwFb.className = `fw-feedback ${isBest ? 'best' : isAlt ? 'alt' : 'other'}`;
-        fwFb.innerHTML = `<strong>${isBest ? '🎯 最適な型です！' : isAlt ? '👍 別解として使えます！' : `💡 最有力は ${turn.bestFw}`}</strong><div style="margin-top:4px;color:var(--text-sub);">${esc(turn.why || FRAMEWORKS[state.selectedFw].flow)}</div>`;
-        fwFb.classList.remove('hidden');
+        fwStatus.textContent = `△ 推奨: ${turn.bestFw}`;
+        fwStatus.className = 'badge badge-rose';
+        fwFb.className = 'fw-feedback other';
+        fwFb.innerHTML = `<strong style="color:var(--rose-light);">💡 この場面の推奨は ${esc(turn.bestFw)} です（選んだ型でも練習できます）</strong><div style="margin-top:4px;color:var(--text-sub);">${esc(turn.why || '')}</div>`;
       }
 
       // Step 3
@@ -2337,10 +2581,21 @@ STEPS_FORMAL: [Label] Name::Sentence || [Label2] Name2::Sentence2
 
     function renderLibrary() {
       const q = state.libSearch.trim().toLowerCase();
-      const allTags = Array.from(new Set(state.scenarios.flatMap(s => s.tags || [])));
+
+      // Count tag frequency so most-used tags appear first
+      const tagFreq = new Map();
+      state.scenarios.forEach(s => {
+        (s.tags || []).forEach(t => tagFreq.set(t, (tagFreq.get(t) || 0) + 1));
+      });
+      const sortedTags = Array.from(tagFreq.entries())
+        .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'ja'))
+        .map(([t]) => t);
+
       const tagBox = document.getElementById('lib-tag-chips');
       tagBox.innerHTML = '';
-      ['ALL', ...allTags].forEach(t => {
+      tagBox.classList.toggle('expanded', state.libTagsExpanded);
+
+      ['ALL', ...sortedTags].forEach(t => {
         const b = document.createElement('button');
         b.type = 'button';
         b.className = `tag-chip${state.libTag === t ? ' active' : ''}`;
@@ -2348,6 +2603,15 @@ STEPS_FORMAL: [Label] Name::Sentence || [Label2] Name2::Sentence2
         b.addEventListener('click', () => { state.libTag = t; renderLibrary(); });
         tagBox.appendChild(b);
       });
+
+      const expandBtn = document.getElementById('btn-lib-tag-expand');
+      if (expandBtn) {
+        expandBtn.classList.toggle('hidden', sortedTags.length === 0);
+        expandBtn.textContent = state.libTagsExpanded ? '閉じる ▴' : '展開 ▾';
+      }
+
+      const hasActiveFilter = Boolean(q || state.libFw !== 'ALL' || state.libTag !== 'ALL');
+      document.getElementById('btn-lib-clear-filter')?.classList.toggle('hidden', !hasActiveFilter);
 
       const list = state.scenarios.filter(sc => {
         if (state.libFw !== 'ALL' && !sc.turns.some(t => t.bestFw === state.libFw)) return false;
@@ -2366,33 +2630,68 @@ STEPS_FORMAL: [Label] Name::Sentence || [Label2] Name2::Sentence2
 
       list.forEach(sc => {
         const prog = getScenarioProgressSummary(sc);
+        // Deduplicate frameworks with counts (e.g., PREP ×3)
+        const fwCounts = new Map();
+        sc.turns.forEach(t => {
+          if (t.bestFw) fwCounts.set(t.bestFw, (fwCounts.get(t.bestFw) || 0) + 1);
+        });
+        const fwBadgesHtml = Array.from(fwCounts.entries())
+          .map(([fw, cnt]) => `<span class="badge badge-amber">${esc(fw)}${cnt > 1 ? ` ×${cnt}` : ''}</span>`)
+          .join('');
+
+        // Tidy single-line tags (max 3 + "+N")
+        const tags = sc.tags || [];
+        const visibleTags = tags.slice(0, 3);
+        const extraTagCount = tags.length - visibleTags.length;
+        const tagBadgesHtml = visibleTags.map(t => `<span class="badge badge-slate">${esc(t)}</span>`).join('') +
+          (extraTagCount > 0 ? `<span class="badge badge-slate">+${extraTagCount}</span>` : '');
+
+        let statusBadge = '<span class="badge badge-slate" style="flex-shrink:0;">未クリア</span>';
+        if (prog.solo >= prog.total && prog.total > 0) {
+          statusBadge = '<span class="badge badge-emerald" style="flex-shrink:0;">⚡ クリア</span>';
+        } else if (prog.solo > 0) {
+          statusBadge = `<span class="badge badge-emerald" style="flex-shrink:0;">⚡ ${prog.solo}/${prog.total}</span>`;
+        } else if (prog.guided > 0) {
+          statusBadge = `<span class="badge badge-amber" style="flex-shrink:0;">📖 音読済</span>`;
+        }
+
         const card = document.createElement('div');
-        card.className = 'card';
+        card.className = 'sc-card';
         card.innerHTML = `
-          <div class="row-between">
-            <strong style="font-size:14px;color:#fff;flex:1;">${esc(sc.title)}</strong>
-            <div class="row-wrap">
-              ${prog.solo ? `<span class="badge badge-emerald">⚡自力 ${prog.solo}/${prog.total}</span>` : ''}
-              ${prog.guided ? `<span class="badge badge-amber">📖音読 ${prog.guided}/${prog.total}</span>` : ''}
-              ${!prog.solo && !prog.guided ? '<span class="badge badge-slate">未クリア</span>' : ''}
+          <div class="sc-card-head">
+            <strong class="sc-card-title">${esc(sc.title)}</strong>
+            <div class="row-wrap" style="gap:4px;flex-shrink:0;">
+              <span class="badge badge-sky">${sc.turns.length}T</span>
+              ${statusBadge}
             </div>
           </div>
-          <div class="row-wrap">
-            <span class="badge badge-sky">${sc.turns.length}ターン</span>
-            ${sc.turns.map(t => t.bestFw ? `<span class="badge badge-amber">${esc(t.bestFw)}</span>` : '').join('')}
-            ${(sc.tags || []).map(t => `<span class="badge badge-slate">${esc(t)}</span>`).join('')}
-          </div>
-          <div class="row">
-            <button type="button" data-act="play" class="btn btn-amber btn-sm" style="flex:1;">🎙️ シナリオ通し練習</button>
-            <button type="button" data-act="del" class="btn btn-rose-soft btn-sm">🗑</button>
+          <div class="sc-card-meta">
+            <div class="sc-card-badges">
+              ${fwBadgesHtml}
+              ${tagBadgesHtml}
+            </div>
+            <div class="sc-card-actions">
+              <button type="button" data-act="play" class="btn btn-amber btn-xs" style="min-height:32px;padding:4px 10px;">🎙️ 練習</button>
+              <button type="button" data-act="del" class="sc-del-btn" aria-label="削除">🗑</button>
+            </div>
           </div>
         `;
-        card.querySelector('[data-act="play"]').addEventListener('click', () => {
+
+        const startPractice = () => {
           state.practiceMode = sc.turns.length > 1 ? 'flow' : 'single';
           loadTurn(sc.id, 0);
           switchTab('practice');
+        };
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('[data-act="del"]')) return;
+          startPractice();
         });
-        card.querySelector('[data-act="del"]').addEventListener('click', () => {
+        card.querySelector('[data-act="play"]').addEventListener('click', (e) => {
+          e.stopPropagation();
+          startPractice();
+        });
+        card.querySelector('[data-act="del"]').addEventListener('click', (e) => {
+          e.stopPropagation();
           openConfirm('シナリオ削除', `「${sc.title}」を削除しますか？`, () => {
             state.scenarios = state.scenarios.filter(x => x.id !== sc.id);
             saveAll();
@@ -2513,18 +2812,6 @@ STEPS_FORMAL: [Label] Name::Sentence || [Label2] Name2::Sentence2
       window.scrollTo(0, 0);
     }
 
-    function pickRandomTurn() {
-      const pool = [];
-      state.scenarios.forEach(sc => {
-        sc.turns.forEach((t, idx) => {
-          if (state.fwFilter === 'ALL' || t.bestFw === state.fwFilter) pool.push({ scId: sc.id, idx });
-        });
-      });
-      if (!pool.length) { showToast('該当する問題がありません', 'warn'); return; }
-      const pick = pool[Math.floor(Math.random() * pool.length)];
-      loadTurn(pick.scId, pick.idx);
-    }
-
     function exportScenariosJson() {
       const blob = new Blob([JSON.stringify(state.scenarios, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
@@ -2553,19 +2840,47 @@ STEPS_FORMAL: [Label] Name::Sentence || [Label2] Name2::Sentence2
       }));
 
       document.getElementById('btn-pmode-single').addEventListener('click', () => { state.practiceMode = 'single'; renderPractice(); });
-      document.getElementById('btn-pmode-flow').addEventListener('click', () => { state.practiceMode = 'flow'; renderPractice(); });
-      document.getElementById('p-fw-filter').addEventListener('change', (e) => { state.fwFilter = e.target.value; pickRandomTurn(); });
+      document.getElementById('btn-pmode-flow').addEventListener('click', () => { state.practiceMode = 'flow'; syncFlowQueuePosition(state.activeScId); renderPractice(); });
+      document.getElementById('p-fw-filter').addEventListener('change', (e) => { state.fwFilter = e.target.value; state.singleQueue = []; pickRandomTurn(); });
       document.getElementById('btn-random-next').addEventListener('click', pickRandomTurn);
-      document.getElementById('btn-prev-turn').addEventListener('click', () => loadTurn(state.activeScId, state.activeTurnIdx - 1));
-      document.getElementById('btn-next-turn').addEventListener('click', () => loadTurn(state.activeScId, state.activeTurnIdx + 1));
 
-      // Step 1 audio & toggles
-      document.querySelectorAll('.speed-btn').forEach(b => b.addEventListener('click', () => {
-        state.guestSpeed = parseFloat(b.dataset.speed) || 1.0; renderPractice();
-      }));
+      // Flow random rotation events
+      document.getElementById('btn-flow-random-toggle').addEventListener('click', () => {
+        state.settings.flowRandom = state.settings.flowRandom === false;
+        saveAll();
+        rebuildFlowQueue(null, true);
+        renderPractice();
+        showToast(state.settings.flowRandom ? '🔀 シナリオ通し：ランダム周回 ON' : '⏭️ シナリオ通し：順番通り周回', 'info');
+      });
+      document.getElementById('btn-flow-reshuffle').addEventListener('click', () => {
+        rebuildFlowQueue(state.activeScId, false);
+        if (state.flowQueue.length) loadTurn(state.flowQueue[0], 0);
+        showToast('🔀 シナリオの周回順をシャッフルしました！', 'success');
+      });
+      document.getElementById('p-flow-tag-filter').addEventListener('change', (e) => {
+        state.flowTagFilter = e.target.value;
+        rebuildFlowQueue(null, false);
+        if (state.flowQueue.length) loadTurn(state.flowQueue[0], 0);
+        else renderPractice();
+      });
+      document.getElementById('btn-flow-next-sc').addEventListener('click', goToNextFlowScenario);
+
+      document.getElementById('btn-prev-turn').addEventListener('click', () => loadTurn(state.activeScId, state.activeTurnIdx - 1));
+      document.getElementById('btn-next-turn').addEventListener('click', handleNextTurnOrScenario);
+      document.getElementById('btn-step4-next-flow').addEventListener('click', () => {
+        if (state.practiceMode === 'single') pickRandomTurn();
+        else handleNextTurnOrScenario();
+      });
+
       document.getElementById('btn-play-guest').addEventListener('click', () => {
-        const t = getActiveTurn();
-        speakText(t?.g || '', getGuestVoiceObj(), state.guestSpeed);
+        const turn = getActiveTurn();
+        if (turn) speakText(turn.g || '', getGuestVoiceObj(), state.guestSpeed);
+      });
+      document.querySelectorAll('.speed-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          state.guestSpeed = parseFloat(b.dataset.speed) || 1.0;
+          renderPractice();
+        });
       });
       document.getElementById('btn-reroll-voice').addEventListener('click', () => {
         state.guestVoiceIdx = (state.guestVoiceIdx + 1) % AZURE_GUEST_VOICES.length;
@@ -2640,6 +2955,18 @@ STEPS_FORMAL: [Label] Name::Sentence || [Label2] Name2::Sentence2
       // Library
       document.getElementById('lib-search').addEventListener('input', (e) => { state.libSearch = e.target.value; renderLibrary(); });
       document.getElementById('lib-fw-filter').addEventListener('change', (e) => { state.libFw = e.target.value; renderLibrary(); });
+      document.getElementById('btn-lib-tag-expand').addEventListener('click', () => {
+        state.libTagsExpanded = !state.libTagsExpanded;
+        renderLibrary();
+      });
+      document.getElementById('btn-lib-clear-filter').addEventListener('click', () => {
+        state.libSearch = '';
+        state.libFw = 'ALL';
+        state.libTag = 'ALL';
+        document.getElementById('lib-search').value = '';
+        document.getElementById('lib-fw-filter').value = 'ALL';
+        renderLibrary();
+      });
       document.getElementById('btn-lib-export').addEventListener('click', exportScenariosJson);
 
       // Importer
@@ -2684,6 +3011,7 @@ STEPS_FORMAL: [Label] Name::Sentence || [Label2] Name2::Sentence2
       // Settings
       document.getElementById('btn-save-settings').addEventListener('click', () => {
         state.settings = {
+          ...state.settings,
           azureKey: document.getElementById('set-az-key').value.trim(),
           azureRegion: document.getElementById('set-az-region').value.trim() || 'japaneast',
           speed: parseFloat(document.getElementById('set-speed').value) || 1.0,
